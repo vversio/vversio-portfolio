@@ -1,8 +1,7 @@
 # Dependencies
 node_modules/
 
-# Cloudflare Wrangler & Build Outputs
-dist/
+# Cloudflare Temporary Files
 .wrangler/
 
 # Playwright MCP & Temporary Test Artifacts
