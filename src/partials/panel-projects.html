@@ -1,0 +1,234 @@
+<!-- ================= TABPANEL 1: PROJECTS ================= -->
+<div role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" tabindex="-1"
+  class="crt-tabpanel" hidden>
+  <div class="panel-content projects-panel-content">
+
+    <!-- Slide 1: CineGrid -->
+    <article class="project-slide active-slide" id="project-slide-1" data-project-index="0">
+      <div class="project-card-layout">
+
+        <!-- Left Column: Interactive Screenshot & Expand Trigger -->
+        <div class="project-media-col">
+          <div class="project-preview-wrapper" role="button" tabindex="0"
+            aria-label="Click to expand CineGrid screenshot in full resolution"
+            title="Click to expand full resolution image">
+            <img src="imgs/cinegrid.png" alt="CineGrid Movie Discovery Dashboard"
+              class="project-img-preview" id="cinegrid-img-active">
+            <div class="preview-scanlines" aria-hidden="true"></div>
+            <div class="preview-zoom-tag">
+              <span class="zoom-icon">⛶</span> FULL VIEW
+            </div>
+          </div>
+          <!-- Screenshot Selector Indicators -->
+          <div class="screenshot-nav" aria-label="CineGrid screenshot gallery">
+            <button class="thumb-dot active" data-img="imgs/cinegrid.png" data-target="cinegrid"
+              aria-label="CineGrid Catalog View">1</button>
+            <button class="thumb-dot" data-img="imgs/cinegrid_2.png" data-target="cinegrid"
+              aria-label="CineGrid Details View">2</button>
+            <button class="thumb-dot" data-img="imgs/cinegrid_3.png" data-target="cinegrid"
+              aria-label="CineGrid Analytics View">3</button>
+          </div>
+        </div>
+
+        <!-- Right Column: Project Copy & Technical Specs -->
+        <div class="project-info-col">
+          <div class="project-header-row">
+            <div class="title-with-marker">
+              <h2 class="project-title">/// 01 : CINEGRID</h2>
+              <span class="section-marker" aria-hidden="true">[ REEL 01/03 ]</span>
+            </div>
+            <div class="project-tags">
+              <span class="tag">REACT</span>
+              <span class="tag">TAILWIND</span>
+              <span class="tag">SUPABASE</span>
+              <span class="tag">VERCEL</span>
+            </div>
+          </div>
+
+          <p class="project-desc">
+            Full-stack movie-tracking platform and visual discovery engine built with React, Tailwind
+            CSS, and Supabase backend with automated Vercel CI/CD deployment.
+          </p>
+
+          <div class="project-specs-grid">
+            <div class="spec-row">
+              <span class="spec-label">INTERFACE:</span>
+              <span class="spec-value">Interactive Visual Catalog & Grid</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">STACK:</span>
+              <span class="spec-value">React / Tailwind CSS / Supabase</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">DATABASE:</span>
+              <span class="spec-value">PostgreSQL via Supabase Cloud</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">DEPLOYMENT:</span>
+              <span class="spec-value">Vercel Automated CI/CD Pipeline</span>
+            </div>
+          </div>
+
+          <div class="project-actions">
+            <a href="https://github.com/vversio/cinegrid" target="_blank" rel="noopener noreferrer"
+              class="project-link-btn">
+              &gt; LAUNCH CODEBASE [↗]
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- Slide 2: CS2 Dashboard / QuantEdge -->
+    <article class="project-slide" id="project-slide-2" data-project-index="1" hidden>
+      <div class="project-card-layout">
+
+        <!-- Left Column: Interactive Screenshot & Expand Trigger -->
+        <div class="project-media-col">
+          <div class="project-preview-wrapper" role="button" tabindex="0"
+            aria-label="Click to expand CS2 Dashboard screenshot in full resolution"
+            title="Click to expand full resolution image">
+            <img src="imgs/quantedge.png" alt="CS2 Dashboard Pipeline" class="project-img-preview"
+              id="quantedge-img-active">
+            <div class="preview-scanlines" aria-hidden="true"></div>
+            <div class="preview-zoom-tag">
+              <span class="zoom-icon">⛶</span> FULL VIEW
+            </div>
+          </div>
+          <!-- Screenshot Selector Indicators -->
+          <div class="screenshot-nav" aria-label="CS2 Dashboard screenshot gallery">
+            <button class="thumb-dot active" data-img="imgs/quantedge.png" data-target="quantedge"
+              aria-label="Pipeline Overview">1</button>
+            <button class="thumb-dot" data-img="imgs/quantedge_2.png" data-target="quantedge"
+              aria-label="Scraping Metrics">2</button>
+            <button class="thumb-dot" data-img="imgs/quantedge_3.png" data-target="quantedge"
+              aria-label="Odds Calibration">3</button>
+            <button class="thumb-dot" data-img="imgs/quantedge_4.png" data-target="quantedge"
+              aria-label="Database Ledger">4</button>
+          </div>
+        </div>
+
+        <!-- Right Column: Project Copy & Technical Specs -->
+        <div class="project-info-col">
+          <div class="project-header-row">
+            <div class="title-with-marker">
+              <h2 class="project-title">/// 02 : CS2 DASHBOARD</h2>
+              <span class="section-marker" aria-hidden="true">[ REEL 02/03 ]</span>
+            </div>
+            <div class="project-tags">
+              <span class="tag">PYTHON</span>
+              <span class="tag">N8N</span>
+              <span class="tag">OLLAMA</span>
+              <span class="tag">POSTGRESQL</span>
+            </div>
+          </div>
+
+          <p class="project-desc">
+            Autonomous CS2 esports odds intelligence pipeline with automated 2-hour n8n ETL cycles,
+            FlareSolverr bypass, local Qwen 2.5 LLM HTML normalization, and market edge detection.
+          </p>
+
+          <div class="project-specs-grid">
+            <div class="spec-row">
+              <span class="spec-label">ORCHESTRATION:</span>
+              <span class="spec-value">n8n Automated 2-Hour ETL Cycles</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">LLM PARSING:</span>
+              <span class="spec-value">Local Qwen 2.5 via Ollama Backend</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">ANALYTICS:</span>
+              <span class="spec-value">Vig-Stripping & Implied Probability</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">DATABASE:</span>
+              <span class="spec-value">Normalized PostgreSQL Data Warehouse</span>
+            </div>
+          </div>
+
+          <div class="project-actions">
+            <a href="https://github.com/vversio/cs2-dashboard" target="_blank" rel="noopener noreferrer"
+              class="project-link-btn">
+              &gt; LAUNCH CODEBASE [↗]
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- Slide 3: StatMind (No Images - Architecture Telemetry View) -->
+    <article class="project-slide" id="project-slide-3" data-project-index="2" hidden>
+      <div class="project-card-layout">
+
+        <!-- Left Column: Pure CRT Architecture Telemetry Display (No Images) -->
+        <div class="project-media-col no-image-col">
+          <div class="project-telemetry-box">
+            <div class="telemetry-bar">
+              <span>/// STATMIND_AUTONOMOUS_ENGINE</span>
+              <span class="telemetry-badge">● LLM_DECISION</span>
+            </div>
+            <pre class="telemetry-code"><code>&gt; SYSTEM: StatMind Core Engine
+&gt; LOCAL LLM: Ollama (Qwen 2.5)
+&gt; AUTOMATION: Autonomous Feature Engineering
+&gt; COMPARISON: Multi-Model Validation
+&gt; METRICS: Precision, Recall, ROC-AUC
+&gt; PARADIGM: Decision-Maker Agent Loop
+&gt; TELEMETRY: 0 UI Dependencies / Headless</code></pre>
+          </div>
+        </div>
+
+        <!-- Right Column: Project Copy & Technical Specs -->
+        <div class="project-info-col">
+          <div class="project-header-row">
+            <div class="title-with-marker">
+              <h2 class="project-title">/// 03 : STATMIND</h2>
+              <span class="section-marker" aria-hidden="true">[ REEL 03/03 ]</span>
+            </div>
+            <div class="project-tags">
+              <span class="tag">PYTHON</span>
+              <span class="tag">OLLAMA</span>
+              <span class="tag">SCIKIT-LEARN</span>
+              <span class="tag">AUTONOMOUS-AI</span>
+            </div>
+          </div>
+
+          <p class="project-desc">
+            An autonomous ML agent built to run its own feature engineering and model comparison,
+            pushing a local LLM as an active decision-maker rather than a static chatbot.
+          </p>
+
+          <div class="project-specs-grid">
+            <div class="spec-row">
+              <span class="spec-label">CORE ROLE:</span>
+              <span class="spec-value">Autonomous ML Decision Agent</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">LLM ENGINE:</span>
+              <span class="spec-value">Local LLM Orchestration via Ollama</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">ML STACK:</span>
+              <span class="spec-value">Scikit-Learn / pandas / numpy</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">PARADIGM:</span>
+              <span class="spec-value">Self-Iterative Model Selection Loop</span>
+            </div>
+          </div>
+
+          <div class="project-actions">
+            <a href="https://github.com/vversio/StatMind" target="_blank" rel="noopener noreferrer"
+              class="project-link-btn">
+              &gt; LAUNCH CODEBASE [↗]
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<!-- ================= BOTTOM REGION: BELIEVABLE ANALOG TRANSPORT & RECEIVER STRIP ================= -->
+<footer class="chassis-footer" aria-label="Workstation Hardware Control Deck">
+
+  <!-- Module 1: Signal Meter, Slats & Standby Warning Indicator -->
+  <div class="footer-signal-bay">
+    <div class="crt-slats" aria-hidden="true">
+      <span class="slat"></span>
+      <span class="slat"></span>
+      <span class="slat"></span>
+      <span class="slat"></span>
+    </div>
+
+    <div class="signal-meter-unit" aria-hidden="true">
+      <div class="sig-meter-top">
+        <span class="sig-bay-title">SIGNAL MONITOR</span>
+        <span class="sig-cal-scale">0 · · 50 · · 100</span>
+      </div>
+      <div class="sig-meter-track">
+        <span class="sig-bracket sig-weak">WEAK</span>
+        <span class="sig-bracket sig-nominal active">NOMINAL [99.4%]</span>
+        <span class="sig-bracket sig-hot">HOT</span>
+      </div>
+    </div>
+
+    <div class="chassis-standby-unit" aria-hidden="true">
+      <span class="standby-pilot-led active"></span>
+      <span class="standby-label">STANDBY / READY</span>
+    </div>
+  </div>
+
+  <!-- Module 2: Dark Recessed Transport Window & Mint Chapter Indicator -->
+  <div class="footer-transport-window" id="transport-container" role="group"
+    aria-label="Analog transport pagination">
+    <div class="transport-drum-frame">
+      <button class="transport-btn step-prev" id="btn-transport-prev" aria-label="Previous item">
+        <span class="btn-symbol">⏮</span> <span class="btn-text">STEP</span>
+      </button>
+
+      <div class="transport-display-pocket">
+        <div class="transport-meter-ticks" aria-hidden="true">| · · · · |</div>
+        <span class="sig-osd__counter" id="transport-counter" aria-live="polite">CHAPTER 01 / 02</span>
+        <div class="transport-meter-ticks" aria-hidden="true">| · · · · |</div>
+      </div>
+
+      <button class="transport-btn step-next" id="btn-transport-next" aria-label="Next item">
+        <span class="btn-text">STEP</span> <span class="btn-symbol">⏭</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Module 3: Auxiliary RF Terminal Plate -->
+  <div class="footer-aux-bay" aria-hidden="true">
+    <div class="aux-terminal-plate">
+      <div class="aux-pilot-row">
+        <span class="aux-led"></span>
+        <span class="aux-text">AUX-2 RX [STANDBY]</span>
+      </div>
+      <span class="aux-sub">TERMINATION: 75Ω HIGH-Z</span>
+    </div>
+  </div>
+
+</footer>

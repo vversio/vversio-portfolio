@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Playwright MCP & Temporary Test Artifacts
+.playwright-mcp/
+.tempmediaStorage/
+dev-screenshots/
+
+# Loose root Dev/QA verification screenshots (actual site assets live in /imgs/)
+crt_effects_*.png
+*.tmp
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,217 @@
+<!-- ================= RIGHT REGION: UTILITIES, INSPECTION & AUDIO MONITOR ================= -->
+<aside class="control-wing right-wing" aria-label="System Utilities">
+
+  <div class="wing-content-stack">
+
+    <div class="control-group-header">
+      <span class="group-label">SYSTEM UTILITIES</span>
+      <span class="group-spec" aria-hidden="true">UNIT B-02</span>
+    </div>
+
+    <!-- Physical Utility Keycaps Bank (Matches Left Side Channel Selector Bank) -->
+    <div class="utility-selector-bank">
+      <!-- Utility Keycap 1: Help / System Guide -->
+      <button class="keycap key-cyan" id="btn-help" aria-label="System Manual & Help"
+        title="System Manual (Hotkey: H)">
+        <span class="key-indicator" aria-hidden="true"></span>
+        <span class="key-title">HELP / MANUAL</span>
+        <span class="key-subtext">SYSTEM GUIDE [H]</span>
+      </button>
+
+      <!-- Utility Keycap 2: Performance FX Tier Toggle -->
+      <button class="keycap key-bone" id="btn-fx-toggle" aria-label="Performance FX Tier"
+        title="Toggle Performance Tier (Tier 1/2/3)">
+        <span class="key-title">EFFECTS TIER</span>
+        <span class="key-subtext" id="fx-tier-label">TIER 1 (FULL)</span>
+      </button>
+    </div>
+
+    <!-- Hardware Inspection / Diagnostics Plate -->
+    <div class="inspection-plate" aria-hidden="true">
+      <div class="inspect-header">
+        <span class="inspect-title">/// SYSTEM INSPECTION</span>
+        <span class="inspect-badge">ACTIVE</span>
+      </div>
+      <div class="inspect-grid">
+        <div class="inspect-cell"><span class="i-lbl">BUFFER:</span> <span class="i-val val-green">60 FPS</span>
+        </div>
+        <div class="inspect-cell"><span class="i-lbl">SHADER:</span> <span
+            class="i-val val-green">GL-COMPAT</span></div>
+        <div class="inspect-cell"><span class="i-lbl">AUDIO:</span> <span class="i-val val-amber">WEBAUDIO</span>
+        </div>
+        <div class="inspect-cell"><span class="i-lbl">AUX-2:</span> <span class="i-val val-dim">STANDBY</span>
+        </div>
+      </div>
+      <div class="inspect-bar-track">
+        <div class="inspect-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Audio Monitor Chamber with Acoustic Bevel & Phones Jack -->
+    <div class="audio-monitor-chamber">
+      <div class="monitor-header" aria-hidden="true">
+        <span class="m-title">AUDIO MONITOR</span>
+        <span class="m-freq">50Hz-16kHz</span>
+      </div>
+
+      <!-- Perforated Circular Speaker Grille with VU Peak Meter -->
+      <div class="speaker-assembly" id="speaker-assembly" role="button" tabindex="0"
+        aria-label="Toggle Background Synthesizer Music" title="Click to Toggle 80s Synthwave Music (Hotkey: M)">
+        <div class="speaker-rim" aria-hidden="true">
+          <div class="speaker-grille">
+            <svg viewBox="0 0 100 100" class="grille-svg" aria-hidden="true">
+              <circle cx="50" cy="50" r="2.5" class="grille-hole center-hole" />
+              <g class="ring-1">
+                <circle cx="50" cy="42" r="2.2" />
+                <circle cx="58" cy="50" r="2.2" />
+                <circle cx="50" cy="58" r="2.2" />
+                <circle cx="42" cy="50" r="2.2" />
+                <circle cx="56" cy="44" r="2.2" />
+                <circle cx="56" cy="56" r="2.2" />
+                <circle cx="44" cy="56" r="2.2" />
+                <circle cx="44" cy="44" r="2.2" />
+              </g>
+              <g class="ring-2">
+                <circle cx="50" cy="34" r="2.2" />
+                <circle cx="66" cy="50" r="2.2" />
+                <circle cx="50" cy="66" r="2.2" />
+                <circle cx="34" cy="50" r="2.2" />
+                <circle cx="61" cy="39" r="2.2" />
+                <circle cx="61" cy="61" r="2.2" />
+                <circle cx="39" cy="61" r="2.2" />
+                <circle cx="39" cy="39" r="2.2" />
+              </g>
+              <g class="ring-3">
+                <circle cx="50" cy="26" r="2.0" />
+                <circle cx="74" cy="50" r="2.0" />
+                <circle cx="50" cy="74" r="2.0" />
+                <circle cx="26" cy="50" r="2.0" />
+                <circle cx="67" cy="33" r="2.0" />
+                <circle cx="67" cy="67" r="2.0" />
+                <circle cx="33" cy="67" r="2.0" />
+                <circle cx="33" cy="33" r="2.0" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Dynamic Audio Soundwaves & Peak VU Indicator -->
+        <div class="speaker-telemetry-row">
+          <div class="speaker-soundwaves" id="soundwaves-indicator" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="speaker-vu-meter" aria-hidden="true">
+            <span class="vu-led led-green active"></span>
+            <span class="vu-led led-green active"></span>
+            <span class="vu-led led-amber"></span>
+            <span class="vu-led led-red"></span>
+          </div>
+        </div>
+        <span class="speaker-label" id="speaker-status-label">BGM: OFF [M]</span>
+      </div>
+
+      <!-- Phones Jack Socket -->
+      <div class="monitor-jack-socket" aria-hidden="true">
+        <div class="jack-bezel">
+          <div class="jack-hole"></div>
+        </div>
+        <span class="jack-label">PHONES [8-600Ω]</span>
+      </div>
+    </div>
+
+    <!-- Receiver Calibration Deck (Analog CRT Broadcast Vertical Faders) -->
+    <div class="right-wing-tuning-bay">
+      <div class="tuning-deck-housing">
+        <div class="tuning-deck-header" aria-hidden="true">
+          <span class="tuning-deck-id">RECEIVER CALIBRATION</span>
+          <div class="tp-sensor-inline">
+            <span class="footer-tp-label">TP-02</span>
+            <div class="aux-sensor" id="btn-degauss-trigger" role="button" tabindex="0" aria-label="Degauss CRT"
+              title="Degauss CRT Tube Discharge">
+              <div class="sensor-eye"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Channel Analog CRT Fader Rack -->
+        <div class="crt-faders-rack">
+
+          <!-- Channel 1: TRACK / GLITCH Fader -->
+          <div class="fader-channel">
+            <span class="fader-label">TRACK</span>
+            <div class="fader-slot-well" id="slider-track-fx" data-slider="fx" role="slider"
+              aria-label="CRT Tracking Calibration" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+              tabindex="0" title="CRT Track Filter (Drag up/down or Arrow Keys)">
+              <div class="fader-scale-ticks left-ticks" aria-hidden="true">
+                <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
+              </div>
+              <div class="fader-track-groove">
+                <div class="fader-cap fader-charcoal" id="fader-thumb-fx" style="bottom: 50%;">
+                  <div class="fader-grip-ridges" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="fader-center-line" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="fader-scale-ticks right-ticks" aria-hidden="true">
+                <span>+</span><span>·</span><span>0</span><span>·</span><span>-</span>
+              </div>
+            </div>
+            <span class="fader-val-readout" id="readout-fx">50%</span>
+          </div>
+
+          <!-- Channel 2: GAIN / VOL Fader -->
+          <div class="fader-channel">
+            <span class="fader-label">GAIN</span>
+            <div class="fader-slot-well" id="slider-track-vol" data-slider="vol" role="slider"
+              aria-label="Master Audio Gain" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" tabindex="0"
+              title="Master Audio Gain (Drag up/down or Arrow Keys)">
+              <div class="fader-scale-ticks left-ticks" aria-hidden="true">
+                <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
+              </div>
+              <div class="fader-track-groove">
+                <div class="fader-cap fader-silver" id="fader-thumb-vol" style="bottom: 70%;">
+                  <div class="fader-grip-ridges" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="fader-center-line" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="fader-scale-ticks right-ticks" aria-hidden="true">
+                <span>+</span><span>·</span><span>0</span><span>·</span><span>-</span>
+              </div>
+            </div>
+            <span class="fader-val-readout" id="readout-vol">70%</span>
+          </div>
+
+          <!-- Channel 3: TONE Filter Fader -->
+          <div class="fader-channel">
+            <span class="fader-label">TONE</span>
+            <div class="fader-slot-well" id="slider-track-tone" data-slider="tone" role="slider"
+              aria-label="Audio Tone Filter" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0"
+              title="Audio Tone Filter (Drag up/down or Arrow Keys)">
+              <div class="fader-scale-ticks left-ticks" aria-hidden="true">
+                <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
+              </div>
+              <div class="fader-track-groove">
+                <div class="fader-cap fader-charcoal" id="fader-thumb-tone" style="bottom: 50%;">
+                  <div class="fader-grip-ridges" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="fader-center-line" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="fader-scale-ticks right-ticks" aria-hidden="true">
+                <span>+</span><span>·</span><span>0</span><span>·</span><span>-</span>
+              </div>
+            </div>
+            <span class="fader-val-readout" id="readout-tone">50%</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</aside>

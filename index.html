@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Francis Panganiban // Portfolio</title>
+  <meta name="description"
+    content="Tactile 1980s Retro-Futuristic CRT Portfolio & AI Systems Workstation for Francis Vincent Panganiban.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="src/css/style.css?v=2">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23061615' rx='6'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%235efeca' stroke-width='2' rx='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%235efeca'/%3E%3C/svg%3E">
+</head>
+
+<body class="screen-powered-on">
+
+  <!-- MASTER WORKSTATION CASING (Full Viewport Edge-to-Edge Container) -->
+  <main class="grand-chassis" id="grand-chassis" aria-label="Grand Leisure 2000 Retro-Futuristic CRT Workstation">
+
+    <!-- Chassis Molded Fastener Screws & Physical Corner Insets -->
+    <div class="chassis-fastener-group corner-top-left" aria-hidden="true">
+      <div class="chassis-screw top-left"></div>
+    </div>
+
+    <div class="chassis-fastener-group corner-top-right" aria-hidden="true">
+      <div class="chassis-screw top-right"></div>
+      <span class="chassis-silkscreen-tag tag-top-right">SER: 8489-FVM-DLSU</span>
+    </div>
+
+    <div class="chassis-fastener-group corner-bottom-left" aria-hidden="true">
+      <div class="chassis-screw bottom-left"></div>
+      <span class="chassis-silkscreen-tag tag-bottom-left">EARTH GND [0Ω]</span>
+    </div>
+
+    <div class="chassis-fastener-group corner-bottom-right" aria-hidden="true">
+      <div class="chassis-screw bottom-right"></div>
+      <span class="chassis-silkscreen-tag tag-bottom-right">CAL-INT: 2000H</span>
+    </div>
+
+    <!-- Background Instrument Panel Alignment Grid & Hairline Seams -->
+    <div class="chassis-panel-seams" aria-hidden="true">
+      <div class="panel-seam-h seam-top"></div>
+      <div class="panel-seam-h seam-bottom"></div>
+      <div class="panel-reg-mark reg-top-left">+</div>
+      <div class="panel-reg-mark reg-top-right">+</div>
+      <div class="panel-reg-mark reg-bottom-left">+</div>
+      <div class="panel-reg-mark reg-bottom-right">+</div>
+    </div>
+
+    <!-- ================= TOP REGION: IDENTITY, TITLE, CONNECTION STATE, CLOCK & POWER ================= -->
+<header class="chassis-header">
+
+  <!-- Zone 1: Identity & Broadcast Hardware Nameplate -->
+  <div class="header-zone zone-brand">
+    <div class="hardware-nameplate" aria-label="Signal SG-80 Broadcast Archive Receiver">
+      <div class="plate-rivet r-tl" aria-hidden="true"></div>
+      <div class="plate-rivet r-tr" aria-hidden="true"></div>
+      <div class="plate-rivet r-bl" aria-hidden="true"></div>
+      <div class="plate-rivet r-br" aria-hidden="true"></div>
+      <div class="nameplate-brand">
+        <h1 class="brand-title">SIGNAL</h1>
+        <span class="nameplate-series">SG-80 // ARCHIVE RECEIVER</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zone 2: System Title & Live Connection State -->
+  <div class="header-zone zone-center">
+    <div class="station-legend-plate">
+      <div class="system-title">FRANCIS PANGANIBAN // PORTFOLIO</div>
+      <div class="header-telemetry-row" aria-hidden="true">
+        <span class="conn-state"><span class="conn-dot"></span> RF SYNC: LOCKED</span>
+        <span class="telemetry-sep">|</span>
+        <span class="carrier-tag">142.85 MHz NOMINAL</span>
+        <span class="telemetry-sep">|</span>
+        <span class="band-tag">BAND: VHF/UHF 75Ω</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zone 3: Live System Clock & Physical Power Assembly -->
+  <div class="header-zone zone-power">
+    <div class="sys-clock-block" aria-hidden="true">
+      <span class="sys-clock-label">SYS TIME</span>
+      <span class="sys-clock-val" id="top-sys-clock">00:00:00 UTC</span>
+    </div>
+
+    <div class="power-assembly">
+      <button class="power-button" id="btn-power" aria-label="Power Switch" title="Power CRT On / Off (Hotkey: P)">
+        <span class="power-symbol">⏻</span>
+      </button>
+      <div class="power-led-group">
+        <span class="power-led active" id="power-led" aria-hidden="true"></span>
+        <span class="power-label">PWR</span>
+      </div>
+    </div>
+  </div>
+
+</header>
+
+
+    <!-- ================= MAIN WORKSTATION BODY (3-COLUMN ROW) ================= -->
+    <div class="workstation-body">
+
+      <!-- ================= LEFT REGION: CHANNEL NAVIGATION BAY ================= -->
+<aside class="control-wing left-wing" role="tablist" aria-label="Portfolio sections">
+
+  <!-- Vertical System Label Etched on Outer Edge -->
+  <div class="vertical-system-label" aria-hidden="true">
+    <span>/// CH-BUS PRIMARY RECEIVER SG-80</span>
+  </div>
+
+  <div class="wing-content-stack">
+
+    <div class="control-group-header">
+      <span class="group-label">CHANNEL SELECTOR</span>
+      <span class="group-spec" aria-hidden="true">BUS A-01</span>
+    </div>
+
+    <!-- Physical Channel Selector Bank -->
+    <div class="channel-selector-bank">
+
+      <!-- Tab 1: ABOUT ME (CH 01 - Default Active First Button) -->
+      <button role="tab" id="tab-about" aria-selected="true" aria-controls="panel-about" tabindex="0"
+        class="channel-btn active" data-section="about" aria-label="Channel 01: About Me">
+        <div class="channel-btn-face">
+          <span class="ch-num-badge">01</span>
+          <div class="ch-text-stack">
+            <span class="ch-title">ABOUT ME</span>
+            <span class="ch-freq">142.85 MHz</span>
+          </div>
+          <div class="ch-led-socket" aria-hidden="true">
+            <span class="channel-pip"></span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Tab 2: PROJECTS (CH 02) -->
+      <button role="tab" id="tab-projects" aria-selected="false" aria-controls="panel-projects" tabindex="-1"
+        class="channel-btn" data-section="projects" aria-label="Channel 02: Projects">
+        <div class="channel-btn-face">
+          <span class="ch-num-badge">02</span>
+          <div class="ch-text-stack">
+            <span class="ch-title">PROJECTS</span>
+            <span class="ch-freq">148.20 MHz</span>
+          </div>
+          <div class="ch-led-socket" aria-hidden="true">
+            <span class="channel-pip"></span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Tab 3: SKILLS (CH 03) -->
+      <button role="tab" id="tab-skills" aria-selected="false" aria-controls="panel-skills" tabindex="-1"
+        class="channel-btn" data-section="skills" aria-label="Channel 03: Skills">
+        <div class="channel-btn-face">
+          <span class="ch-num-badge">03</span>
+          <div class="ch-text-stack">
+            <span class="ch-title">SKILLS</span>
+            <span class="ch-freq">152.40 MHz</span>
+          </div>
+          <div class="ch-led-socket" aria-hidden="true">
+            <span class="channel-pip"></span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Tab 4: CONTACT (CH 04) -->
+      <button role="tab" id="tab-contact" aria-selected="false" aria-controls="panel-contact" tabindex="-1"
+        class="channel-btn" data-section="contact" aria-label="Channel 04: Contact">
+        <div class="channel-btn-face">
+          <span class="ch-num-badge">04</span>
+          <div class="ch-text-stack">
+            <span class="ch-title">CONTACT</span>
+            <span class="ch-freq">158.90 MHz</span>
+          </div>
+          <div class="ch-led-socket" aria-hidden="true">
+            <span class="channel-pip"></span>
+          </div>
+        </div>
+      </button>
+
+    </div>
+
+    <!-- Recessed Program Cartridge / Tape Readout Bay -->
+    <div class="cassette-bay-housing">
+      <div class="cassette-bay-header" aria-hidden="true">
+        <span class="bay-tag">PROGRAM TAPE DECK</span>
+        <span class="bay-sub">AUTO-LOAD</span>
+      </div>
+      <div class="oled-slot-plate" aria-live="polite" aria-atomic="true">
+        <div class="oled-screen">
+          <div class="oled-line"><span class="oled-dim">TAPE:</span> <span id="slot-plate-section">ABOUT ME</span>
+          </div>
+          <div class="oled-line"><span class="oled-dim">SIG:</span> <span id="slot-plate-status">CH 01
+              LOCKED</span> <span class="oled-meter">[||||||||]</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hardware Calibration Ticks & Test Points -->
+    <div class="wing-specs-row" aria-hidden="true">
+      <span class="wing-tp">TP-01 [GND]</span>
+      <span class="wing-cal-ticks">| · | · |</span>
+      <span class="wing-tp">75Ω IMP</span>
+    </div>
+
+    <!-- Studio Equipment Rating Plate -->
+    <div class="studio-rating-plate" aria-hidden="true">
+      <div class="rating-row-top">
+        <span class="rating-brand">SIGNAL BROADCAST INSTRUMENTS</span>
+        <span class="rating-model">SG-80</span>
+      </div>
+      <div class="rating-row-mid">
+        <span class="rating-spec">STUDIO MONITOR DIVISION</span>
+        <span class="rating-ser">SER: 2026-DLSU</span>
+      </div>
+      <div class="rating-row-bot">
+        <span>75Ω BNC · 100-240V ~ 50/60Hz · 65W</span>
+      </div>
+    </div>
+
+  </div>
+
+</aside>
+
+
+      <!-- ================= CENTER: DEEP PHYSICAL CRT SCREEN CAVITY ================= -->
+      <!-- Layer 1: Shell Well (Seamless Cabinet Housing) -->
+      <section class="crt-shell-inset" aria-label="CRT Screen Well">
+        <!-- Layer 2: Sloped Bezel Plane -->
+        <div class="crt-inner-bezel">
+          <!-- Layer 3: Recessed Inner Cavity -->
+          <div class="crt-cavity">
+            <!-- Layer 5: Compressed Black Rubber Gasket -->
+            <div class="crt-rubber-gasket">
+              <!-- Layer 6: Recessed Curved CRT Glass Screen & Display Panels -->
+              <div class="crt-screen" id="crt-screen">
+
+                <!-- 1. Base Screen Backdrop (Radial Phosphor Substrate) -->
+                <div class="screen-backdrop" aria-hidden="true"></div>
+
+                <!-- 2. Soft Phosphor Bloom Layer -->
+                <div class="crt-bloom-layer" aria-hidden="true"></div>
+
+                <!-- 3. Fine RGB / Mint Phosphor Grain -->
+                <div class="crt-phosphor-grain" aria-hidden="true"></div>
+
+                <!-- 4. Subpixel Aperture Grille / Phosphor Cell Micro-Structure -->
+                <div class="crt-subpixel-grid" aria-hidden="true"></div>
+
+                <!-- 5. Dual Harmonic Horizontal Raster Scanlines -->
+                <div class="crt-scanlines" aria-hidden="true"></div>
+
+                <!-- 6. Translucent Moving Tracking Band -->
+                <div class="crt-tracking-band" aria-hidden="true"></div>
+
+                <!-- 7. Ambient Curved Leaded Glass Reflection -->
+                <div class="crt-glass-reflection" aria-hidden="true"></div>
+
+                <!-- 8. Edge Curvature Vignette & Inner Shadow -->
+                <div class="crt-vignette" aria-hidden="true"></div>
+
+                <!-- 9. Peripheral Chromatic Fringing & Subtle Signal Shimmer -->
+                <div class="crt-chromatic-fringing" aria-hidden="true"></div>
+                <div class="crt-signal-shimmer" aria-hidden="true"></div>
+
+                <!-- 10. Authentic CRT Power-On & Signal Lock Boot Sequence Layer -->
+                <div class="crt-boot-layer" id="crt-boot-layer" aria-hidden="true">
+                  <div class="crt-power-line"></div>
+                  <div class="crt-boot-flash"></div>
+                  <div class="crt-boot-tracking"></div>
+                </div>
+                <div class="crt-boot-skip-hint" id="crt-boot-skip-hint" aria-hidden="true">
+                  &gt; PRESS ANY KEY TO INITIALIZE ARCHIVE [SPACE / ENTER]
+                </div>
+
+                <!-- CRT Compact Broadcast Status Row (Channel, Tracking, Time) -->
+                <div class="crt-osd" aria-hidden="true">
+                  <div class="osd-left">
+                    <span class="osd-channel-tag" id="crt-osd-title">CH 01 : ABOUT ME</span>
+                  </div>
+                  <div class="osd-center">
+                    <span class="osd-tracking-status"><span class="osd-wave">∿</span> TRK: LOCKED 99.4% <span
+                        class="osd-meter">[||||||||]</span></span>
+                  </div>
+                  <div class="osd-right">
+                    <span class="osd-rec">RECORDING <span class="rec-dot">●</span></span>
+                  </div>
+                </div>
+                <div class="osd-divider" aria-hidden="true"></div>
+
+                <!-- ================= TABPANEL 1: PROJECTS ================= -->
+<div role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" tabindex="-1"
+  class="crt-tabpanel" hidden>
+  <div class="panel-content projects-panel-content">
+
+    <!-- Slide 1: CineGrid -->
+    <article class="project-slide active-slide" id="project-slide-1" data-project-index="0">
+      <div class="project-card-layout">
+
+        <!-- Left Column: Interactive Screenshot & Expand Trigger -->
+        <div class="project-media-col">
+          <div class="project-preview-wrapper" role="button" tabindex="0"
+            aria-label="Click to expand CineGrid screenshot in full resolution"
+            title="Click to expand full resolution image">
+            <img src="imgs/cinegrid.png" alt="CineGrid Movie Discovery Dashboard"
+              class="project-img-preview" id="cinegrid-img-active">
+            <div class="preview-scanlines" aria-hidden="true"></div>
+            <div class="preview-zoom-tag">
+              <span class="zoom-icon">⛶</span> FULL VIEW
+            </div>
+          </div>
+          <!-- Screenshot Selector Indicators -->
+          <div class="screenshot-nav" aria-label="CineGrid screenshot gallery">
+            <button class="thumb-dot active" data-img="imgs/cinegrid.png" data-target="cinegrid"
+              aria-label="CineGrid Catalog View">1</button>
+            <button class="thumb-dot" data-img="imgs/cinegrid_2.png" data-target="cinegrid"
+              aria-label="CineGrid Details View">2</button>
+            <button class="thumb-dot" data-img="imgs/cinegrid_3.png" data-target="cinegrid"
+              aria-label="CineGrid Analytics View">3</button>
+          </div>
+        </div>
+
+        <!-- Right Column: Project Copy & Technical Specs -->
+        <div class="project-info-col">
+          <div class="project-header-row">
+            <div class="title-with-marker">
+              <h2 class="project-title">/// 01 : CINEGRID</h2>
+              <span class="section-marker" aria-hidden="true">[ REEL 01/03 ]</span>
+            </div>
+            <div class="project-tags">
+              <span class="tag">REACT</span>
+              <span class="tag">TAILWIND</span>
+              <span class="tag">SUPABASE</span>
+              <span class="tag">VERCEL</span>
+            </div>
+          </div>
+
+          <p class="project-desc">
+            Full-stack movie-tracking platform and visual discovery engine built with React, Tailwind
+            CSS, and Supabase backend with automated Vercel CI/CD deployment.
+          </p>
+
+          <div class="project-specs-grid">
+            <div class="spec-row">
+              <span class="spec-label">INTERFACE:</span>
+              <span class="spec-value">Interactive Visual Catalog & Grid</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">STACK:</span>
+              <span class="spec-value">React / Tailwind CSS / Supabase</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">DATABASE:</span>
+              <span class="spec-value">PostgreSQL via Supabase Cloud</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">DEPLOYMENT:</span>
+              <span class="spec-value">Vercel Automated CI/CD Pipeline</span>
+            </div>
+          </div>
+
+          <div class="project-actions">
+            <a href="https://github.com/vversio/cinegrid" target="_blank" rel="noopener noreferrer"
+              class="project-link-btn">
+              &gt; LAUNCH CODEBASE [↗]
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- Slide 2: CS2 Dashboard / QuantEdge -->
+    <article class="project-slide" id="project-slide-2" data-project-index="1" hidden>
+      <div class="project-card-layout">
+
+        <!-- Left Column: Interactive Screenshot & Expand Trigger -->
+        <div class="project-media-col">
+          <div class="project-preview-wrapper" role="button" tabindex="0"
+            aria-label="Click to expand CS2 Dashboard screenshot in full resolution"
+            title="Click to expand full resolution image">
+            <img src="imgs/quantedge.png" alt="CS2 Dashboard Pipeline" class="project-img-preview"
+              id="quantedge-img-active">
+            <div class="preview-scanlines" aria-hidden="true"></div>
+            <div class="preview-zoom-tag">
+              <span class="zoom-icon">⛶</span> FULL VIEW
+            </div>
+          </div>
+          <!-- Screenshot Selector Indicators -->
+          <div class="screenshot-nav" aria-label="CS2 Dashboard screenshot gallery">
+            <button class="thumb-dot active" data-img="imgs/quantedge.png" data-target="quantedge"
+              aria-label="Pipeline Overview">1</button>
+            <button class="thumb-dot" data-img="imgs/quantedge_2.png" data-target="quantedge"
+              aria-label="Scraping Metrics">2</button>
+            <button class="thumb-dot" data-img="imgs/quantedge_3.png" data-target="quantedge"
+              aria-label="Odds Calibration">3</button>
+            <button class="thumb-dot" data-img="imgs/quantedge_4.png" data-target="quantedge"
+              aria-label="Database Ledger">4</button>
+          </div>
+        </div>
+
+        <!-- Right Column: Project Copy & Technical Specs -->
+        <div class="project-info-col">
+          <div class="project-header-row">
+            <div class="title-with-marker">
+              <h2 class="project-title">/// 02 : CS2 DASHBOARD</h2>
+              <span class="section-marker" aria-hidden="true">[ REEL 02/03 ]</span>
+            </div>
+            <div class="project-tags">
+              <span class="tag">PYTHON</span>
+              <span class="tag">N8N</span>
+              <span class="tag">OLLAMA</span>
+              <span class="tag">POSTGRESQL</span>
+            </div>
+          </div>
+
+          <p class="project-desc">
+            Autonomous CS2 esports odds intelligence pipeline with automated 2-hour n8n ETL cycles,
+            FlareSolverr bypass, local Qwen 2.5 LLM HTML normalization, and market edge detection.
+          </p>
+
+          <div class="project-specs-grid">
+            <div class="spec-row">
+              <span class="spec-label">ORCHESTRATION:</span>
+              <span class="spec-value">n8n Automated 2-Hour ETL Cycles</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">LLM PARSING:</span>
+              <span class="spec-value">Local Qwen 2.5 via Ollama Backend</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">ANALYTICS:</span>
+              <span class="spec-value">Vig-Stripping & Implied Probability</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">DATABASE:</span>
+              <span class="spec-value">Normalized PostgreSQL Data Warehouse</span>
+            </div>
+          </div>
+
+          <div class="project-actions">
+            <a href="https://github.com/vversio/cs2-dashboard" target="_blank" rel="noopener noreferrer"
+              class="project-link-btn">
+              &gt; LAUNCH CODEBASE [↗]
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- Slide 3: StatMind (No Images - Architecture Telemetry View) -->
+    <article class="project-slide" id="project-slide-3" data-project-index="2" hidden>
+      <div class="project-card-layout">
+
+        <!-- Left Column: Pure CRT Architecture Telemetry Display (No Images) -->
+        <div class="project-media-col no-image-col">
+          <div class="project-telemetry-box">
+            <div class="telemetry-bar">
+              <span>/// STATMIND_AUTONOMOUS_ENGINE</span>
+              <span class="telemetry-badge">● LLM_DECISION</span>
+            </div>
+            <pre class="telemetry-code"><code>&gt; SYSTEM: StatMind Core Engine
+&gt; LOCAL LLM: Ollama (Qwen 2.5)
+&gt; AUTOMATION: Autonomous Feature Engineering
+&gt; COMPARISON: Multi-Model Validation
+&gt; METRICS: Precision, Recall, ROC-AUC
+&gt; PARADIGM: Decision-Maker Agent Loop
+&gt; TELEMETRY: 0 UI Dependencies / Headless</code></pre>
+          </div>
+        </div>
+
+        <!-- Right Column: Project Copy & Technical Specs -->
+        <div class="project-info-col">
+          <div class="project-header-row">
+            <div class="title-with-marker">
+              <h2 class="project-title">/// 03 : STATMIND</h2>
+              <span class="section-marker" aria-hidden="true">[ REEL 03/03 ]</span>
+            </div>
+            <div class="project-tags">
+              <span class="tag">PYTHON</span>
+              <span class="tag">OLLAMA</span>
+              <span class="tag">SCIKIT-LEARN</span>
+              <span class="tag">AUTONOMOUS-AI</span>
+            </div>
+          </div>
+
+          <p class="project-desc">
+            An autonomous ML agent built to run its own feature engineering and model comparison,
+            pushing a local LLM as an active decision-maker rather than a static chatbot.
+          </p>
+
+          <div class="project-specs-grid">
+            <div class="spec-row">
+              <span class="spec-label">CORE ROLE:</span>
+              <span class="spec-value">Autonomous ML Decision Agent</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">LLM ENGINE:</span>
+              <span class="spec-value">Local LLM Orchestration via Ollama</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">ML STACK:</span>
+              <span class="spec-value">Scikit-Learn / pandas / numpy</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">PARADIGM:</span>
+              <span class="spec-value">Self-Iterative Model Selection Loop</span>
+            </div>
+          </div>
+
+          <div class="project-actions">
+            <a href="https://github.com/vversio/StatMind" target="_blank" rel="noopener noreferrer"
+              class="project-link-btn">
+              &gt; LAUNCH CODEBASE [↗]
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+  </div>
+</div>
+
+
+                <!-- ================= TABPANEL 2: ABOUT ME (DEFAULT ACTIVE) ================= -->
+<div role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="0"
+  class="crt-tabpanel active-panel">
+  <div class="panel-content about-panel-content">
+
+    <!-- Chapter 1: My Story -->
+    <div class="about-slide active-slide" id="about-ch-1" data-chapter-index="0">
+      <div class="about-header-row">
+        <div class="title-with-marker">
+          <h2 class="section-heading">/// 01 : MY STORY</h2>
+          <span class="section-marker" aria-hidden="true">[ ARCHIVE // CH-01 ]</span>
+        </div>
+        <span class="about-axis-tag" aria-hidden="true"><span class="oscilloscope-wave">〜〜</span>
+          PRIMARY NARRATIVE</span>
+      </div>
+      <p class="about-lead">
+        I like taking something messy, an idea, a dataset, a broken device, and making it work. That's
+        the thread through everything I build: a CS degree gave me the fundamentals, but most of what I
+        actually know came from breaking things in my own until I understood why they broke. I
+        run a Proxmox server out of genuine curiosity about how systems actually hold together, not
+        because a class told me to. When I'm not building AI systems professionally, I'm usually
+        pointing that same instinct at something I care about less formally, right now that's an
+        automated pipeline quantifying CS2 esports matches, because if I'm going to watch the game
+        anyway, I might as well have the data arguing with me about it.
+      </p>
+      <div class="about-specs-grid">
+        <div class="spec-cell">
+          <span class="spec-label">EDUCATION:</span>
+          <span class="spec-val">BS Computer Science (Intelligent Systems), DLSU-D — 2026</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">HOW I BUILD:</span>
+          <span class="spec-val">crash it. trace it. fix it. own it.</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">LOCATION:</span>
+          <span class="spec-val">Tagaytay, Calabarzon, Philippines (Remote / Hybrid / Onsite)</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">OFF SCREEN:</span>
+          <span class="spec-val">Homelab tinkering, Testing out new ideas, Automating workflows</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 2: What I Build -->
+    <div class="about-slide" id="about-ch-2" data-chapter-index="1" hidden>
+      <div class="about-header-row">
+        <div class="title-with-marker">
+          <h2 class="section-heading">/// 02 : WHAT I BUILD</h2>
+          <span class="section-marker" aria-hidden="true">[ REEL 02/02 ]</span>
+        </div>
+        <span class="about-axis-tag" aria-hidden="true"><span class="oscilloscope-wave">〜〜</span>
+          PROJECTS & PHILOSOPHY</span>
+      </div>
+      <p class="about-lead-short">
+        I'd rather show you something real than tell you I'm capable. Every project below started as a
+        personal itch, not an assignment.
+      </p>
+
+      <div class="about-build-grid">
+        <div class="build-card">
+          <span class="build-name">STATMIND</span>
+          <p class="build-desc">An autonomous ML agent I built to run its own feature engineering and
+            model comparison, because I wanted to see how far I could push a local LLM as a
+            decision-maker, not just a chatbot.</p>
+        </div>
+        <div class="build-card">
+          <span class="build-name">POCKETPT</span>
+          <p class="build-desc">My thesis, and the project I'm proudest of: an AI rehab app I pushed
+            through 148 passing tests and zero static analysis issues, because I don't consider
+            something finished until I've tried to break it myself.</p>
+        </div>
+        <div class="build-card">
+          <span class="build-name">ESPORTS QUANT PIPELINE</span>
+          <p class="build-desc">A self-healing data pipeline tracking CS2 match data on a 2-hour cycle,
+            built purely because I wanted better answers than gut feeling when I watch a match.</p>
+        </div>
+        <div class="build-card">
+          <span class="build-name">PROXMOX HOMELAB</span>
+          <p class="build-desc">My actual playground: containers, Docker services, firewall rules I
+            wrote myself, all running because I like knowing exactly how my own infrastructure works.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-prof-callout">
+        <span class="prof-tag">PROFESSIONALLY:</span>
+        <p class="prof-text">
+          I spent a summer as a Prompt Engineer Intern at Open iT Asia. Rather than simple chatbot
+          prompting, my role was heavily focused on system architecture workflow optimization and
+          structured content development.
+          I architected a 22-tool Statistical Analysis AI Agent on Azure OpenAI, which was the first
+          time I got to bring that same
+          <em>"build it, validate it, trust nothing you haven't checked"</em> instinct into a live
+          production system.
+        </p>
+      </div>
+
+      <div class="about-prof-callout about-academic-callout">
+        <span class="prof-tag">ACADEMICALLY:</span>
+        <p class="prof-text">
+          Not everything I know came from side projects. Some of it came from being forced to understand
+          the fundamentals with no shortcuts. I wrote a bootable OS kernel in C and x86 Assembly
+          targeting 32-bit bare metal on QEMU, because my OS course didn't let me pretend I understood
+          memory and interrupts — I had to prove it. I mapped out ARP tables, gateway routing, and
+          network topology in Cisco Packet Tracer until the packets went where I told them to. And I
+          derived Decision Tree splits by hand using Weighted Entropy and Information Gain, because my
+          ML course wanted me to know why the math works, not just that it does. The classroom gave me
+          the foundations. Everything else is what I did with them.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+                <!-- ================= TABPANEL 3: SKILLS ================= -->
+<div role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" tabindex="-1" class="crt-tabpanel"
+  hidden>
+  <div class="panel-content skills-panel-content">
+    <div class="skills-header-row">
+      <div class="title-with-marker">
+        <h2 class="section-heading">/// CAPABILITIES & TECHNICAL MATRIX</h2>
+        <span class="section-marker" aria-hidden="true">[ DOMAIN // 0x05 ]</span>
+      </div>
+      <span class="skills-axis-code" aria-hidden="true">STATUS: ACTIVE COMPILATION</span>
+    </div>
+
+    <div class="skills-matrix">
+      <div class="skills-grid-motif" aria-hidden="true"></div>
+
+      <!-- Category 1: AI & Automation -->
+      <div class="skill-category">
+        <div class="category-header-wrap">
+          <span class="category-indicator">■</span>
+          <h3 class="category-title">AI & AUTOMATION</h3>
+        </div>
+        <ul class="skill-list">
+          <li>Azure OpenAI, Ollama (Local LLM Deployment)</li>
+          <li>Prompt Engineering, MCP Servers & Multi-Agent Systems</li>
+          <li>n8n Workflow Automation, LangSmith & LangChain</li>
+          <li>Computer Vision (OpenCV, YOLO), RAG (Collaborative)</li>
+        </ul>
+      </div>
+
+      <!-- Category 2: Languages & Frameworks -->
+      <div class="skill-category">
+        <div class="category-header-wrap">
+          <span class="category-indicator">■</span>
+          <h3 class="category-title">LANGUAGES & FRAMEWORKS</h3>
+        </div>
+        <ul class="skill-list">
+          <li>Python, JavaScript, TypeScript, SQL</li>
+          <li>React, Tailwind CSS</li>
+          <li>Flutter / Dart (Mobile AI Rehabilitation App)</li>
+          <li>HTML5, Modern CSS, Web Audio API, WebGL</li>
+        </ul>
+      </div>
+
+      <!-- Category 3: Data & Analysis -->
+      <div class="skill-category">
+        <div class="category-header-wrap">
+          <span class="category-indicator">■</span>
+          <h3 class="category-title">DATA & ANALYSIS</h3>
+        </div>
+        <ul class="skill-list">
+          <li>PostgreSQL (pgvector), Vector Databases</li>
+          <li>ETL & Data Transformation, Validation Layers</li>
+          <li>Statistical Analysis (ANOVA, PCA, Regression)</li>
+          <li>Python Data Stack (pandas, regression, clustering)</li>
+        </ul>
+      </div>
+
+      <!-- Category 4: Infrastructure & DevOps -->
+      <div class="skill-category">
+        <div class="category-header-wrap">
+          <span class="category-indicator">■</span>
+          <h3 class="category-title">INFRASTRUCTURE & DEVOPS</h3>
+        </div>
+        <ul class="skill-list">
+          <li>Linux (Ubuntu / Xubuntu), Docker Containerization</li>
+          <li>Proxmox VE Hypervisor, LXC Containers</li>
+          <li>Vercel Automated CI/CD Pipelines, Git Version Control</li>
+          <li>REST APIs, Webhooks, SSH Protocol, UFW Firewall</li>
+        </ul>
+      </div>
+
+      <!-- Category 5: Systems & Hardware Support -->
+      <div class="skill-category">
+        <div class="category-header-wrap">
+          <span class="category-indicator">■</span>
+          <h3 class="category-title">SYSTEMS & HARDWARE SUPPORT</h3>
+        </div>
+        <ul class="skill-list">
+          <li>Component Diagnostics (RAM, HDD/SSD, PSU, CMOS)</li>
+          <li>Boot/POST Troubleshooting & OS Installation (Win/Linux)</li>
+          <li>Networking Fundamentals (Static IP Config, ping, Wi-Fi)</li>
+          <li>Agile SDLC, Daily Standups & Sprints</li>
+        </ul>
+      </div>
+
+      <!-- Currently Building Bar (In-Progress Expansion) -->
+      <div class="currently-building-card">
+        <div class="building-header">
+          <span class="building-tag">CURRENTLY EXPANDING</span>
+          <span class="building-status">[ ACTIVE STUDY ]</span>
+        </div>
+        <p class="building-text">
+          <strong>Power BI, DAX, Power Query</strong> — Listed separately and honestly as in-progress
+          learning, building towards comprehensive BI analytics.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+                <!-- ================= TABPANEL 4: CONTACT ================= -->
+<div role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" tabindex="-1" class="crt-tabpanel"
+  hidden>
+  <div class="panel-content contact-panel-content">
+    <div class="contact-header-row">
+      <div class="title-with-marker">
+        <h2 class="section-heading">/// SECURE COMMS DIRECTORY</h2>
+        <span class="section-marker" aria-hidden="true">[ DIRECT UPLINK ]</span>
+      </div>
+      <span class="contact-axis-tag" aria-hidden="true">BAND: ALL-NODES</span>
+    </div>
+    <p class="contact-sub">SELECT A DIRECT UPLINK TO ESTABLISH TRANSMISSION WITH FRANCIS:</p>
+
+    <div class="contact-links-grid">
+      <a href="mailto:panganiban.fvj@gmail.com" class="contact-channel-card">
+        <div class="ch-icon-wrapper" aria-hidden="true">
+          <svg class="contact-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </div>
+        <span class="ch-code">[ MAIL ]</span>
+        <strong class="ch-label">ELECTRONIC DISPATCH</strong>
+        <span class="ch-val">panganiban.fvj@gmail.com</span>
+      </a>
+
+      <a href="https://github.com/vversio" target="_blank" rel="noopener noreferrer"
+        class="contact-channel-card">
+        <div class="ch-icon-wrapper" aria-hidden="true">
+          <svg class="contact-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <line x1="1.05" y1="12" x2="7" y2="12" />
+            <line x1="17.01" y1="12" x2="22.96" y2="12" />
+          </svg>
+        </div>
+        <span class="ch-code">[ GIT ]</span>
+        <strong class="ch-label">CODE REPOSITORY</strong>
+        <span class="ch-val">github.com/vversio</span>
+      </a>
+
+      <a href="https://www.linkedin.com/in/francis-vincent-panganiban" target="_blank"
+        rel="noopener noreferrer" class="contact-channel-card">
+        <div class="ch-icon-wrapper" aria-hidden="true">
+          <svg class="contact-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </div>
+        <span class="ch-code">[ LINK ]</span>
+        <strong class="ch-label">PROFESSIONAL NETWORK</strong>
+        <span class="ch-val">linkedin.com/in/francis-vincent-panganiban</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+
+                <!-- Terminal Help Modal (Hotkey: H) -->
+<div class="crt-modal-overlay" id="help-modal" hidden>
+  <div class="crt-terminal-box">
+    <div class="terminal-header">
+      <span>/// SIGNAL SYSTEM 2000 MANUAL & HELP</span>
+      <button class="terminal-close-btn" id="btn-close-help" aria-label="Close Manual">×</button>
+    </div>
+    <div class="terminal-body spec-body">
+      <p class="spec-title">TACTILE CRT DEVELOPER PORTFOLIO WORKSTATION</p>
+      <ul class="spec-list">
+        <li><strong>ROVING TABLIST:</strong> Use <code>[Arrow Keys]</code> to navigate section tabs;
+          press <code>[Enter]</code> or <code>[Space]</code> to switch channels.</li>
+        <li><strong>TRANSPORT CONTROLS:</strong> Use <code>[⏮ / ⏭]</code> buttons or
+          <code>[Home / End]</code> to cycle projects and biography chapters.
+        </li>
+        <li><strong>PERFORMANCE TIERS:</strong> Toggle Tier 1 (Full Effects), Tier 2 (Reduced), or Tier
+          3 (Minimal) using the FX key.</li>
+        <li><strong>AUDIO SYNTHESIZER:</strong> Click the speaker grille or press <code>[M]</code> to
+          toggle the procedural 4-voice arpeggiator.</li>
+      </ul>
+      <div class="terminal-footer">
+        <button class="term-btn" id="btn-dismiss-help">&gt; DISMISS MANUAL [ESC / H]</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Full-Resolution Image Lightbox Overlay -->
+<div class="crt-modal-overlay crt-lightbox-overlay" id="img-lightbox-modal" hidden>
+  <div class="crt-lightbox-box">
+    <div class="terminal-header lightbox-header">
+      <span id="lightbox-caption">/// FULL RESOLUTION TELEMETRY CAPTURE</span>
+      <button class="terminal-close-btn" id="btn-close-lightbox" aria-label="Close Lightbox">×</button>
+    </div>
+    <div class="lightbox-body">
+      <div class="lightbox-img-wrapper">
+        <img id="lightbox-img" src="" alt="Full resolution preview" class="lightbox-full-img">
+        <div class="lightbox-scanlines" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="lightbox-footer">
+      <button class="term-btn lightbox-dismiss-btn" id="btn-dismiss-lightbox">&gt; CLOSE EXPANDED VIEW
+        [ESC]</button>
+    </div>
+  </div>
+</div>
+
+<!-- Vintage CRT HUD Toast Notification -->
+<div class="vintage-toast" id="vintage-toast" hidden aria-live="polite">
+  <span class="toast-title" id="toast-title">SYSTEM NOTICE</span>
+  <span class="toast-msg" id="toast-msg">OPERATION COMPLETE</span>
+</div>
+
+<!-- CRT Power Shutdown Overlay -->
+<div class="crt-power-overlay" id="power-overlay" aria-hidden="true"></div>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RIGHT REGION: UTILITIES, INSPECTION & AUDIO MONITOR ================= -->
+<aside class="control-wing right-wing" aria-label="System Utilities">
+
+  <div class="wing-content-stack">
+
+    <div class="control-group-header">
+      <span class="group-label">SYSTEM UTILITIES</span>
+      <span class="group-spec" aria-hidden="true">UNIT B-02</span>
+    </div>
+
+    <!-- Physical Utility Keycaps Bank (Matches Left Side Channel Selector Bank) -->
+    <div class="utility-selector-bank">
+      <!-- Utility Keycap 1: Help / System Guide -->
+      <button class="keycap key-cyan" id="btn-help" aria-label="System Manual & Help"
+        title="System Manual (Hotkey: H)">
+        <span class="key-indicator" aria-hidden="true"></span>
+        <span class="key-title">HELP / MANUAL</span>
+        <span class="key-subtext">SYSTEM GUIDE [H]</span>
+      </button>
+
+      <!-- Utility Keycap 2: Performance FX Tier Toggle -->
+      <button class="keycap key-bone" id="btn-fx-toggle" aria-label="Performance FX Tier"
+        title="Toggle Performance Tier (Tier 1/2/3)">
+        <span class="key-title">EFFECTS TIER</span>
+        <span class="key-subtext" id="fx-tier-label">TIER 1 (FULL)</span>
+      </button>
+    </div>
+
+    <!-- Hardware Inspection / Diagnostics Plate -->
+    <div class="inspection-plate" aria-hidden="true">
+      <div class="inspect-header">
+        <span class="inspect-title">/// SYSTEM INSPECTION</span>
+        <span class="inspect-badge">ACTIVE</span>
+      </div>
+      <div class="inspect-grid">
+        <div class="inspect-cell"><span class="i-lbl">BUFFER:</span> <span class="i-val val-green">60 FPS</span>
+        </div>
+        <div class="inspect-cell"><span class="i-lbl">SHADER:</span> <span
+            class="i-val val-green">GL-COMPAT</span></div>
+        <div class="inspect-cell"><span class="i-lbl">AUDIO:</span> <span class="i-val val-amber">WEBAUDIO</span>
+        </div>
+        <div class="inspect-cell"><span class="i-lbl">AUX-2:</span> <span class="i-val val-dim">STANDBY</span>
+        </div>
+      </div>
+      <div class="inspect-bar-track">
+        <div class="inspect-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Audio Monitor Chamber with Acoustic Bevel & Phones Jack -->
+    <div class="audio-monitor-chamber">
+      <div class="monitor-header" aria-hidden="true">
+        <span class="m-title">AUDIO MONITOR</span>
+        <span class="m-freq">50Hz-16kHz</span>
+      </div>
+
+      <!-- Perforated Circular Speaker Grille with VU Peak Meter -->
+      <div class="speaker-assembly" id="speaker-assembly" role="button" tabindex="0"
+        aria-label="Toggle Background Synthesizer Music" title="Click to Toggle 80s Synthwave Music (Hotkey: M)">
+        <div class="speaker-rim" aria-hidden="true">
+          <div class="speaker-grille">
+            <svg viewBox="0 0 100 100" class="grille-svg" aria-hidden="true">
+              <circle cx="50" cy="50" r="2.5" class="grille-hole center-hole" />
+              <g class="ring-1">
+                <circle cx="50" cy="42" r="2.2" />
+                <circle cx="58" cy="50" r="2.2" />
+                <circle cx="50" cy="58" r="2.2" />
+                <circle cx="42" cy="50" r="2.2" />
+                <circle cx="56" cy="44" r="2.2" />
+                <circle cx="56" cy="56" r="2.2" />
+                <circle cx="44" cy="56" r="2.2" />
+                <circle cx="44" cy="44" r="2.2" />
+              </g>
+              <g class="ring-2">
+                <circle cx="50" cy="34" r="2.2" />
+                <circle cx="66" cy="50" r="2.2" />
+                <circle cx="50" cy="66" r="2.2" />
+                <circle cx="34" cy="50" r="2.2" />
+                <circle cx="61" cy="39" r="2.2" />
+                <circle cx="61" cy="61" r="2.2" />
+                <circle cx="39" cy="61" r="2.2" />
+                <circle cx="39" cy="39" r="2.2" />
+              </g>
+              <g class="ring-3">
+                <circle cx="50" cy="26" r="2.0" />
+                <circle cx="74" cy="50" r="2.0" />
+                <circle cx="50" cy="74" r="2.0" />
+                <circle cx="26" cy="50" r="2.0" />
+                <circle cx="67" cy="33" r="2.0" />
+                <circle cx="67" cy="67" r="2.0" />
+                <circle cx="33" cy="67" r="2.0" />
+                <circle cx="33" cy="33" r="2.0" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Dynamic Audio Soundwaves & Peak VU Indicator -->
+        <div class="speaker-telemetry-row">
+          <div class="speaker-soundwaves" id="soundwaves-indicator" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="speaker-vu-meter" aria-hidden="true">
+            <span class="vu-led led-green active"></span>
+            <span class="vu-led led-green active"></span>
+            <span class="vu-led led-amber"></span>
+            <span class="vu-led led-red"></span>
+          </div>
+        </div>
+        <span class="speaker-label" id="speaker-status-label">BGM: OFF [M]</span>
+      </div>
+
+      <!-- Phones Jack Socket -->
+      <div class="monitor-jack-socket" aria-hidden="true">
+        <div class="jack-bezel">
+          <div class="jack-hole"></div>
+        </div>
+        <span class="jack-label">PHONES [8-600Ω]</span>
+      </div>
+    </div>
+
+    <!-- Receiver Calibration Deck (Analog CRT Broadcast Vertical Faders) -->
+    <div class="right-wing-tuning-bay">
+      <div class="tuning-deck-housing">
+        <div class="tuning-deck-header" aria-hidden="true">
+          <span class="tuning-deck-id">RECEIVER CALIBRATION</span>
+          <div class="tp-sensor-inline">
+            <span class="footer-tp-label">TP-02</span>
+            <div class="aux-sensor" id="btn-degauss-trigger" role="button" tabindex="0" aria-label="Degauss CRT"
+              title="Degauss CRT Tube Discharge">
+              <div class="sensor-eye"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Channel Analog CRT Fader Rack -->
+        <div class="crt-faders-rack">
+
+          <!-- Channel 1: TRACK / GLITCH Fader -->
+          <div class="fader-channel">
+            <span class="fader-label">TRACK</span>
+            <div class="fader-slot-well" id="slider-track-fx" data-slider="fx" role="slider"
+              aria-label="CRT Tracking Calibration" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+              tabindex="0" title="CRT Track Filter (Drag up/down or Arrow Keys)">
+              <div class="fader-scale-ticks left-ticks" aria-hidden="true">
+                <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
+              </div>
+              <div class="fader-track-groove">
+                <div class="fader-cap fader-charcoal" id="fader-thumb-fx" style="bottom: 50%;">
+                  <div class="fader-grip-ridges" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="fader-center-line" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="fader-scale-ticks right-ticks" aria-hidden="true">
+                <span>+</span><span>·</span><span>0</span><span>·</span><span>-</span>
+              </div>
+            </div>
+            <span class="fader-val-readout" id="readout-fx">50%</span>
+          </div>
+
+          <!-- Channel 2: GAIN / VOL Fader -->
+          <div class="fader-channel">
+            <span class="fader-label">GAIN</span>
+            <div class="fader-slot-well" id="slider-track-vol" data-slider="vol" role="slider"
+              aria-label="Master Audio Gain" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" tabindex="0"
+              title="Master Audio Gain (Drag up/down or Arrow Keys)">
+              <div class="fader-scale-ticks left-ticks" aria-hidden="true">
+                <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
+              </div>
+              <div class="fader-track-groove">
+                <div class="fader-cap fader-silver" id="fader-thumb-vol" style="bottom: 70%;">
+                  <div class="fader-grip-ridges" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="fader-center-line" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="fader-scale-ticks right-ticks" aria-hidden="true">
+                <span>+</span><span>·</span><span>0</span><span>·</span><span>-</span>
+              </div>
+            </div>
+            <span class="fader-val-readout" id="readout-vol">70%</span>
+          </div>
+
+          <!-- Channel 3: TONE Filter Fader -->
+          <div class="fader-channel">
+            <span class="fader-label">TONE</span>
+            <div class="fader-slot-well" id="slider-track-tone" data-slider="tone" role="slider"
+              aria-label="Audio Tone Filter" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0"
+              title="Audio Tone Filter (Drag up/down or Arrow Keys)">
+              <div class="fader-scale-ticks left-ticks" aria-hidden="true">
+                <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
+              </div>
+              <div class="fader-track-groove">
+                <div class="fader-cap fader-charcoal" id="fader-thumb-tone" style="bottom: 50%;">
+                  <div class="fader-grip-ridges" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="fader-center-line" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="fader-scale-ticks right-ticks" aria-hidden="true">
+                <span>+</span><span>·</span><span>0</span><span>·</span><span>-</span>
+              </div>
+            </div>
+            <span class="fader-val-readout" id="readout-tone">50%</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</aside>
+
+
+    </div>
+
+    <!-- ================= BOTTOM REGION: BELIEVABLE ANALOG TRANSPORT & RECEIVER STRIP ================= -->
+<footer class="chassis-footer" aria-label="Workstation Hardware Control Deck">
+
+  <!-- Module 1: Signal Meter, Slats & Standby Warning Indicator -->
+  <div class="footer-signal-bay">
+    <div class="crt-slats" aria-hidden="true">
+      <span class="slat"></span>
+      <span class="slat"></span>
+      <span class="slat"></span>
+      <span class="slat"></span>
+    </div>
+
+    <div class="signal-meter-unit" aria-hidden="true">
+      <div class="sig-meter-top">
+        <span class="sig-bay-title">SIGNAL MONITOR</span>
+        <span class="sig-cal-scale">0 · · 50 · · 100</span>
+      </div>
+      <div class="sig-meter-track">
+        <span class="sig-bracket sig-weak">WEAK</span>
+        <span class="sig-bracket sig-nominal active">NOMINAL [99.4%]</span>
+        <span class="sig-bracket sig-hot">HOT</span>
+      </div>
+    </div>
+
+    <div class="chassis-standby-unit" aria-hidden="true">
+      <span class="standby-pilot-led active"></span>
+      <span class="standby-label">STANDBY / READY</span>
+    </div>
+  </div>
+
+  <!-- Module 2: Dark Recessed Transport Window & Mint Chapter Indicator -->
+  <div class="footer-transport-window" id="transport-container" role="group"
+    aria-label="Analog transport pagination">
+    <div class="transport-drum-frame">
+      <button class="transport-btn step-prev" id="btn-transport-prev" aria-label="Previous item">
+        <span class="btn-symbol">⏮</span> <span class="btn-text">STEP</span>
+      </button>
+
+      <div class="transport-display-pocket">
+        <div class="transport-meter-ticks" aria-hidden="true">| · · · · |</div>
+        <span class="sig-osd__counter" id="transport-counter" aria-live="polite">CHAPTER 01 / 02</span>
+        <div class="transport-meter-ticks" aria-hidden="true">| · · · · |</div>
+      </div>
+
+      <button class="transport-btn step-next" id="btn-transport-next" aria-label="Next item">
+        <span class="btn-text">STEP</span> <span class="btn-symbol">⏭</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Module 3: Auxiliary RF Terminal Plate -->
+  <div class="footer-aux-bay" aria-hidden="true">
+    <div class="aux-terminal-plate">
+      <div class="aux-pilot-row">
+        <span class="aux-led"></span>
+        <span class="aux-text">AUX-2 RX [STANDBY]</span>
+      </div>
+      <span class="aux-sub">TERMINATION: 75Ω HIGH-Z</span>
+    </div>
+  </div>
+
+</footer>
+
+
+  </main>
+
+  <!-- MOBILE ONLY REMINDER SCREEN -->
+<div class="sig-mobile-reminder" id="mobile-reminder" aria-live="polite">
+  <div class="sig-mobile-reminder__content">
+    <div class="sig-mobile-reminder__terminal">
+      <div class="sig-mobile-reminder__header">
+        <span class="sig-mobile-reminder__title">/// SYSTEM ERROR: UNSUPPORTED VIEWPORT</span>
+      </div>
+      <div class="sig-mobile-reminder__body">
+        <p class="sig-mobile-reminder__alert">ATTENTION: DESKTOP WORKSTATION REQUIRED</p>
+        <p class="sig-mobile-reminder__text">
+          This portfolio is built as an integrated developer workstation chassis designed for large screens,
+          keyboard/mouse, and physical controls.
+        </p>
+        <p class="sig-mobile-reminder__hint">
+          Please return on a desktop/laptop computer to experience the full tactile workstation environment.
+        </p>
+        <div class="sig-mobile-reminder__metadata">
+          <span>LOC_SYS: PORTABLE_NODE_DETECTED</span>
+          <span>UPLINK: SHUTDOWN</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Interactive Scripts -->
+  <script src="src/js/audio.js"></script>
+  <script src="src/js/app.js"></script>
+</body>
+
+</html>

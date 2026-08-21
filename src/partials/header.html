@@ -1,0 +1,50 @@
+<!-- ================= TOP REGION: IDENTITY, TITLE, CONNECTION STATE, CLOCK & POWER ================= -->
+<header class="chassis-header">
+
+  <!-- Zone 1: Identity & Broadcast Hardware Nameplate -->
+  <div class="header-zone zone-brand">
+    <div class="hardware-nameplate" aria-label="Signal SG-80 Broadcast Archive Receiver">
+      <div class="plate-rivet r-tl" aria-hidden="true"></div>
+      <div class="plate-rivet r-tr" aria-hidden="true"></div>
+      <div class="plate-rivet r-bl" aria-hidden="true"></div>
+      <div class="plate-rivet r-br" aria-hidden="true"></div>
+      <div class="nameplate-brand">
+        <h1 class="brand-title">SIGNAL</h1>
+        <span class="nameplate-series">SG-80 // ARCHIVE RECEIVER</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zone 2: System Title & Live Connection State -->
+  <div class="header-zone zone-center">
+    <div class="station-legend-plate">
+      <div class="system-title">FRANCIS PANGANIBAN // PORTFOLIO</div>
+      <div class="header-telemetry-row" aria-hidden="true">
+        <span class="conn-state"><span class="conn-dot"></span> RF SYNC: LOCKED</span>
+        <span class="telemetry-sep">|</span>
+        <span class="carrier-tag">142.85 MHz NOMINAL</span>
+        <span class="telemetry-sep">|</span>
+        <span class="band-tag">BAND: VHF/UHF 75Ω</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zone 3: Live System Clock & Physical Power Assembly -->
+  <div class="header-zone zone-power">
+    <div class="sys-clock-block" aria-hidden="true">
+      <span class="sys-clock-label">SYS TIME</span>
+      <span class="sys-clock-val" id="top-sys-clock">00:00:00 UTC</span>
+    </div>
+
+    <div class="power-assembly">
+      <button class="power-button" id="btn-power" aria-label="Power Switch" title="Power CRT On / Off (Hotkey: P)">
+        <span class="power-symbol">⏻</span>
+      </button>
+      <div class="power-led-group">
+        <span class="power-led active" id="power-led" aria-hidden="true"></span>
+        <span class="power-label">PWR</span>
+      </div>
+    </div>
+  </div>
+
+</header>

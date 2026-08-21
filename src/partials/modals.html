@@ -1,0 +1,55 @@
+<!-- Terminal Help Modal (Hotkey: H) -->
+<div class="crt-modal-overlay" id="help-modal" hidden>
+  <div class="crt-terminal-box">
+    <div class="terminal-header">
+      <span>/// SIGNAL SYSTEM 2000 MANUAL & HELP</span>
+      <button class="terminal-close-btn" id="btn-close-help" aria-label="Close Manual">×</button>
+    </div>
+    <div class="terminal-body spec-body">
+      <p class="spec-title">TACTILE CRT DEVELOPER PORTFOLIO WORKSTATION</p>
+      <ul class="spec-list">
+        <li><strong>ROVING TABLIST:</strong> Use <code>[Arrow Keys]</code> to navigate section tabs;
+          press <code>[Enter]</code> or <code>[Space]</code> to switch channels.</li>
+        <li><strong>TRANSPORT CONTROLS:</strong> Use <code>[⏮ / ⏭]</code> buttons or
+          <code>[Home / End]</code> to cycle projects and biography chapters.
+        </li>
+        <li><strong>PERFORMANCE TIERS:</strong> Toggle Tier 1 (Full Effects), Tier 2 (Reduced), or Tier
+          3 (Minimal) using the FX key.</li>
+        <li><strong>AUDIO SYNTHESIZER:</strong> Click the speaker grille or press <code>[M]</code> to
+          toggle the procedural 4-voice arpeggiator.</li>
+      </ul>
+      <div class="terminal-footer">
+        <button class="term-btn" id="btn-dismiss-help">&gt; DISMISS MANUAL [ESC / H]</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Full-Resolution Image Lightbox Overlay -->
+<div class="crt-modal-overlay crt-lightbox-overlay" id="img-lightbox-modal" hidden>
+  <div class="crt-lightbox-box">
+    <div class="terminal-header lightbox-header">
+      <span id="lightbox-caption">/// FULL RESOLUTION TELEMETRY CAPTURE</span>
+      <button class="terminal-close-btn" id="btn-close-lightbox" aria-label="Close Lightbox">×</button>
+    </div>
+    <div class="lightbox-body">
+      <div class="lightbox-img-wrapper">
+        <img id="lightbox-img" src="" alt="Full resolution preview" class="lightbox-full-img">
+        <div class="lightbox-scanlines" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="lightbox-footer">
+      <button class="term-btn lightbox-dismiss-btn" id="btn-dismiss-lightbox">&gt; CLOSE EXPANDED VIEW
+        [ESC]</button>
+    </div>
+  </div>
+</div>
+
+<!-- Vintage CRT HUD Toast Notification -->
+<div class="vintage-toast" id="vintage-toast" hidden aria-live="polite">
+  <span class="toast-title" id="toast-title">SYSTEM NOTICE</span>
+  <span class="toast-msg" id="toast-msg">OPERATION COMPLETE</span>
+</div>
+
+<!-- CRT Power Shutdown Overlay -->
+<div class="crt-power-overlay" id="power-overlay" aria-hidden="true"></div>

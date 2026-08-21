@@ -1,0 +1,22 @@
+{
+  "name": "vversio-portfolio",
+  "version": "1.0.0",
+  "description": "Tactile 1980s Retro-Futuristic CRT Developer Portfolio & Intelligent Systems Workstation",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js && npx -y serve . -p 3000",
+    "start": "node build.js && npx -y serve . -p 3000",
+    "preview": "npx -y serve . -p 3000"
+  },
+  "keywords": [
+    "portfolio",
+    "crt",
+    "retro-futurism",
+    "synthwave",
+    "web-audio",
+    "intelligent-systems",
+    "skeuomorphism"
+  ],
+  "author": "Francis Vincent Panganiban",
+  "license": "MIT"
+}
