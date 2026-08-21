@@ -19,5 +19,8 @@
     "skeuomorphism"
   ],
   "author": "Francis Vincent Panganiban",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.109.0"
+  }
 }
