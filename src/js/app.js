@@ -141,6 +141,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- UPDATE VCR TRANSPORT DISPLAY ---
   function updateTransportState() {
+    // New page, so start reading from the top
+    panels[activeSection].scrollTop = 0;
+
     if (activeSection === 'about') {
       transportCounter.textContent = `PART ${currentAboutChapter + 1} OF ${aboutSlides.length}`;
       btnTransportPrev.disabled = (currentAboutChapter === 0);
@@ -307,6 +310,9 @@ document.addEventListener('DOMContentLoaded', () => {
         lightboxImg.src = img.src;
         lightboxCaption.textContent = img.alt;
         lightboxModal.hidden = false;
+        // On phones the picture is wider than the screen: start in the middle
+        const frame = lightboxImg.parentElement;
+        frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2;
         audio.playKeyClick(true);
       }
     });

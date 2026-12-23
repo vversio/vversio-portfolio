@@ -1933,86 +1933,6 @@ html, body {
 }
 
 /* ==========================================================================
-   MOBILE ONLY REMINDER SCREEN (Strictly Enforced Architecture Contract)
-   ========================================================================== */
-.sig-mobile-reminder {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background-color: #091e1d;
-  color: #5efeca;
-  font-family: 'VT323', monospace;
-  padding: 24px;
-  box-sizing: border-box;
-  align-items: center;
-  justify-content: center;
-  z-index: 999999;
-}
-
-.sig-mobile-reminder__content {
-  max-width: 480px;
-  width: 100%;
-}
-
-.sig-mobile-reminder__terminal {
-  border: 2px solid #31a592;
-  border-radius: 6px;
-  background-color: #050506;
-  padding: 20px;
-  box-shadow: 0 0 20px rgba(9, 30, 29, 0.8);
-}
-
-.sig-mobile-reminder__header {
-  border-bottom: 2px solid #31a592;
-  padding-bottom: 10px;
-  margin-bottom: 16px;
-}
-
-.sig-mobile-reminder__title {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  color: #d74b39;
-  font-weight: bold;
-}
-
-.sig-mobile-reminder__body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.sig-mobile-reminder__alert {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #d74b39;
-  margin: 0;
-  text-shadow: 0 0 4px rgba(215, 75, 57, 0.5);
-}
-
-.sig-mobile-reminder__text {
-  font-size: 1.2rem;
-  line-height: 1.4;
-  margin: 0;
-}
-
-.sig-mobile-reminder__hint {
-  font-size: 1rem;
-  line-height: 1.4;
-  color: #31a592;
-  margin: 0;
-}
-
-@media (max-width: 900px) {
-  #crt-chassis {
-    display: none !important;
-  }
-  .sig-mobile-reminder {
-    display: flex !important;
-  }
-}
-
-/* ==========================================================================
    PERFORMANCE TIERS & ACCESSIBILITY MOTION CONTRACT
    - Tier 1 (Full): All phosphor luminescence, scanline raster, tracking band & reflections active.
    - Tier 2 (Reduced): Grain and rare shimmer animations disabled, scanlines and tracking band kept static.
@@ -2370,3 +2290,227 @@ body.crt-booted .crt-boot-skip-hint {
   }
 }
 
+/* ==========================================================================
+   PHONES AND SMALL TABLETS
+   The same set, as a handheld: tube on top, Back / Next and the four channel
+   keys underneath where a thumb can reach. The second condition catches phones
+   held sideways, which can be wider than 900px.
+   ========================================================================== */
+@media (max-width: 900px), (max-height: 500px) {
+  html,
+  body {
+    min-height: 0;
+    max-height: none;
+    height: 100vh;
+    height: 100dvh;
+    overscroll-behavior: none;
+  }
+
+  .grand-chassis {
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    gap: 12px;
+  }
+
+  /* Side controls are for mouse and keyboard; everything else joins one column */
+  .chassis-fastener-group,
+  .right-wing,
+  .now-showing,
+  .case-vents,
+  .case-engraving,
+  .footer-shortcuts,
+  .zone-brand,
+  .sys-clock-label,
+  .sys-clock-val,
+  .power-label,
+  .ch-num-badge,
+  .ch-sub,
+  .crt-boot-skip-hint {
+    display: none;
+  }
+
+  .workstation-body {
+    display: contents;
+  }
+
+  .crt-shell-inset { order: 1; flex: 1; }
+  .chassis-footer { order: 2; }
+  .left-wing { order: 3; }
+
+  .chassis-header {
+    grid-template-columns: 1fr auto;
+    padding: 0 4px;
+  }
+
+  .zone-center { text-align: left; }
+  .system-title { font-size: 19px; }
+  .system-subtitle { font-size: clamp(9.5px, 3vw, 12px); white-space: nowrap; }
+
+  .power-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .crt-inner-bezel {
+    padding: 9px 9px 11px;
+    border-radius: 28px;
+  }
+
+  .crt-cavity { border-radius: 21px; padding: 4px; }
+  .crt-rubber-gasket { border-radius: 18px; }
+
+  .chassis-footer { grid-template-columns: 1fr; }
+  .footer-transport-window { justify-content: space-between; }
+  .transport-btn { flex: none; width: clamp(72px, 23vw, 110px); height: 46px; }
+  .sig-osd__counter { flex: 1; width: auto; max-width: 320px; white-space: nowrap; }
+
+  .left-wing { padding: 0; }
+  .wing-content-stack { height: auto; }
+
+  .channel-selector-bank {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .channel-btn { height: 56px; }
+
+  .channel-btn .key-top {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .ch-title {
+    font-size: clamp(10px, 2.9vw, 14px);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  /* ---- On the tube: one column, readable sizes ---- */
+  .crt-tabpanel {
+    padding: 10px 16px 24px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .panel-content { justify-content: flex-start; }
+
+  .section-heading,
+  .project-title {
+    font-size: 21px;
+    letter-spacing: 0.06em;
+  }
+
+  .about-lead,
+  .about-lead-short,
+  .project-desc,
+  .skill-list,
+  .building-text,
+  .spec-val {
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: 0;
+  }
+
+  .build-desc,
+  .prof-text,
+  .run-steps,
+  .spec-list {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .build-name { font-size: 14px; }
+  .prof-tag, .spec-label { font-size: 11px; }
+  .project-tech, .run-note { font-size: 13px; }
+
+  .about-specs-grid,
+  .about-build-grid,
+  .project-info-row,
+  .skill-category {
+    grid-template-columns: 1fr;
+  }
+
+  .about-specs-grid,
+  .about-build-grid { gap: 10px; }
+  .build-card, .about-prof-callout { padding: 12px 14px; gap: 6px; }
+  .about-prof-callout { margin-top: 10px; }
+
+  .skill-category { gap: 6px; padding: 14px 0; }
+  .category-title { font-size: 13px; }
+  .skill-list { display: block; }
+  .skill-list li { display: list-item; }
+  .skill-list li + li { margin-top: 4px; }
+  .skill-list li:not(:last-child)::after { content: none; }
+
+  .project-preview-wrapper { width: 100%; }
+  .project-info-row { gap: 16px; }
+  .project-side { max-width: none; }
+
+  .project-link-btn {
+    padding: 13px 18px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .screenshot-nav { gap: 8px; }
+
+  .thumb-dot {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .preview-zoom-tag { font-size: 11px; padding: 4px 8px; }
+
+  .contact-channel-card {
+    grid-template-columns: 38px 1fr;
+    gap: 2px 14px;
+    padding: 14px;
+  }
+
+  .ch-icon-wrapper { grid-row: 1 / 3; }
+  .ch-val { grid-column: 2; font-size: 14px; letter-spacing: 0; overflow-wrap: anywhere; }
+
+  /* Enlarged screenshots stay big; drag sideways to look around */
+  .crt-modal-overlay { padding: 10px; }
+  .crt-lightbox-box,
+  .crt-terminal-box { display: flex; flex-direction: column; width: 100%; max-height: 100%; }
+  .terminal-header { flex: none; }
+  .lightbox-footer { display: none; }
+  .terminal-body { overflow-y: auto; }
+  .lightbox-body { display: flex; flex-direction: column; min-height: 0; }
+  .lightbox-img-wrapper { display: block; flex: 0 1 auto; min-height: 0; max-height: none; overflow: auto; }
+  .lightbox-full-img { display: block; width: 860px; height: auto; max-width: none; max-height: none; }
+  .lightbox-scanlines { display: none; }
+  .terminal-close-btn { min-width: 44px; min-height: 44px; font-size: 22px; }
+  .term-btn { min-height: 44px; font-size: 13px; }
+
+  /* Constantly repainting layers cost battery for little gain at this size */
+  .crt-screen,
+  .crt-phosphor-grain,
+  .crt-signal-shimmer,
+  .crt-bloom-layer { animation: none; }
+}
+
+/* Phone held sideways: channel keys down the left, tube on the right */
+@media (max-height: 500px) and (orientation: landscape) {
+  .grand-chassis {
+    display: grid;
+    grid-template: "nav tube" minmax(0, 1fr) "step tube" auto / 190px minmax(0, 1fr);
+    gap: 10px 14px;
+    padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+  }
+
+  .chassis-header { display: none; }
+  .crt-shell-inset { grid-area: tube; }
+  .left-wing { grid-area: nav; }
+  .chassis-footer { grid-area: step; }
+
+  .channel-selector-bank { grid-template-columns: 1fr; gap: 6px; }
+  .wing-content-stack, .channel-selector-bank { height: 100%; }
+  .channel-btn { height: auto; min-height: 44px; }
+  .ch-title { font-size: 13px; }
+
+  .sig-osd__counter { display: none; }
+  .transport-btn { flex: 1; width: auto; height: 44px; }
+}
