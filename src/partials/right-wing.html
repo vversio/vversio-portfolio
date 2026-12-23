@@ -3,182 +3,92 @@
 
   <div class="wing-content-stack">
 
-    <div class="control-group-header">
-      <span class="group-label">CONTROLS</span>
-    </div>
-
     <!-- Physical Utility Keycaps Bank (Matches Left Side Channel Selector Bank) -->
     <div class="utility-selector-bank">
       <!-- Utility Keycap 1: Help / System Guide -->
-      <button class="keycap key-cyan" id="btn-help" aria-label="Help"
+      <button class="keycap key" id="btn-help" aria-label="Help"
         title="Help (H)">
-        <span class="key-title">HELP</span>
-        <span class="key-subtext">Press H</span>
+        <span class="key-body"><span class="key-top">
+          <span class="key-title">HELP</span>
+          <span class="key-subtext">Press H</span>
+        </span></span>
       </button>
 
       <!-- Utility Keycap 2: Performance FX Tier Toggle -->
-      <button class="keycap key-bone" id="btn-fx-toggle" aria-label="Screen effects"
+      <button class="keycap key" id="btn-fx-toggle" aria-label="Screen effects"
         title="Screen effects: full, reduced or off">
-        <span class="key-title">SCREEN EFFECTS</span>
-        <span class="key-subtext" id="fx-tier-label">Full</span>
+        <span class="key-body"><span class="key-top">
+          <span class="key-title">SCREEN EFFECTS</span>
+          <span class="key-subtext" id="fx-tier-label">Full</span>
+        </span></span>
       </button>
     </div>
 
-    <!-- Audio Monitor Chamber with Acoustic Bevel & Phones Jack -->
-    <div class="audio-monitor-chamber">
-      <div class="monitor-header" aria-hidden="true">
-        <span class="m-title">MUSIC</span>
+    <!-- Speaker (press to play music) -->
+    <div class="speaker-assembly" id="speaker-assembly" role="button" tabindex="0"
+      aria-label="Play or stop music" title="Play or stop music (M)">
+      <div class="speaker-grille" aria-hidden="true"></div>
+      <div class="speaker-readout">
+        <span class="vu-led" aria-hidden="true"></span>
+        <span class="print">MUSIC</span>
+        <span class="speaker-label" id="speaker-status-label">Off (press M)</span>
+      </div>
+    </div>
+
+    <!-- Faders -->
+    <div class="crt-faders-rack">
+
+      <!-- Channel 1: TRACK / GLITCH Fader -->
+      <div class="fader-channel">
+        <span class="fader-label">TRACKING</span>
+        <div class="fader-slot-well" id="slider-track-fx" data-slider="fx" role="slider"
+          aria-label="Tracking" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+          tabindex="0" title="Tracking (Drag up/down or Arrow Keys)">
+          <div class="fader-track-groove">
+            <div class="fader-cap" id="fader-thumb-fx" style="bottom: 50%;">
+              <div class="fader-center-line" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <span class="fader-val-readout" id="readout-fx">50%</span>
       </div>
 
-      <!-- Perforated Circular Speaker Grille with VU Peak Meter -->
-      <div class="speaker-assembly" id="speaker-assembly" role="button" tabindex="0"
-        aria-label="Play or stop music" title="Play or stop music (M)">
-        <div class="speaker-rim" aria-hidden="true">
-          <div class="speaker-grille">
-            <svg viewBox="0 0 100 100" class="grille-svg" aria-hidden="true">
-              <circle cx="50" cy="50" r="2.5" class="grille-hole center-hole" />
-              <g class="ring-1">
-                <circle cx="50" cy="42" r="2.2" />
-                <circle cx="58" cy="50" r="2.2" />
-                <circle cx="50" cy="58" r="2.2" />
-                <circle cx="42" cy="50" r="2.2" />
-                <circle cx="56" cy="44" r="2.2" />
-                <circle cx="56" cy="56" r="2.2" />
-                <circle cx="44" cy="56" r="2.2" />
-                <circle cx="44" cy="44" r="2.2" />
-              </g>
-              <g class="ring-2">
-                <circle cx="50" cy="34" r="2.2" />
-                <circle cx="66" cy="50" r="2.2" />
-                <circle cx="50" cy="66" r="2.2" />
-                <circle cx="34" cy="50" r="2.2" />
-                <circle cx="61" cy="39" r="2.2" />
-                <circle cx="61" cy="61" r="2.2" />
-                <circle cx="39" cy="61" r="2.2" />
-                <circle cx="39" cy="39" r="2.2" />
-              </g>
-              <g class="ring-3">
-                <circle cx="50" cy="26" r="2.0" />
-                <circle cx="74" cy="50" r="2.0" />
-                <circle cx="50" cy="74" r="2.0" />
-                <circle cx="26" cy="50" r="2.0" />
-                <circle cx="67" cy="33" r="2.0" />
-                <circle cx="67" cy="67" r="2.0" />
-                <circle cx="33" cy="67" r="2.0" />
-                <circle cx="33" cy="33" r="2.0" />
-              </g>
-            </svg>
+      <!-- Channel 2: GAIN / VOL Fader -->
+      <div class="fader-channel">
+        <span class="fader-label">VOLUME</span>
+        <div class="fader-slot-well" id="slider-track-vol" data-slider="vol" role="slider"
+          aria-label="Volume" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" tabindex="0"
+          title="Volume (Drag up/down or Arrow Keys)">
+          <div class="fader-track-groove">
+            <div class="fader-cap" id="fader-thumb-vol" style="bottom: 70%;">
+              <div class="fader-center-line" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
+        <span class="fader-val-readout" id="readout-vol">70%</span>
+      </div>
 
-        <!-- Dynamic Audio Soundwaves & Peak VU Indicator -->
-        <div class="speaker-telemetry-row">
-          <div class="speaker-soundwaves" id="soundwaves-indicator" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </div>
-          <div class="speaker-vu-meter" aria-hidden="true">
-            <span class="vu-led led-green"></span>
-            <span class="vu-led led-green"></span>
-            <span class="vu-led led-amber"></span>
-            <span class="vu-led led-red"></span>
+      <!-- Channel 3: TONE Filter Fader -->
+      <div class="fader-channel">
+        <span class="fader-label">TONE</span>
+        <div class="fader-slot-well" id="slider-track-tone" data-slider="tone" role="slider"
+          aria-label="Tone" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0"
+          title="Tone (Drag up/down or Arrow Keys)">
+          <div class="fader-track-groove">
+            <div class="fader-cap" id="fader-thumb-tone" style="bottom: 50%;">
+              <div class="fader-center-line" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
-        <span class="speaker-label" id="speaker-status-label">Off (press M)</span>
+        <span class="fader-val-readout" id="readout-tone">50%</span>
       </div>
 
     </div>
 
-    <!-- Receiver Calibration Deck (Analog CRT Broadcast Vertical Faders) -->
-    <div class="right-wing-tuning-bay">
-      <div class="tuning-deck-housing">
-        <div class="tuning-deck-header" aria-hidden="true">
-          <span class="tuning-deck-id">ADJUST</span>
-          <div class="tp-sensor-inline">
-            <span class="footer-tp-label">DEGAUSS</span>
-            <div class="aux-sensor" id="btn-degauss-trigger" role="button" tabindex="0" aria-label="Degauss the screen"
-              title="Degauss the screen">
-              <div class="sensor-eye"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3-Channel Analog CRT Fader Rack -->
-        <div class="crt-faders-rack">
-
-          <!-- Channel 1: TRACK / GLITCH Fader -->
-          <div class="fader-channel">
-            <span class="fader-label">TRACKING</span>
-            <div class="fader-slot-well" id="slider-track-fx" data-slider="fx" role="slider"
-              aria-label="Tracking" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
-              tabindex="0" title="Tracking (Drag up/down or Arrow Keys)">
-              <div class="fader-scale-ticks left-ticks" aria-hidden="true">
-                <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
-              </div>
-              <div class="fader-track-groove">
-                <div class="fader-cap fader-charcoal" id="fader-thumb-fx" style="bottom: 50%;">
-                  <div class="fader-grip-ridges" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="fader-center-line" aria-hidden="true"></div>
-                </div>
-              </div>
-              <div class="fader-scale-ticks right-ticks" aria-hidden="true">
-                <span>+</span><span>·</span><span>0</span><span>·</span><span>-</span>
-              </div>
-            </div>
-            <span class="fader-val-readout" id="readout-fx">50%</span>
-          </div>
-
-          <!-- Channel 2: GAIN / VOL Fader -->
-          <div class="fader-channel">
-            <span class="fader-label">VOLUME</span>
-            <div class="fader-slot-well" id="slider-track-vol" data-slider="vol" role="slider"
-              aria-label="Volume" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" tabindex="0"
-              title="Volume (Drag up/down or Arrow Keys)">
-              <div class="fader-scale-ticks left-ticks" aria-hidden="true">
-                <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
-              </div>
-              <div class="fader-track-groove">
-                <div class="fader-cap fader-silver" id="fader-thumb-vol" style="bottom: 70%;">
-                  <div class="fader-grip-ridges" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="fader-center-line" aria-hidden="true"></div>
-                </div>
-              </div>
-              <div class="fader-scale-ticks right-ticks" aria-hidden="true">
-                <span>+</span><span>·</span><span>0</span><span>·</span><span>-</span>
-              </div>
-            </div>
-            <span class="fader-val-readout" id="readout-vol">70%</span>
-          </div>
-
-          <!-- Channel 3: TONE Filter Fader -->
-          <div class="fader-channel">
-            <span class="fader-label">TONE</span>
-            <div class="fader-slot-well" id="slider-track-tone" data-slider="tone" role="slider"
-              aria-label="Tone" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0"
-              title="Tone (Drag up/down or Arrow Keys)">
-              <div class="fader-scale-ticks left-ticks" aria-hidden="true">
-                <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
-              </div>
-              <div class="fader-track-groove">
-                <div class="fader-cap fader-charcoal" id="fader-thumb-tone" style="bottom: 50%;">
-                  <div class="fader-grip-ridges" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="fader-center-line" aria-hidden="true"></div>
-                </div>
-              </div>
-              <div class="fader-scale-ticks right-ticks" aria-hidden="true">
-                <span>+</span><span>·</span><span>0</span><span>·</span><span>-</span>
-              </div>
-            </div>
-            <span class="fader-val-readout" id="readout-tone">50%</span>
-          </div>
-
-        </div>
-      </div>
+    <div class="tp-sensor-inline">
+      <span class="footer-tp-label" aria-hidden="true">DEGAUSS</span>
+      <div class="aux-sensor" id="btn-degauss-trigger" role="button" tabindex="0" aria-label="Degauss the screen"
+        title="Degauss the screen"></div>
     </div>
 
   </div>

@@ -3,94 +3,73 @@
 
   <div class="wing-content-stack">
 
-    <div class="control-group-header">
-      <span class="group-label">CHANNELS</span>
-    </div>
-
     <!-- Physical Channel Selector Bank -->
     <div class="channel-selector-bank">
 
       <!-- Tab 1: ABOUT ME (CH 01 - Default Active First Button) -->
       <button role="tab" id="tab-about" aria-selected="true" aria-controls="panel-about" tabindex="0"
-        class="channel-btn active" data-section="about" aria-label="Channel 1: About Me">
-        <div class="channel-btn-face">
+        class="channel-btn key active" data-section="about" aria-label="Channel 1: About Me">
+        <span class="key-body"><span class="key-top">
           <span class="ch-num-badge">1</span>
-          <div class="ch-text-stack">
+          <span class="ch-text-stack">
             <span class="ch-title">ABOUT ME</span>
             <span class="ch-sub">My story, my builds</span>
-          </div>
-          <div class="ch-led-socket" aria-hidden="true">
-            <span class="channel-pip"></span>
-          </div>
-        </div>
+          </span>
+        </span></span>
       </button>
 
       <!-- Tab 2: PROJECTS (CH 02) -->
       <button role="tab" id="tab-projects" aria-selected="false" aria-controls="panel-projects" tabindex="-1"
-        class="channel-btn" data-section="projects" aria-label="Channel 2: Projects">
-        <div class="channel-btn-face">
+        class="channel-btn key" data-section="projects" aria-label="Channel 2: Projects">
+        <span class="key-body"><span class="key-top">
           <span class="ch-num-badge">2</span>
-          <div class="ch-text-stack">
+          <span class="ch-text-stack">
             <span class="ch-title">PROJECTS</span>
             <span class="ch-sub">CineGrid, CS2, StatMind</span>
-          </div>
-          <div class="ch-led-socket" aria-hidden="true">
-            <span class="channel-pip"></span>
-          </div>
-        </div>
+          </span>
+        </span></span>
       </button>
 
       <!-- Tab 3: SKILLS (CH 03) -->
       <button role="tab" id="tab-skills" aria-selected="false" aria-controls="panel-skills" tabindex="-1"
-        class="channel-btn" data-section="skills" aria-label="Channel 3: Skills">
-        <div class="channel-btn-face">
+        class="channel-btn key" data-section="skills" aria-label="Channel 3: Skills">
+        <span class="key-body"><span class="key-top">
           <span class="ch-num-badge">3</span>
-          <div class="ch-text-stack">
+          <span class="ch-text-stack">
             <span class="ch-title">SKILLS</span>
             <span class="ch-sub">Tools I work with</span>
-          </div>
-          <div class="ch-led-socket" aria-hidden="true">
-            <span class="channel-pip"></span>
-          </div>
-        </div>
+          </span>
+        </span></span>
       </button>
 
       <!-- Tab 4: CONTACT (CH 04) -->
       <button role="tab" id="tab-contact" aria-selected="false" aria-controls="panel-contact" tabindex="-1"
-        class="channel-btn" data-section="contact" aria-label="Channel 4: Contact">
-        <div class="channel-btn-face">
+        class="channel-btn key" data-section="contact" aria-label="Channel 4: Contact">
+        <span class="key-body"><span class="key-top">
           <span class="ch-num-badge">4</span>
-          <div class="ch-text-stack">
+          <span class="ch-text-stack">
             <span class="ch-title">CONTACT</span>
             <span class="ch-sub">Email, GitHub, LinkedIn</span>
-          </div>
-          <div class="ch-led-socket" aria-hidden="true">
-            <span class="channel-pip"></span>
-          </div>
-        </div>
+          </span>
+        </span></span>
       </button>
 
     </div>
 
-    <!-- Recessed Program Cartridge / Tape Readout Bay -->
-    <div class="cassette-bay-housing">
-      <div class="cassette-bay-header" aria-hidden="true">
-        <span class="bay-tag">NOW SHOWING</span>
-      </div>
-      <div class="oled-slot-plate" aria-live="polite" aria-atomic="true">
-        <div class="oled-screen">
-          <div class="oled-line" id="slot-plate-section">ABOUT ME</div>
-          <div class="oled-line oled-dim" id="slot-plate-status">My story</div>
-        </div>
+    <!-- Now Showing Window -->
+    <div class="now-showing">
+      <div class="print" aria-hidden="true">NOW SHOWING</div>
+      <div class="oled-slot-plate glass" aria-live="polite" aria-atomic="true">
+        <div class="oled-line" id="slot-plate-section">ABOUT ME</div>
+        <div class="oled-line oled-dim" id="slot-plate-status">My story</div>
       </div>
     </div>
 
-    <!-- Maker's Plate -->
-    <div class="studio-rating-plate">
-      <span class="rating-brand">Francis Vincent Panganiban</span>
-      <span>Tagaytay, Philippines</span>
-      <span>Remote, hybrid or onsite</span>
+    <div class="case-vents" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
+
+    <p class="case-engraving">Tagaytay, Philippines<br>Remote, hybrid or onsite</p>
 
   </div>
 

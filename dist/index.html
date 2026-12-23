@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Francis Panganiban | Portfolio</title>
   <meta name="description"
     content="Portfolio of Francis Vincent Panganiban: AI systems, data pipelines and full-stack projects, shown on an 80s CRT monitor.">
@@ -12,7 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="src/css/style.css?v=4">
+  <link rel="stylesheet" href="src/css/style.css?v=6">
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23061615' rx='6'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%235efeca' stroke-width='2' rx='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%235efeca'/%3E%3C/svg%3E">
 </head>
@@ -39,52 +39,32 @@
       <div class="chassis-screw bottom-right"></div>
     </div>
 
-    <!-- Hairline Panel Seams -->
-    <div class="chassis-panel-seams" aria-hidden="true">
-      <div class="panel-seam-h seam-top"></div>
-      <div class="panel-seam-h seam-bottom"></div>
-    </div>
-
     <!-- ================= TOP REGION: IDENTITY, TITLE, CLOCK & POWER ================= -->
 <header class="chassis-header">
 
   <!-- Zone 1: Identity & Broadcast Hardware Nameplate -->
   <div class="header-zone zone-brand">
-    <div class="hardware-nameplate" aria-label="Signal SG-80">
-      <div class="plate-rivet r-tl" aria-hidden="true"></div>
-      <div class="plate-rivet r-tr" aria-hidden="true"></div>
-      <div class="plate-rivet r-bl" aria-hidden="true"></div>
-      <div class="plate-rivet r-br" aria-hidden="true"></div>
-      <div class="nameplate-brand">
-        <h1 class="brand-title">SIGNAL</h1>
-        <span class="nameplate-series">MODEL SG-80</span>
-      </div>
-    </div>
+    <h1 class="brand-title">SIGNAL</h1>
+    <span class="nameplate-series">MODEL SG-80</span>
   </div>
 
   <!-- Zone 2: Name & Field -->
   <div class="header-zone zone-center">
-    <div class="station-legend-plate">
-      <div class="system-title">FRANCIS PANGANIBAN</div>
-      <div class="system-subtitle">Intelligent systems and applied AI</div>
-    </div>
+    <div class="system-title">FRANCIS PANGANIBAN</div>
+    <div class="system-subtitle">Intelligent systems and applied AI</div>
   </div>
 
   <!-- Zone 3: Live System Clock & Physical Power Assembly -->
   <div class="header-zone zone-power">
-    <div class="sys-clock-block" aria-hidden="true">
-      <span class="sys-clock-label">YOUR TIME</span>
-      <span class="sys-clock-val" id="top-sys-clock">00:00:00</span>
-    </div>
+    <span class="sys-clock-label" aria-hidden="true">YOUR TIME</span>
+    <span class="sys-clock-val glass" id="top-sys-clock" aria-hidden="true">00:00:00</span>
 
     <div class="power-assembly">
-      <button class="power-button" id="btn-power" aria-label="Power Switch" title="Power CRT On / Off (Hotkey: P)">
-        <span class="power-symbol">⏻</span>
+      <button class="power-button key" id="btn-power" aria-label="Power Switch" title="Power CRT On / Off (Hotkey: P)">
+        <span class="key-body"><span class="key-top"><span class="power-symbol">⏻</span></span></span>
       </button>
-      <div class="power-led-group">
-        <span class="power-led active" id="power-led" aria-hidden="true"></span>
-        <span class="power-label">PWR</span>
-      </div>
+      <span class="power-led active" id="power-led" aria-hidden="true"></span>
+      <span class="power-label">POWER</span>
     </div>
   </div>
 
@@ -99,94 +79,73 @@
 
   <div class="wing-content-stack">
 
-    <div class="control-group-header">
-      <span class="group-label">CHANNELS</span>
-    </div>
-
     <!-- Physical Channel Selector Bank -->
     <div class="channel-selector-bank">
 
       <!-- Tab 1: ABOUT ME (CH 01 - Default Active First Button) -->
       <button role="tab" id="tab-about" aria-selected="true" aria-controls="panel-about" tabindex="0"
-        class="channel-btn active" data-section="about" aria-label="Channel 1: About Me">
-        <div class="channel-btn-face">
+        class="channel-btn key active" data-section="about" aria-label="Channel 1: About Me">
+        <span class="key-body"><span class="key-top">
           <span class="ch-num-badge">1</span>
-          <div class="ch-text-stack">
+          <span class="ch-text-stack">
             <span class="ch-title">ABOUT ME</span>
             <span class="ch-sub">My story, my builds</span>
-          </div>
-          <div class="ch-led-socket" aria-hidden="true">
-            <span class="channel-pip"></span>
-          </div>
-        </div>
+          </span>
+        </span></span>
       </button>
 
       <!-- Tab 2: PROJECTS (CH 02) -->
       <button role="tab" id="tab-projects" aria-selected="false" aria-controls="panel-projects" tabindex="-1"
-        class="channel-btn" data-section="projects" aria-label="Channel 2: Projects">
-        <div class="channel-btn-face">
+        class="channel-btn key" data-section="projects" aria-label="Channel 2: Projects">
+        <span class="key-body"><span class="key-top">
           <span class="ch-num-badge">2</span>
-          <div class="ch-text-stack">
+          <span class="ch-text-stack">
             <span class="ch-title">PROJECTS</span>
             <span class="ch-sub">CineGrid, CS2, StatMind</span>
-          </div>
-          <div class="ch-led-socket" aria-hidden="true">
-            <span class="channel-pip"></span>
-          </div>
-        </div>
+          </span>
+        </span></span>
       </button>
 
       <!-- Tab 3: SKILLS (CH 03) -->
       <button role="tab" id="tab-skills" aria-selected="false" aria-controls="panel-skills" tabindex="-1"
-        class="channel-btn" data-section="skills" aria-label="Channel 3: Skills">
-        <div class="channel-btn-face">
+        class="channel-btn key" data-section="skills" aria-label="Channel 3: Skills">
+        <span class="key-body"><span class="key-top">
           <span class="ch-num-badge">3</span>
-          <div class="ch-text-stack">
+          <span class="ch-text-stack">
             <span class="ch-title">SKILLS</span>
             <span class="ch-sub">Tools I work with</span>
-          </div>
-          <div class="ch-led-socket" aria-hidden="true">
-            <span class="channel-pip"></span>
-          </div>
-        </div>
+          </span>
+        </span></span>
       </button>
 
       <!-- Tab 4: CONTACT (CH 04) -->
       <button role="tab" id="tab-contact" aria-selected="false" aria-controls="panel-contact" tabindex="-1"
-        class="channel-btn" data-section="contact" aria-label="Channel 4: Contact">
-        <div class="channel-btn-face">
+        class="channel-btn key" data-section="contact" aria-label="Channel 4: Contact">
+        <span class="key-body"><span class="key-top">
           <span class="ch-num-badge">4</span>
-          <div class="ch-text-stack">
+          <span class="ch-text-stack">
             <span class="ch-title">CONTACT</span>
             <span class="ch-sub">Email, GitHub, LinkedIn</span>
-          </div>
-          <div class="ch-led-socket" aria-hidden="true">
-            <span class="channel-pip"></span>
-          </div>
-        </div>
+          </span>
+        </span></span>
       </button>
 
     </div>
 
-    <!-- Recessed Program Cartridge / Tape Readout Bay -->
-    <div class="cassette-bay-housing">
-      <div class="cassette-bay-header" aria-hidden="true">
-        <span class="bay-tag">NOW SHOWING</span>
-      </div>
-      <div class="oled-slot-plate" aria-live="polite" aria-atomic="true">
-        <div class="oled-screen">
-          <div class="oled-line" id="slot-plate-section">ABOUT ME</div>
-          <div class="oled-line oled-dim" id="slot-plate-status">My story</div>
-        </div>
+    <!-- Now Showing Window -->
+    <div class="now-showing">
+      <div class="print" aria-hidden="true">NOW SHOWING</div>
+      <div class="oled-slot-plate glass" aria-live="polite" aria-atomic="true">
+        <div class="oled-line" id="slot-plate-section">ABOUT ME</div>
+        <div class="oled-line oled-dim" id="slot-plate-status">My story</div>
       </div>
     </div>
 
-    <!-- Maker's Plate -->
-    <div class="studio-rating-plate">
-      <span class="rating-brand">Francis Vincent Panganiban</span>
-      <span>Tagaytay, Philippines</span>
-      <span>Remote, hybrid or onsite</span>
+    <div class="case-vents" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
+
+    <p class="case-engraving">Tagaytay, Philippines<br>Remote, hybrid or onsite</p>
 
   </div>
 
@@ -626,7 +585,7 @@
         <li><strong>Power:</strong> press <code>P</code>.</li>
       </ul>
       <div class="terminal-footer">
-        <button class="term-btn" id="btn-dismiss-help">CLOSE (ESC)</button>
+        <button class="term-btn" id="btn-dismiss-help">CLOSE</button>
       </div>
     </div>
   </div>
@@ -646,7 +605,7 @@
       </div>
     </div>
     <div class="lightbox-footer">
-      <button class="term-btn lightbox-dismiss-btn" id="btn-dismiss-lightbox">CLOSE (ESC)</button>
+      <button class="term-btn lightbox-dismiss-btn" id="btn-dismiss-lightbox">CLOSE</button>
     </div>
   </div>
 </div>
@@ -672,182 +631,92 @@
 
   <div class="wing-content-stack">
 
-    <div class="control-group-header">
-      <span class="group-label">CONTROLS</span>
-    </div>
-
     <!-- Physical Utility Keycaps Bank (Matches Left Side Channel Selector Bank) -->
     <div class="utility-selector-bank">
       <!-- Utility Keycap 1: Help / System Guide -->
-      <button class="keycap key-cyan" id="btn-help" aria-label="Help"
+      <button class="keycap key" id="btn-help" aria-label="Help"
         title="Help (H)">
-        <span class="key-title">HELP</span>
-        <span class="key-subtext">Press H</span>
+        <span class="key-body"><span class="key-top">
+          <span class="key-title">HELP</span>
+          <span class="key-subtext">Press H</span>
+        </span></span>
       </button>
 
       <!-- Utility Keycap 2: Performance FX Tier Toggle -->
-      <button class="keycap key-bone" id="btn-fx-toggle" aria-label="Screen effects"
+      <button class="keycap key" id="btn-fx-toggle" aria-label="Screen effects"
         title="Screen effects: full, reduced or off">
-        <span class="key-title">SCREEN EFFECTS</span>
-        <span class="key-subtext" id="fx-tier-label">Full</span>
+        <span class="key-body"><span class="key-top">
+          <span class="key-title">SCREEN EFFECTS</span>
+          <span class="key-subtext" id="fx-tier-label">Full</span>
+        </span></span>
       </button>
     </div>
 
-    <!-- Audio Monitor Chamber with Acoustic Bevel & Phones Jack -->
-    <div class="audio-monitor-chamber">
-      <div class="monitor-header" aria-hidden="true">
-        <span class="m-title">MUSIC</span>
+    <!-- Speaker (press to play music) -->
+    <div class="speaker-assembly" id="speaker-assembly" role="button" tabindex="0"
+      aria-label="Play or stop music" title="Play or stop music (M)">
+      <div class="speaker-grille" aria-hidden="true"></div>
+      <div class="speaker-readout">
+        <span class="vu-led" aria-hidden="true"></span>
+        <span class="print">MUSIC</span>
+        <span class="speaker-label" id="speaker-status-label">Off (press M)</span>
+      </div>
+    </div>
+
+    <!-- Faders -->
+    <div class="crt-faders-rack">
+
+      <!-- Channel 1: TRACK / GLITCH Fader -->
+      <div class="fader-channel">
+        <span class="fader-label">TRACKING</span>
+        <div class="fader-slot-well" id="slider-track-fx" data-slider="fx" role="slider"
+          aria-label="Tracking" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+          tabindex="0" title="Tracking (Drag up/down or Arrow Keys)">
+          <div class="fader-track-groove">
+            <div class="fader-cap" id="fader-thumb-fx" style="bottom: 50%;">
+              <div class="fader-center-line" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <span class="fader-val-readout" id="readout-fx">50%</span>
       </div>
 
-      <!-- Perforated Circular Speaker Grille with VU Peak Meter -->
-      <div class="speaker-assembly" id="speaker-assembly" role="button" tabindex="0"
-        aria-label="Play or stop music" title="Play or stop music (M)">
-        <div class="speaker-rim" aria-hidden="true">
-          <div class="speaker-grille">
-            <svg viewBox="0 0 100 100" class="grille-svg" aria-hidden="true">
-              <circle cx="50" cy="50" r="2.5" class="grille-hole center-hole" />
-              <g class="ring-1">
-                <circle cx="50" cy="42" r="2.2" />
-                <circle cx="58" cy="50" r="2.2" />
-                <circle cx="50" cy="58" r="2.2" />
-                <circle cx="42" cy="50" r="2.2" />
-                <circle cx="56" cy="44" r="2.2" />
-                <circle cx="56" cy="56" r="2.2" />
-                <circle cx="44" cy="56" r="2.2" />
-                <circle cx="44" cy="44" r="2.2" />
-              </g>
-              <g class="ring-2">
-                <circle cx="50" cy="34" r="2.2" />
-                <circle cx="66" cy="50" r="2.2" />
-                <circle cx="50" cy="66" r="2.2" />
-                <circle cx="34" cy="50" r="2.2" />
-                <circle cx="61" cy="39" r="2.2" />
-                <circle cx="61" cy="61" r="2.2" />
-                <circle cx="39" cy="61" r="2.2" />
-                <circle cx="39" cy="39" r="2.2" />
-              </g>
-              <g class="ring-3">
-                <circle cx="50" cy="26" r="2.0" />
-                <circle cx="74" cy="50" r="2.0" />
-                <circle cx="50" cy="74" r="2.0" />
-                <circle cx="26" cy="50" r="2.0" />
-                <circle cx="67" cy="33" r="2.0" />
-                <circle cx="67" cy="67" r="2.0" />
-                <circle cx="33" cy="67" r="2.0" />
-                <circle cx="33" cy="33" r="2.0" />
-              </g>
-            </svg>
+      <!-- Channel 2: GAIN / VOL Fader -->
+      <div class="fader-channel">
+        <span class="fader-label">VOLUME</span>
+        <div class="fader-slot-well" id="slider-track-vol" data-slider="vol" role="slider"
+          aria-label="Volume" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" tabindex="0"
+          title="Volume (Drag up/down or Arrow Keys)">
+          <div class="fader-track-groove">
+            <div class="fader-cap" id="fader-thumb-vol" style="bottom: 70%;">
+              <div class="fader-center-line" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
+        <span class="fader-val-readout" id="readout-vol">70%</span>
+      </div>
 
-        <!-- Dynamic Audio Soundwaves & Peak VU Indicator -->
-        <div class="speaker-telemetry-row">
-          <div class="speaker-soundwaves" id="soundwaves-indicator" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </div>
-          <div class="speaker-vu-meter" aria-hidden="true">
-            <span class="vu-led led-green"></span>
-            <span class="vu-led led-green"></span>
-            <span class="vu-led led-amber"></span>
-            <span class="vu-led led-red"></span>
+      <!-- Channel 3: TONE Filter Fader -->
+      <div class="fader-channel">
+        <span class="fader-label">TONE</span>
+        <div class="fader-slot-well" id="slider-track-tone" data-slider="tone" role="slider"
+          aria-label="Tone" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0"
+          title="Tone (Drag up/down or Arrow Keys)">
+          <div class="fader-track-groove">
+            <div class="fader-cap" id="fader-thumb-tone" style="bottom: 50%;">
+              <div class="fader-center-line" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
-        <span class="speaker-label" id="speaker-status-label">Off (press M)</span>
+        <span class="fader-val-readout" id="readout-tone">50%</span>
       </div>
 
     </div>
 
-    <!-- Receiver Calibration Deck (Analog CRT Broadcast Vertical Faders) -->
-    <div class="right-wing-tuning-bay">
-      <div class="tuning-deck-housing">
-        <div class="tuning-deck-header" aria-hidden="true">
-          <span class="tuning-deck-id">ADJUST</span>
-          <div class="tp-sensor-inline">
-            <span class="footer-tp-label">DEGAUSS</span>
-            <div class="aux-sensor" id="btn-degauss-trigger" role="button" tabindex="0" aria-label="Degauss the screen"
-              title="Degauss the screen">
-              <div class="sensor-eye"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3-Channel Analog CRT Fader Rack -->
-        <div class="crt-faders-rack">
-
-          <!-- Channel 1: TRACK / GLITCH Fader -->
-          <div class="fader-channel">
-            <span class="fader-label">TRACKING</span>
-            <div class="fader-slot-well" id="slider-track-fx" data-slider="fx" role="slider"
-              aria-label="Tracking" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
-              tabindex="0" title="Tracking (Drag up/down or Arrow Keys)">
-              <div class="fader-scale-ticks left-ticks" aria-hidden="true">
-                <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
-              </div>
-              <div class="fader-track-groove">
-                <div class="fader-cap fader-charcoal" id="fader-thumb-fx" style="bottom: 50%;">
-                  <div class="fader-grip-ridges" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="fader-center-line" aria-hidden="true"></div>
-                </div>
-              </div>
-              <div class="fader-scale-ticks right-ticks" aria-hidden="true">
-                <span>+</span><span>·</span><span>0</span><span>·</span><span>-</span>
-              </div>
-            </div>
-            <span class="fader-val-readout" id="readout-fx">50%</span>
-          </div>
-
-          <!-- Channel 2: GAIN / VOL Fader -->
-          <div class="fader-channel">
-            <span class="fader-label">VOLUME</span>
-            <div class="fader-slot-well" id="slider-track-vol" data-slider="vol" role="slider"
-              aria-label="Volume" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" tabindex="0"
-              title="Volume (Drag up/down or Arrow Keys)">
-              <div class="fader-scale-ticks left-ticks" aria-hidden="true">
-                <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
-              </div>
-              <div class="fader-track-groove">
-                <div class="fader-cap fader-silver" id="fader-thumb-vol" style="bottom: 70%;">
-                  <div class="fader-grip-ridges" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="fader-center-line" aria-hidden="true"></div>
-                </div>
-              </div>
-              <div class="fader-scale-ticks right-ticks" aria-hidden="true">
-                <span>+</span><span>·</span><span>0</span><span>·</span><span>-</span>
-              </div>
-            </div>
-            <span class="fader-val-readout" id="readout-vol">70%</span>
-          </div>
-
-          <!-- Channel 3: TONE Filter Fader -->
-          <div class="fader-channel">
-            <span class="fader-label">TONE</span>
-            <div class="fader-slot-well" id="slider-track-tone" data-slider="tone" role="slider"
-              aria-label="Tone" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0"
-              title="Tone (Drag up/down or Arrow Keys)">
-              <div class="fader-scale-ticks left-ticks" aria-hidden="true">
-                <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
-              </div>
-              <div class="fader-track-groove">
-                <div class="fader-cap fader-charcoal" id="fader-thumb-tone" style="bottom: 50%;">
-                  <div class="fader-grip-ridges" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="fader-center-line" aria-hidden="true"></div>
-                </div>
-              </div>
-              <div class="fader-scale-ticks right-ticks" aria-hidden="true">
-                <span>+</span><span>·</span><span>0</span><span>·</span><span>-</span>
-              </div>
-            </div>
-            <span class="fader-val-readout" id="readout-tone">50%</span>
-          </div>
-
-        </div>
-      </div>
+    <div class="tp-sensor-inline">
+      <span class="footer-tp-label" aria-hidden="true">DEGAUSS</span>
+      <div class="aux-sensor" id="btn-degauss-trigger" role="button" tabindex="0" aria-label="Degauss the screen"
+        title="Degauss the screen"></div>
     </div>
 
   </div>
@@ -870,51 +739,19 @@
   <!-- Back / Next Transport -->
   <div class="footer-transport-window" id="transport-container" role="group"
     aria-label="Back and next">
-    <div class="transport-drum-frame">
-      <button class="transport-btn step-prev" id="btn-transport-prev" aria-label="Previous item">
-        <span class="btn-symbol">⏮</span> <span class="btn-text">BACK</span>
-      </button>
-
-      <div class="transport-display-pocket">
-        <span class="sig-osd__counter" id="transport-counter" aria-live="polite">PART 1 OF 2</span>
-      </div>
-
-      <button class="transport-btn step-next" id="btn-transport-next" aria-label="Next item">
-        <span class="btn-text">NEXT</span> <span class="btn-symbol">⏭</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Speaker Slats -->
-  <div class="crt-slats" aria-hidden="true">
-    <span class="slat"></span><span class="slat"></span><span class="slat"></span><span class="slat"></span>
+    <button class="transport-btn key" id="btn-transport-prev" aria-label="Previous item">
+      <span class="key-body"><span class="key-top">BACK</span></span>
+    </button>
+    <span class="sig-osd__counter glass" id="transport-counter" aria-live="polite">PART 1 OF 2</span>
+    <button class="transport-btn key" id="btn-transport-next" aria-label="Next item">
+      <span class="key-body"><span class="key-top">NEXT</span></span>
+    </button>
   </div>
 
 </footer>
 
 
   </main>
-
-  <!-- MOBILE ONLY REMINDER SCREEN -->
-<div class="sig-mobile-reminder" id="mobile-reminder" aria-live="polite">
-  <div class="sig-mobile-reminder__content">
-    <div class="sig-mobile-reminder__terminal">
-      <div class="sig-mobile-reminder__header">
-        <span class="sig-mobile-reminder__title">FRANCIS PANGANIBAN</span>
-      </div>
-      <div class="sig-mobile-reminder__body">
-        <p class="sig-mobile-reminder__alert">THIS NEEDS A BIGGER SCREEN</p>
-        <p class="sig-mobile-reminder__text">
-          My portfolio is built as an 80s monitor with real buttons and faders, and it does not fit on a phone yet.
-        </p>
-        <p class="sig-mobile-reminder__hint">
-          Open it on a laptop or desktop to look around.
-        </p>
-      </div>
-    </div>
-  </div>
-</div>
-
 
   <!-- Interactive Scripts -->
   <script src="src/js/audio.js"></script>
