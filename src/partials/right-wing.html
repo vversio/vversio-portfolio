@@ -1,62 +1,38 @@
 <!-- ================= RIGHT REGION: UTILITIES, INSPECTION & AUDIO MONITOR ================= -->
-<aside class="control-wing right-wing" aria-label="System Utilities">
+<aside class="control-wing right-wing" aria-label="Controls">
 
   <div class="wing-content-stack">
 
     <div class="control-group-header">
-      <span class="group-label">SYSTEM UTILITIES</span>
-      <span class="group-spec" aria-hidden="true">UNIT B-02</span>
+      <span class="group-label">CONTROLS</span>
     </div>
 
     <!-- Physical Utility Keycaps Bank (Matches Left Side Channel Selector Bank) -->
     <div class="utility-selector-bank">
       <!-- Utility Keycap 1: Help / System Guide -->
-      <button class="keycap key-cyan" id="btn-help" aria-label="System Manual & Help"
-        title="System Manual (Hotkey: H)">
-        <span class="key-indicator" aria-hidden="true"></span>
-        <span class="key-title">HELP / MANUAL</span>
-        <span class="key-subtext">SYSTEM GUIDE [H]</span>
+      <button class="keycap key-cyan" id="btn-help" aria-label="Help"
+        title="Help (H)">
+        <span class="key-title">HELP</span>
+        <span class="key-subtext">Press H</span>
       </button>
 
       <!-- Utility Keycap 2: Performance FX Tier Toggle -->
-      <button class="keycap key-bone" id="btn-fx-toggle" aria-label="Performance FX Tier"
-        title="Toggle Performance Tier (Tier 1/2/3)">
-        <span class="key-title">EFFECTS TIER</span>
-        <span class="key-subtext" id="fx-tier-label">TIER 1 (FULL)</span>
+      <button class="keycap key-bone" id="btn-fx-toggle" aria-label="Screen effects"
+        title="Screen effects: full, reduced or off">
+        <span class="key-title">SCREEN EFFECTS</span>
+        <span class="key-subtext" id="fx-tier-label">Full</span>
       </button>
-    </div>
-
-    <!-- Hardware Inspection / Diagnostics Plate -->
-    <div class="inspection-plate" aria-hidden="true">
-      <div class="inspect-header">
-        <span class="inspect-title">/// SYSTEM INSPECTION</span>
-        <span class="inspect-badge">ACTIVE</span>
-      </div>
-      <div class="inspect-grid">
-        <div class="inspect-cell"><span class="i-lbl">BUFFER:</span> <span class="i-val val-green">60 FPS</span>
-        </div>
-        <div class="inspect-cell"><span class="i-lbl">SHADER:</span> <span
-            class="i-val val-green">GL-COMPAT</span></div>
-        <div class="inspect-cell"><span class="i-lbl">AUDIO:</span> <span class="i-val val-amber">WEBAUDIO</span>
-        </div>
-        <div class="inspect-cell"><span class="i-lbl">AUX-2:</span> <span class="i-val val-dim">STANDBY</span>
-        </div>
-      </div>
-      <div class="inspect-bar-track">
-        <div class="inspect-bar-fill"></div>
-      </div>
     </div>
 
     <!-- Audio Monitor Chamber with Acoustic Bevel & Phones Jack -->
     <div class="audio-monitor-chamber">
       <div class="monitor-header" aria-hidden="true">
-        <span class="m-title">AUDIO MONITOR</span>
-        <span class="m-freq">50Hz-16kHz</span>
+        <span class="m-title">MUSIC</span>
       </div>
 
       <!-- Perforated Circular Speaker Grille with VU Peak Meter -->
       <div class="speaker-assembly" id="speaker-assembly" role="button" tabindex="0"
-        aria-label="Toggle Background Synthesizer Music" title="Click to Toggle 80s Synthwave Music (Hotkey: M)">
+        aria-label="Play or stop music" title="Play or stop music (M)">
         <div class="speaker-rim" aria-hidden="true">
           <div class="speaker-grille">
             <svg viewBox="0 0 100 100" class="grille-svg" aria-hidden="true">
@@ -101,33 +77,26 @@
             <span></span><span></span><span></span><span></span>
           </div>
           <div class="speaker-vu-meter" aria-hidden="true">
-            <span class="vu-led led-green active"></span>
-            <span class="vu-led led-green active"></span>
+            <span class="vu-led led-green"></span>
+            <span class="vu-led led-green"></span>
             <span class="vu-led led-amber"></span>
             <span class="vu-led led-red"></span>
           </div>
         </div>
-        <span class="speaker-label" id="speaker-status-label">BGM: OFF [M]</span>
+        <span class="speaker-label" id="speaker-status-label">Off (press M)</span>
       </div>
 
-      <!-- Phones Jack Socket -->
-      <div class="monitor-jack-socket" aria-hidden="true">
-        <div class="jack-bezel">
-          <div class="jack-hole"></div>
-        </div>
-        <span class="jack-label">PHONES [8-600Ω]</span>
-      </div>
     </div>
 
     <!-- Receiver Calibration Deck (Analog CRT Broadcast Vertical Faders) -->
     <div class="right-wing-tuning-bay">
       <div class="tuning-deck-housing">
         <div class="tuning-deck-header" aria-hidden="true">
-          <span class="tuning-deck-id">RECEIVER CALIBRATION</span>
+          <span class="tuning-deck-id">ADJUST</span>
           <div class="tp-sensor-inline">
-            <span class="footer-tp-label">TP-02</span>
-            <div class="aux-sensor" id="btn-degauss-trigger" role="button" tabindex="0" aria-label="Degauss CRT"
-              title="Degauss CRT Tube Discharge">
+            <span class="footer-tp-label">DEGAUSS</span>
+            <div class="aux-sensor" id="btn-degauss-trigger" role="button" tabindex="0" aria-label="Degauss the screen"
+              title="Degauss the screen">
               <div class="sensor-eye"></div>
             </div>
           </div>
@@ -138,10 +107,10 @@
 
           <!-- Channel 1: TRACK / GLITCH Fader -->
           <div class="fader-channel">
-            <span class="fader-label">TRACK</span>
+            <span class="fader-label">TRACKING</span>
             <div class="fader-slot-well" id="slider-track-fx" data-slider="fx" role="slider"
-              aria-label="CRT Tracking Calibration" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
-              tabindex="0" title="CRT Track Filter (Drag up/down or Arrow Keys)">
+              aria-label="Tracking" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+              tabindex="0" title="Tracking (Drag up/down or Arrow Keys)">
               <div class="fader-scale-ticks left-ticks" aria-hidden="true">
                 <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
               </div>
@@ -162,10 +131,10 @@
 
           <!-- Channel 2: GAIN / VOL Fader -->
           <div class="fader-channel">
-            <span class="fader-label">GAIN</span>
+            <span class="fader-label">VOLUME</span>
             <div class="fader-slot-well" id="slider-track-vol" data-slider="vol" role="slider"
-              aria-label="Master Audio Gain" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" tabindex="0"
-              title="Master Audio Gain (Drag up/down or Arrow Keys)">
+              aria-label="Volume" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" tabindex="0"
+              title="Volume (Drag up/down or Arrow Keys)">
               <div class="fader-scale-ticks left-ticks" aria-hidden="true">
                 <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
               </div>
@@ -188,8 +157,8 @@
           <div class="fader-channel">
             <span class="fader-label">TONE</span>
             <div class="fader-slot-well" id="slider-track-tone" data-slider="tone" role="slider"
-              aria-label="Audio Tone Filter" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0"
-              title="Audio Tone Filter (Drag up/down or Arrow Keys)">
+              aria-label="Tone" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0"
+              title="Tone (Drag up/down or Arrow Keys)">
               <div class="fader-scale-ticks left-ticks" aria-hidden="true">
                 <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
               </div>
