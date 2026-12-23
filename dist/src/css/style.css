@@ -176,21 +176,6 @@ html, body {
   bottom: clamp(44px, 5.3vh, 54px);
 }
 
-.panel-reg-mark {
-  position: absolute;
-  font-family: var(--font-mono);
-  font-size: 8px;
-  font-weight: 700;
-  color: #8C8472;
-  opacity: 0.65;
-  line-height: 1;
-}
-
-.panel-reg-mark.reg-top-left { top: 36px; left: 18px; }
-.panel-reg-mark.reg-top-right { top: 36px; right: 18px; }
-.panel-reg-mark.reg-bottom-left { bottom: 46px; left: 18px; }
-.panel-reg-mark.reg-bottom-right { bottom: 46px; right: 18px; }
-
 /* Corner Fasteners with Silkscreen Calibration Specs (Fine-grain Texture) */
 .chassis-fastener-group {
   position: absolute;
@@ -205,17 +190,6 @@ html, body {
 .chassis-fastener-group.corner-top-right { top: 7px; right: 10px; flex-direction: row-reverse; }
 .chassis-fastener-group.corner-bottom-left { bottom: 7px; left: 10px; }
 .chassis-fastener-group.corner-bottom-right { bottom: 7px; right: 10px; flex-direction: row-reverse; }
-
-.chassis-silkscreen-tag {
-  font-family: var(--font-mono);
-  font-size: 6px;
-  font-weight: 800;
-  color: #7A7260;
-  letter-spacing: 0.08em;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
-  white-space: nowrap;
-  opacity: 0.8;
-}
 
 /* Molded Corner Torx Fasteners */
 .chassis-screw {
@@ -315,7 +289,7 @@ html, body {
 
 .nameplate-series {
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size: 8px;
   font-weight: 800;
   letter-spacing: 0.14em;
   color: #A39B88;
@@ -353,45 +327,20 @@ html, body {
   line-height: 1.2;
 }
 
-.header-telemetry-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  font-weight: 700;
-  color: #635C4C;
-  letter-spacing: 0.06em;
-}
-
-.conn-state {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: #174223;
-  font-weight: 800;
-}
-
-.conn-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #4EF28A;
-  box-shadow: 0 0 6px #4EF28A;
-  animation: connPulse 2s ease infinite alternate;
-}
-
 @keyframes connPulse {
   0% { opacity: 0.7; box-shadow: 0 0 3px #4EF28A; }
   100% { opacity: 1; box-shadow: 0 0 8px #4EF28A; }
 }
 
-.telemetry-sep {
-  color: #9C9584;
-  opacity: 0.6;
+/* Zone 3: Live System Clock & Physical Power Assembly */
+.system-subtitle {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: #5B5445;
+  line-height: 1.2;
 }
 
-/* Zone 3: Live System Clock & Physical Power Assembly */
 .zone-power {
   gap: 12px;
   justify-content: flex-end;
@@ -411,9 +360,9 @@ html, body {
 
 .sys-clock-label {
   font-family: var(--font-mono);
-  font-size: 6.5px;
+  font-size: 8px;
   font-weight: 800;
-  color: #7A7468;
+  color: #A39B88;
   letter-spacing: 0.08em;
   line-height: 1;
 }
@@ -525,31 +474,16 @@ html, body {
 .control-wing.left-wing {
   flex-direction: row;
   gap: 6px;
-  padding: 4px 6px 4px 3px;
-}
-
-.vertical-system-label {
-  writing-mode: vertical-lr;
-  transform: rotate(180deg);
-  font-family: var(--font-mono);
-  font-size: 7.5px;
-  font-weight: 800;
-  color: #7A7260;
-  letter-spacing: 0.18em;
-  text-align: center;
-  opacity: 0.85;
-  padding: 4px 0;
-  border-left: 1px dashed #A8A190;
-  white-space: nowrap;
+  padding: 6px 8px;
 }
 
 .wing-content-stack {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex: 1;
   min-width: 0;
-  gap: 6px;
+  gap: 12px;
 }
 
 .control-group-header {
@@ -563,18 +497,10 @@ html, body {
 
 .group-label {
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 800;
   color: #433E33;
   letter-spacing: 0.12em;
-}
-
-.group-spec {
-  font-family: var(--font-mono);
-  font-size: 7.5px;
-  font-weight: 700;
-  color: #756D5C;
-  letter-spacing: 0.06em;
 }
 
 /* ==========================================================================
@@ -597,7 +523,7 @@ html, body {
 .channel-btn {
   position: relative;
   width: 100%;
-  height: clamp(39px, 4.8vh, 47px);
+  height: clamp(48px, 7.2vh, 66px);
   border: 1px solid #8C8575;
   border-radius: 2px;
   background: linear-gradient(180deg, #FAF7F0 0%, #E8E2D5 48%, #CFC8B7 100%);
@@ -644,7 +570,7 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.5px;
+  gap: 5px;
   min-width: 0;
 }
 
@@ -661,13 +587,14 @@ html, body {
   text-overflow: ellipsis;
 }
 
-.ch-freq {
+.ch-sub {
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: clamp(9px, 0.7vw, 10px);
   font-weight: 700;
   color: #6E685B;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   line-height: 1;
+  white-space: nowrap;
 }
 
 /* Tiny Indicator Phosphor Pip */
@@ -718,7 +645,7 @@ html, body {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-.channel-btn.active .ch-freq {
+.channel-btn.active .ch-sub {
   color: #0D4737;
   font-weight: 800;
 }
@@ -764,7 +691,7 @@ html, body {
   justify-content: center;
   text-align: center;
   position: relative;
-  height: clamp(37px, 4.7vh, 45px);
+  height: clamp(42px, 6vh, 56px);
   padding: 0 8px;
   transition: transform 0.06s ease, box-shadow 0.06s ease;
   user-select: none;
@@ -797,16 +724,6 @@ html, body {
   box-shadow: 0 2.5px 0 #2F6C6D, 0 4px 6px rgba(40, 35, 25, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-.key-indicator {
-  position: absolute;
-  top: 4px;
-  left: 6px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.3);
-}
-
 .key-title {
   font-size: clamp(12px, 0.95vw, 14px);
   font-weight: 800;
@@ -816,11 +733,11 @@ html, body {
 }
 
 .key-subtext {
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   opacity: 0.85;
-  letter-spacing: 0.05em;
-  margin-top: 1px;
+  letter-spacing: 0;
+  margin-top: 3px;
 }
 
 /* Recessed Program Cartridge / Tape Readout Bay */
@@ -849,21 +766,10 @@ html, body {
 
 .bay-tag {
   font-family: var(--font-mono);
-  font-size: 6.5px;
+  font-size: 9px;
   font-weight: 800;
-  color: #7A7260;
+  color: #A39B88;
   letter-spacing: 0.1em;
-}
-
-.bay-sub {
-  font-family: var(--font-mono);
-  font-size: 6px;
-  font-weight: 800;
-  color: #4EF28A;
-  letter-spacing: 0.08em;
-  background: rgba(78, 242, 138, 0.12);
-  padding: 0.5px 3px;
-  border-radius: 1.5px;
 }
 
 .oled-slot-plate {
@@ -876,43 +782,15 @@ html, body {
 
 .oled-screen {
   font-family: var(--font-crt);
-  font-size: 13.5px;
+  font-size: 17px;
   color: var(--crt-phosphor-bright);
   text-shadow: 0 0 6px var(--crt-phosphor-glow);
   line-height: 1.25;
 }
 
 .oled-dim {
-  color: var(--crt-phosphor-mid);
-  font-size: 11px;
-}
-
-.oled-meter {
-  color: var(--crt-phosphor-bright);
-  font-size: 9.5px;
-  letter-spacing: 0.05em;
-}
-
-.wing-specs-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 4px;
-}
-
-.wing-tp {
-  font-family: var(--font-mono);
-  font-size: 7px;
-  font-weight: 800;
-  color: #696252;
-  letter-spacing: 0.08em;
-}
-
-.wing-cal-ticks {
-  font-family: var(--font-mono);
-  font-size: 7.5px;
-  color: #8C8472;
-  letter-spacing: 0.1em;
+  color: var(--crt-phosphor-mint);
+  font-size: 15px;
 }
 
 /* Studio Equipment Rating Plate */
@@ -920,135 +798,21 @@ html, body {
   background: linear-gradient(175deg, #1C1B18 0%, #12110F 100%);
   border: 1px solid #484338;
   border-radius: 2px;
-  padding: 3.5px 6px;
+  padding: 8px 10px;
   box-shadow: 
     inset 0 1px 1px rgba(255, 255, 255, 0.15), 
     0 2px 4px rgba(45, 40, 30, 0.22), 
     0 1px 0 rgba(255, 255, 255, 0.75);
   display: flex;
   flex-direction: column;
-  gap: 1.5px;
+  gap: 4px;
   font-family: var(--font-mono);
-  font-size: 6.5px;
-  color: #8C8472;
-  margin-top: 1px;
-}
-
-.rating-row-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 800;
-  color: #D4CEBF;
-  letter-spacing: 0.06em;
-}
-
-.rating-row-mid {
-  display: flex;
-  justify-content: space-between;
-  color: #7A7260;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.rating-row-bot {
-  color: #5E5748;
-  font-size: 6px;
-  letter-spacing: 0.04em;
-  border-top: 1px solid #28251E;
-  padding-top: 1.5px;
-  margin-top: 0.5px;
+  font-size: 10px;
+  color: #A39B88;
+  margin-top: auto;
 }
 
 /* Right Wing Inspection & Diagnostic Plate */
-.inspection-plate {
-  background: linear-gradient(180deg, #1C1B18 0%, #100F0D 100%);
-  border: 1px solid #454037;
-  border-radius: var(--radius-sm);
-  padding: 5px 7px;
-  box-shadow: 
-    inset 0 2px 5px rgba(0, 0, 0, 0.95), 
-    0 2px 4px rgba(45, 40, 30, 0.2), 
-    0 1px 0 rgba(255, 255, 255, 0.7);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-family: var(--font-mono);
-}
-
-.inspect-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px dashed #3A362F;
-  padding-bottom: 2px;
-}
-
-.inspect-title {
-  font-size: 7.5px;
-  font-weight: 800;
-  color: var(--crt-phosphor-mid);
-  letter-spacing: 0.08em;
-}
-
-.inspect-badge {
-  font-size: 6.5px;
-  color: #4EF28A;
-  background: rgba(78, 242, 138, 0.15);
-  padding: 1px 4px;
-  border-radius: 2px;
-  font-weight: 800;
-}
-
-.inspect-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px 6px;
-  font-size: 7px;
-}
-
-.inspect-cell {
-  display: flex;
-  justify-content: space-between;
-  gap: 2px;
-}
-
-.i-lbl {
-  color: #7A7468;
-  font-weight: 700;
-}
-
-.i-val.val-green {
-  color: var(--crt-phosphor-bright);
-  font-weight: 700;
-  text-shadow: 0 0 3px var(--crt-phosphor-glow);
-}
-
-.i-val.val-amber {
-  color: #FFA834;
-  font-weight: 700;
-}
-
-.i-val.val-dim {
-  color: #555047;
-  font-weight: 700;
-}
-
-.inspect-bar-track {
-  height: 2.5px;
-  background: #262420;
-  border-radius: 1px;
-  overflow: hidden;
-  margin-top: 1px;
-}
-
-.inspect-bar-fill {
-  width: 82%;
-  height: 100%;
-  background: var(--crt-phosphor-bright);
-  box-shadow: 0 0 4px var(--crt-phosphor-bright);
-}
-
 /* Audio Monitor Chamber with Acoustic Bevel & Phones Jack */
 .audio-monitor-chamber {
   background: #141310;
@@ -1072,17 +836,13 @@ html, body {
   border-bottom: 1px dashed #2C2820;
   padding-bottom: 2px;
   font-family: var(--font-mono);
-  font-size: 6.5px;
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.08em;
 }
 
 .m-title {
-  color: #7A7260;
-}
-
-.m-freq {
-  color: #4EF28A;
+  color: #A39B88;
 }
 
 /* Right Wing Speaker & Audio */
@@ -1103,8 +863,8 @@ html, body {
 }
 
 .speaker-grille {
-  width: clamp(44px, 4.4vw, 56px);
-  height: clamp(44px, 4.4vw, 56px);
+  width: clamp(56px, 6.4vw, 92px);
+  height: clamp(56px, 6.4vw, 92px);
   filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8));
 }
 
@@ -1135,7 +895,11 @@ html, body {
 .speaker-soundwaves span {
   width: 2px;
   background: var(--crt-phosphor-bright);
-  animation: waveBounce 0.4s ease infinite alternate;
+  animation: waveBounce 0.4s ease infinite alternate paused;
+}
+
+.speaker-soundwaves.playing span {
+  animation-play-state: running;
 }
 
 .speaker-soundwaves span:nth-child(1) { height: 2px; animation-delay: 0.1s; }
@@ -1162,91 +926,13 @@ html, body {
 
 .speaker-label {
   font-family: var(--font-mono);
-  font-size: 7.5px;
+  font-size: 10px;
   font-weight: 800;
-  color: #635C4D;
-  letter-spacing: 0.06em;
-}
-
-.monitor-jack-socket {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding-top: 3px;
-  border-top: 1px solid #24211A;
-}
-
-.jack-bezel {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #D4CFBE, #6B6456);
-  border: 1px solid #302C24;
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8), 0 0.5px 0 rgba(255, 255, 255, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.jack-hole {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #000;
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.95);
-}
-
-.jack-label {
-  font-family: var(--font-mono);
-  font-size: 6.5px;
-  font-weight: 800;
-  color: #6E6757;
+  color: #A39B88;
   letter-spacing: 0.06em;
 }
 
 /* Auxiliary RF Terminal Plate */
-.aux-terminal-plate {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5px;
-  padding: 3px 6px;
-  background: rgba(0, 0, 0, 0.04);
-  border: 1px solid #9C9482;
-  border-radius: 3px;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08), 0 0.5px 0 rgba(255, 255, 255, 0.7);
-  font-family: var(--font-mono);
-}
-
-.aux-pilot-row {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.aux-led {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #FFA834;
-  opacity: 0.7;
-  box-shadow: 0 0 3px #FFA834;
-}
-
-.aux-text {
-  font-size: 7px;
-  font-weight: 800;
-  color: #6E6757;
-  letter-spacing: 0.08em;
-}
-
-.aux-sub {
-  font-size: 5.5px;
-  color: #7A7260;
-  letter-spacing: 0.06em;
-}
-
 /* ==========================================================================
    CENTER CRT PHYSICAL CAVITY & OCCLUSION STACK (SEAMLESS BEZEL ARCHITECTURE)
    Depth order:
@@ -1679,44 +1365,15 @@ html, body {
   color: var(--crt-phosphor-bright);
   font-weight: 800;
   letter-spacing: 0.1em;
+  white-space: pre;
 }
 
 .osd-tracking-status {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #5E9E8C;
+  color: var(--warning-amber);
   font-weight: 700;
-}
-
-.osd-wave {
-  color: var(--crt-phosphor-mint);
-}
-
-.osd-meter {
-  color: var(--crt-phosphor-bright);
-  font-size: 9px;
-  letter-spacing: 0.05em;
-}
-
-.osd-rec {
-  color: #FFA834;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.rec-dot {
-  color: var(--warning-red);
-  font-size: 9px;
-  animation: recBlink 1.2s ease infinite;
-}
-
-@keyframes recBlink {
-  0%, 100% { opacity: 1; text-shadow: 0 0 4px var(--warning-red); }
-  50% { opacity: 0.25; text-shadow: none; }
 }
 
 .osd-divider {
@@ -1775,31 +1432,7 @@ html, body {
   line-height: 1.1;
 }
 
-.section-marker {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 800;
-  color: var(--crt-phosphor-bright);
-  letter-spacing: 0.12em;
-  background: rgba(94, 254, 202, 0.1);
-  border: 1px solid rgba(94, 254, 202, 0.3);
-  padding: 2px 6px;
-  border-radius: 2px;
-  line-height: 1;
-  text-shadow: 0 0 4px rgba(94, 254, 202, 0.4);
-}
-
 /* Level 3 (Tertiary): Axis Tags & Broadcast Context Markers */
-.about-axis-tag,
-.skills-axis-code,
-.contact-axis-tag {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  color: #5E9E8C;
-  letter-spacing: 0.1em;
-}
-
 /* ==========================================================================
    ABOUT ME PANEL (Archival Broadcast Structure)
    ========================================================================== */
@@ -1853,9 +1486,9 @@ html, body {
 /* Level 3 (Tertiary): Metadata Labels */
 .spec-label {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
-  color: #5E9E8C;
+  color: #7DBFAC;
   letter-spacing: 0.12em;
 }
 
@@ -1920,7 +1553,7 @@ html, body {
 
 .prof-tag {
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 800;
   color: var(--crt-phosphor-bright);
   letter-spacing: 0.12em;
@@ -2043,37 +1676,37 @@ html, body {
   box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 0 8px rgba(94, 254, 202, 0.12);
   display: flex;
   flex-direction: column;
-  height: 100%;
-  min-height: 260px;
+  height: auto;
+  min-height: 0;
+  padding: 18px 20px;
 }
 
-.telemetry-bar {
-  background: #0E2E2A;
-  border-bottom: 1px solid rgba(94, 254, 202, 0.3);
-  padding: 6px 12px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 800;
-  color: #B4FFEA;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.telemetry-badge {
+.run-title {
+  font-size: 13px;
+  letter-spacing: 0.08em;
   color: var(--crt-phosphor-bright);
+  margin-bottom: 12px;
 }
 
-.telemetry-code {
-  padding: 16px;
-  font-family: var(--font-crt);
-  font-size: clamp(14.5px, 1.2vw, 18px);
-  line-height: 1.5;
-  color: var(--crt-phosphor-bright);
-  text-shadow: 0 0 6px var(--crt-phosphor-glow);
-  white-space: pre-wrap;
-  margin: 0;
-  flex: 1;
+.run-steps {
+  padding-left: 1.6em;
+  font-size: clamp(12.5px, 0.95vw, 14.5px);
+  line-height: 1.45;
+  color: #C6FFF2;
+}
+
+.run-steps li + li {
+  margin-top: 8px;
+}
+
+.run-steps li::marker {
+  color: var(--crt-phosphor-mid);
+}
+
+.run-note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #7DBFAC;
 }
 
 .project-info-col {
@@ -2084,10 +1717,12 @@ html, body {
 
 .project-header-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   border-bottom: 1px solid rgba(94, 254, 202, 0.25);
   padding-bottom: 6px;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .project-title {
@@ -2103,6 +1738,7 @@ html, body {
 .project-tags {
   display: flex;
   gap: 5px;
+  flex-wrap: wrap;
 }
 
 .tag {
@@ -2110,7 +1746,7 @@ html, body {
   border: 1px solid rgba(94, 254, 202, 0.25);
   border-radius: 2px;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 700;
   color: #B4FFEA;
   padding: 2.5px 6px;
@@ -2136,9 +1772,12 @@ html, body {
 }
 
 .spec-row {
-  display: flex;
+  display: grid;
   justify-content: space-between;
   font-size: clamp(12px, 0.95vw, 14px);
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  align-items: baseline;
 }
 
 .spec-value {
@@ -2190,15 +1829,6 @@ html, body {
   position: relative;
 }
 
-.skills-grid-motif {
-  position: absolute;
-  inset: -6px;
-  background-image: radial-gradient(circle, var(--crt-phosphor-dark) 1px, transparent 1px);
-  background-size: 18px 18px;
-  opacity: 0.25;
-  pointer-events: none;
-}
-
 .skill-category {
   background: rgba(3, 18, 14, 0.55);
   border: 1px solid rgba(94, 254, 202, 0.22);
@@ -2216,12 +1846,6 @@ html, body {
   border-bottom: 1px solid rgba(94, 254, 202, 0.15);
   padding-bottom: 4px;
   margin-bottom: 5px;
-}
-
-.category-indicator {
-  color: var(--crt-phosphor-bright);
-  font-size: 8px;
-  text-shadow: 0 0 4px var(--crt-phosphor-glow);
 }
 
 .category-title {
@@ -2281,12 +1905,6 @@ html, body {
   letter-spacing: 0.08em;
 }
 
-.building-status {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  color: #5E9E8C;
-}
-
 .building-text {
   font-size: clamp(12px, 0.92vw, 14px);
   line-height: 1.4;
@@ -2310,14 +1928,6 @@ html, body {
   margin-bottom: 10px;
 }
 
-.contact-sub {
-  font-family: var(--font-mono);
-  font-size: clamp(12px, 0.95vw, 14px);
-  color: #5E9E8C;
-  letter-spacing: 0.08em;
-  margin-bottom: 16px;
-}
-
 .contact-links-grid {
   display: flex;
   flex-direction: column;
@@ -2330,7 +1940,7 @@ html, body {
   border-radius: 2px;
   padding: clamp(14px, 1.8vh, 20px) clamp(18px, 1.8vw, 26px);
   display: grid;
-  grid-template-columns: 38px 85px 1fr auto;
+  grid-template-columns: 38px 1fr auto;
   align-items: center;
   gap: 18px;
   text-decoration: none;
@@ -2361,14 +1971,6 @@ html, body {
   width: 20px;
   height: 20px;
   color: var(--crt-phosphor-bright);
-}
-
-.ch-code {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 800;
-  color: #5E9E8C;
-  letter-spacing: 0.1em;
 }
 
 .ch-label {
@@ -2496,13 +2098,6 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-.spec-title {
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--crt-phosphor-bright);
-  letter-spacing: 0.06em;
 }
 
 .spec-list {
@@ -2633,7 +2228,7 @@ html, body {
    BOTTOM REGION: BELIEVABLE ANALOG TRANSPORT & RECEIVER STRIP
    ========================================================================== */
 .chassis-footer {
-  display: flex;
+  display: grid;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -2650,24 +2245,33 @@ html, body {
   border-radius: 0;
   position: relative;
   z-index: 2;
+  grid-template-columns: 1fr minmax(300px, 380px) 1fr;
 }
 
 /* Module 1: Signal Bay (Slats, Signal Meter, Standby Pilot) */
-.footer-signal-bay {
+.footer-shortcuts {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-  background: rgba(0, 0, 0, 0.04);
-  border: 1px solid #9C9482;
-  border-radius: 3px;
-  padding: 2px 8px;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1), 0 0.5px 0 rgba(255, 255, 255, 0.7);
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #4F4839;
+  white-space: nowrap;
+}
+
+.footer-shortcuts kbd {
+  font: inherit;
+  font-weight: 700;
+  color: #2D2A24;
+  background: #F3EEE2;
+  border: 1px solid #948C7A;
+  border-radius: 2px;
+  padding: 0 4px;
 }
 
 .crt-slats {
   display: flex;
   gap: 3.5px;
+  justify-self: end;
 }
 
 .slat {
@@ -2676,83 +2280,6 @@ html, body {
   background: #2B2822;
   border-radius: 1px;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-
-.signal-meter-unit {
-  background: #181714;
-  border: 1px solid #3D3930;
-  border-radius: 2px;
-  padding: 3px 9px;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8), 0 0.5px 0 rgba(255, 255, 255, 0.5);
-  display: flex;
-  flex-direction: column;
-  gap: 1.5px;
-}
-
-.sig-meter-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 7.5px;
-  font-weight: 800;
-  color: #7A7466;
-  letter-spacing: 0.08em;
-  line-height: 1;
-}
-
-.sig-bay-title {
-  color: #8C8575;
-}
-
-.sig-cal-scale {
-  color: #5E584D;
-}
-
-.sig-meter-track {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-family: var(--font-mono);
-  font-size: 8px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.sig-bracket {
-  letter-spacing: 0.04em;
-}
-
-.sig-weak, .sig-hot {
-  color: #4A453B;
-}
-
-.sig-nominal.active {
-  color: #5EFECA;
-  text-shadow: 0 0 4px rgba(94, 254, 202, 0.6);
-}
-
-.chassis-standby-unit {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.standby-pilot-led {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #FFB340;
-  box-shadow: 0 0 5px #FFB340, inset 0 1px 1px #FFF;
-}
-
-.standby-label {
-  font-family: var(--font-mono);
-  font-size: 7.5px;
-  font-weight: 800;
-  color: #524B3E;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
 }
 
 /* Module 2: Dark Recessed Transport Window & Mint Chapter Indicator */
@@ -2824,14 +2351,6 @@ html, body {
   flex: 1;
 }
 
-.transport-meter-ticks {
-  font-family: var(--font-mono);
-  font-size: 8px;
-  color: #3A4E46;
-  letter-spacing: 0.05em;
-  user-select: none;
-}
-
 .sig-osd__counter {
   font-family: var(--font-crt);
   font-size: 15px;
@@ -2847,7 +2366,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin-top: 1px;
+  margin-top: auto;
 }
 
 .right-wing-tuning-bay .tuning-deck-housing {
@@ -2871,7 +2390,7 @@ html, body {
 
 .tuning-deck-id {
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size: 9px;
   font-weight: 900;
   color: #433D30;
   letter-spacing: 0.1em;
@@ -2901,10 +2420,10 @@ html, body {
 
 .fader-label {
   font-family: var(--font-mono);
-  font-size: 7.5px;
+  font-size: 9px;
   font-weight: 800;
   color: #433E33;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   line-height: 1;
 }
 
@@ -3056,7 +2575,7 @@ html, body {
 
 .footer-tp-label {
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size: 9px;
   font-weight: 800;
   color: #615949;
   letter-spacing: 0.08em;
@@ -3088,12 +2607,6 @@ html, body {
 }
 
 /* Module 3 (Footer): Auxiliary Terminal Bay */
-.footer-aux-bay {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
 /* Toast Notifications */
 .vintage-toast {
   position: fixed;
@@ -3204,18 +2717,6 @@ html, body {
   margin: 0;
 }
 
-.sig-mobile-reminder__metadata {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px dashed #31a592;
-  padding-top: 10px;
-  margin-top: 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  color: #31a592;
-}
-
 @media (max-width: 900px) {
   #crt-chassis {
     display: none !important;
@@ -3240,8 +2741,7 @@ html, body {
   .crt-scanlines,
   .crt-tracking-band,
   .crt-glass-reflection,
-  .crt-signal-shimmer,
-  .rec-dot {
+  .crt-signal-shimmer {
     animation: none !important;
   }
 
@@ -3290,7 +2790,6 @@ body.tier-3 .crt-scanlines,
 body.tier-3 .crt-tracking-band,
 body.tier-3 .crt-glass-reflection,
 body.tier-3 .crt-signal-shimmer,
-body.tier-3 .rec-dot,
 .crt-screen.tier-3,
 .crt-screen.tier-3 .crt-bloom-layer,
 .crt-screen.tier-3 .crt-phosphor-grain,
@@ -3298,8 +2797,7 @@ body.tier-3 .rec-dot,
 .crt-screen.tier-3 .crt-scanlines,
 .crt-screen.tier-3 .crt-tracking-band,
 .crt-screen.tier-3 .crt-glass-reflection,
-.crt-screen.tier-3 .crt-signal-shimmer,
-.crt-screen.tier-3 .rec-dot {
+.crt-screen.tier-3 .crt-signal-shimmer {
   animation: none !important;
 }
 

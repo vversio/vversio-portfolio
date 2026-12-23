@@ -4,15 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Francis Panganiban // Portfolio</title>
+  <title>Francis Panganiban | Portfolio</title>
   <meta name="description"
-    content="Tactile 1980s Retro-Futuristic CRT Portfolio & AI Systems Workstation for Francis Vincent Panganiban.">
+    content="Portfolio of Francis Vincent Panganiban: AI systems, data pipelines and full-stack projects, shown on an 80s CRT monitor.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="src/css/style.css?v=2">
+  <link rel="stylesheet" href="src/css/style.css?v=3">
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23061615' rx='6'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%235efeca' stroke-width='2' rx='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%235efeca'/%3E%3C/svg%3E">
 </head>
@@ -20,7 +20,7 @@
 <body class="screen-powered-on">
 
   <!-- MASTER WORKSTATION CASING (Full Viewport Edge-to-Edge Container) -->
-  <main class="grand-chassis" id="grand-chassis" aria-label="Grand Leisure 2000 Retro-Futuristic CRT Workstation">
+  <main class="grand-chassis" id="grand-chassis" aria-label="Francis Panganiban's portfolio">
 
     <!-- Chassis Molded Fastener Screws & Physical Corner Insets -->
     <div class="chassis-fastener-group corner-top-left" aria-hidden="true">
@@ -29,27 +29,20 @@
 
     <div class="chassis-fastener-group corner-top-right" aria-hidden="true">
       <div class="chassis-screw top-right"></div>
-      <span class="chassis-silkscreen-tag tag-top-right">SER: 8489-FVM-DLSU</span>
     </div>
 
     <div class="chassis-fastener-group corner-bottom-left" aria-hidden="true">
       <div class="chassis-screw bottom-left"></div>
-      <span class="chassis-silkscreen-tag tag-bottom-left">EARTH GND [0Ω]</span>
     </div>
 
     <div class="chassis-fastener-group corner-bottom-right" aria-hidden="true">
       <div class="chassis-screw bottom-right"></div>
-      <span class="chassis-silkscreen-tag tag-bottom-right">CAL-INT: 2000H</span>
     </div>
 
-    <!-- Background Instrument Panel Alignment Grid & Hairline Seams -->
+    <!-- Hairline Panel Seams -->
     <div class="chassis-panel-seams" aria-hidden="true">
       <div class="panel-seam-h seam-top"></div>
       <div class="panel-seam-h seam-bottom"></div>
-      <div class="panel-reg-mark reg-top-left">+</div>
-      <div class="panel-reg-mark reg-top-right">+</div>
-      <div class="panel-reg-mark reg-bottom-left">+</div>
-      <div class="panel-reg-mark reg-bottom-right">+</div>
     </div>
 
     <!-- @include partials/header.html -->
@@ -106,20 +99,16 @@
                   <div class="crt-boot-tracking"></div>
                 </div>
                 <div class="crt-boot-skip-hint" id="crt-boot-skip-hint" aria-hidden="true">
-                  &gt; PRESS ANY KEY TO INITIALIZE ARCHIVE [SPACE / ENTER]
+                  PRESS ANY KEY TO SKIP
                 </div>
 
-                <!-- CRT Compact Broadcast Status Row (Channel, Tracking, Time) -->
+                <!-- Status Row (channel, plus a tracking warning when the TRACKING fader is off centre) -->
                 <div class="crt-osd" aria-hidden="true">
                   <div class="osd-left">
-                    <span class="osd-channel-tag" id="crt-osd-title">CH 01 : ABOUT ME</span>
-                  </div>
-                  <div class="osd-center">
-                    <span class="osd-tracking-status"><span class="osd-wave">∿</span> TRK: LOCKED 99.4% <span
-                        class="osd-meter">[||||||||]</span></span>
+                    <span class="osd-channel-tag" id="crt-osd-title">CH 1  ABOUT ME</span>
                   </div>
                   <div class="osd-right">
-                    <span class="osd-rec">RECORDING <span class="rec-dot">●</span></span>
+                    <span class="osd-tracking-status"></span>
                   </div>
                 </div>
                 <div class="osd-divider" aria-hidden="true"></div>

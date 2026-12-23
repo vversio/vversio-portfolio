@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const hrs = String(now.getHours()).padStart(2, '0');
     const mins = String(now.getMinutes()).padStart(2, '0');
     const secs = String(now.getSeconds()).padStart(2, '0');
-    if (topSysClock) topSysClock.textContent = `${hrs}:${mins}:${secs} UTC`;
+    if (topSysClock) topSysClock.textContent = `${hrs}:${mins}:${secs}`;
   }
   setInterval(updateOsdClock, 1000);
   updateOsdClock();
@@ -124,29 +124,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- SECTION DEFINITIONS & METADATA ---
   const sectionMeta = {
-    about: { ch: '01', title: 'ABOUT ME', oled: 'ABOUT ME', chStr: 'CH 01' },
-    projects: { ch: '02', title: 'PROJECTS', oled: 'PROJECTS (3)', chStr: 'CH 02' },
-    skills: { ch: '03', title: 'SKILLS', oled: 'SKILLS MATRIX', chStr: 'CH 03' },
-    contact: { ch: '04', title: 'CONTACT', oled: 'COMMS DIRECTORY', chStr: 'CH 04' }
+    about: { ch: '1', title: 'ABOUT ME' },
+    projects: { ch: '2', title: 'PROJECTS' },
+    skills: { ch: '3', title: 'SKILLS' },
+    contact: { ch: '4', title: 'CONTACT' }
   };
+  const aboutNames = ['My story', 'What I build'];
+  const projectNames = ['CineGrid', 'CS2 Dashboard', 'StatMind'];
+
+  // Second line of the "Now showing" display
+  function nowShowing() {
+    if (!isPoweredOn) return 'No signal';
+    if (activeSection === 'about') return aboutNames[currentAboutChapter];
+    if (activeSection === 'projects') return projectNames[currentProjectSlide];
+    return activeSection === 'skills' ? 'Tools I work with' : 'Email, GitHub, LinkedIn';
+  }
 
   // --- UPDATE VCR TRANSPORT DISPLAY ---
   function updateTransportState() {
     if (activeSection === 'about') {
-      transportCounter.textContent = `CHAPTER 0${currentAboutChapter + 1} / 02`;
+      transportCounter.textContent = `PART ${currentAboutChapter + 1} OF ${aboutSlides.length}`;
       btnTransportPrev.disabled = (currentAboutChapter === 0);
       btnTransportNext.disabled = (currentAboutChapter === 1);
     } else if (activeSection === 'projects') {
-      const projectNames = ['CINEGRID', 'CS2 DASHBOARD', 'STATMIND'];
-      const activeProjectName = projectNames[currentProjectSlide] || 'PROJECT';
-      transportCounter.textContent = `PROJ 0${currentProjectSlide + 1} / 03 [${activeProjectName}]`;
+      transportCounter.textContent = `PROJECT ${currentProjectSlide + 1} OF ${projectSlides.length}`;
       btnTransportPrev.disabled = (currentProjectSlide === 0);
       btnTransportNext.disabled = (currentProjectSlide === 2);
     } else {
-      transportCounter.textContent = `PAGE 01 / 01 [INDEX]`;
+      transportCounter.textContent = 'PAGE 1 OF 1';
       btnTransportPrev.disabled = true;
       btnTransportNext.disabled = true;
     }
+    slotPlateStatus.textContent = nowShowing();
   }
 
   // --- SWITCH PORTFOLIO SECTION ---
@@ -193,9 +202,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Update OSD Header & OLED Plate
     const meta = sectionMeta[sectionKey];
-    crtOsdTitle.textContent = `CH ${meta.ch} : ${meta.title}`;
-    slotPlateSection.textContent = meta.oled;
-    slotPlateStatus.textContent = isPoweredOn ? `${meta.chStr} LOCKED` : 'SIGNAL LOST';
+    crtOsdTitle.textContent = `CH ${meta.ch}  ${meta.title}`;
+    slotPlateSection.textContent = meta.title;
 
     updateTransportState();
   }
@@ -300,7 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const img = wrap.querySelector('.project-img-preview');
       if (img) {
         lightboxImg.src = img.src;
-        lightboxCaption.textContent = `/// EXPANDED TELEMETRY: ${img.alt.toUpperCase()}`;
+        lightboxCaption.textContent = img.alt;
         lightboxModal.hidden = false;
         audio.playKeyClick(true);
       }
@@ -317,10 +325,6 @@ document.addEventListener('DOMContentLoaded', () => {
   btnDismissLightbox.addEventListener('click', () => closeLightbox(false));
 
   // --- POWER TOGGLE ---
-  const headerTelemetryRow = document.querySelector('.header-telemetry-row');
-  const sigNominal = document.querySelector('.sig-nominal');
-  const sigWeak = document.querySelector('.sig-weak');
-  const standbyPilotLed = document.querySelector('.standby-pilot-led');
 
   function togglePower() {
     isPoweredOn = !isPoweredOn;
@@ -329,37 +333,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isPoweredOn) {
       powerLed.classList.add('active');
       powerOverlay.classList.remove('power-off');
-      slotPlateStatus.textContent = `${sectionMeta[activeSection].chStr} LOCKED`;
+      slotPlateStatus.textContent = nowShowing();
       if (topSysClock) topSysClock.classList.remove('dim');
-      if (headerTelemetryRow) {
-        headerTelemetryRow.innerHTML = `
-          <span class="conn-state"><span class="conn-dot"></span> RF SYNC: LOCKED</span>
-          <span class="telemetry-sep">|</span>
-          <span class="carrier-tag">142.85 MHz NOMINAL</span>
-          <span class="telemetry-sep">|</span>
-          <span class="band-tag">BAND: VHF/UHF 75Ω</span>
-        `;
-      }
-      if (sigNominal) sigNominal.classList.add('active');
-      if (sigWeak) sigWeak.classList.remove('active');
-      if (standbyPilotLed) standbyPilotLed.classList.add('active');
     } else {
       powerLed.classList.remove('active');
       powerOverlay.classList.add('power-off');
-      slotPlateStatus.textContent = 'SIGNAL LOST';
+      slotPlateStatus.textContent = nowShowing();
       if (topSysClock) topSysClock.classList.add('dim');
-      if (headerTelemetryRow) {
-        headerTelemetryRow.innerHTML = `
-          <span class="conn-state" style="color: #6E685B;"><span class="conn-dot" style="background:#555;box-shadow:none;"></span> RF SYNC: STANDBY</span>
-          <span class="telemetry-sep">|</span>
-          <span class="carrier-tag" style="color: #6E685B;">000.00 MHz CARRIER</span>
-          <span class="telemetry-sep">|</span>
-          <span class="band-tag" style="color: #6E685B;">BAND: OFF</span>
-        `;
-      }
-      if (sigNominal) sigNominal.classList.remove('active');
-      if (sigWeak) sigWeak.classList.add('active');
-      if (standbyPilotLed) standbyPilotLed.classList.remove('active');
     }
   }
   powerBtn.addEventListener('click', togglePower);
@@ -382,21 +362,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const isPlaying = audio.toggleMusic();
     if (isPlaying) {
       soundwavesIndicator.classList.add('playing');
-      speakerStatusLabel.textContent = "BGM: 120BPM [M]";
+      speakerStatusLabel.textContent = "Playing (press M)";
       speakerVuLeds.forEach(led => led.classList.add('active'));
     } else {
       soundwavesIndicator.classList.remove('playing');
-      speakerStatusLabel.textContent = "BGM: OFF [M]";
-      speakerVuLeds.forEach((led, i) => {
-        if (i > 0) led.classList.remove('active');
-      });
+      speakerStatusLabel.textContent = "Off (press M)";
+      speakerVuLeds.forEach(led => led.classList.remove('active'));
     }
   });
 
   // --- PERFORMANCE EFFECTS TIER TOGGLE ---
-  const inspectBuffer = document.querySelector('.inspect-cell:nth-child(1) .i-val');
-  const inspectShader = document.querySelector('.inspect-cell:nth-child(2) .i-val');
-  const inspectAudio = document.querySelector('.inspect-cell:nth-child(3) .i-val');
 
   btnFxToggle.addEventListener('click', () => {
     performanceTier = (performanceTier % 3) + 1;
@@ -406,29 +381,20 @@ document.addEventListener('DOMContentLoaded', () => {
     crtScreen.classList.remove('tier-1', 'tier-2', 'tier-3');
 
     if (performanceTier === 1) {
-      fxTierLabel.textContent = "TIER 1 (FULL)";
+      fxTierLabel.textContent = "Full";
       document.body.classList.add('tier-1');
       crtScreen.classList.add('tier-1');
-      if (inspectBuffer) inspectBuffer.textContent = "60 FPS";
-      if (inspectShader) inspectShader.textContent = "GL-COMPAT";
-      if (inspectAudio) inspectAudio.textContent = "WEBAUDIO";
-      showToast("EFFECTS TIER: 1 (FULL)", "Full CRT Phosphor, Scanline & Reflection Shaders Active");
+      showToast("SCREEN EFFECTS: FULL", "Scanlines, grain and reflections on");
     } else if (performanceTier === 2) {
-      fxTierLabel.textContent = "TIER 2 (REDUCED)";
+      fxTierLabel.textContent = "Reduced";
       document.body.classList.add('tier-2');
       crtScreen.classList.add('tier-2');
-      if (inspectBuffer) inspectBuffer.textContent = "30 FPS";
-      if (inspectShader) inspectShader.textContent = "OPT-RASTER";
-      if (inspectAudio) inspectAudio.textContent = "WEBAUDIO";
-      showToast("EFFECTS TIER: 2 (REDUCED)", "Reduced Motion: Static Grain, Lower Scanline Intensity");
+      showToast("SCREEN EFFECTS: REDUCED", "Less grain and movement");
     } else {
-      fxTierLabel.textContent = "TIER 3 (MINIMAL)";
+      fxTierLabel.textContent = "Off";
       document.body.classList.add('tier-3');
       crtScreen.classList.add('tier-3');
-      if (inspectBuffer) inspectBuffer.textContent = "0 FPS";
-      if (inspectShader) inspectShader.textContent = "DIRECT-TXT";
-      if (inspectAudio) inspectAudio.textContent = "STANDBY";
-      showToast("EFFECTS TIER: 3 (MINIMAL)", "Minimal Mode: CRT Overlay Shaders Disabled for Pure Text");
+      showToast("SCREEN EFFECTS: OFF", "Plain text, no overlays");
     }
   });
 
@@ -447,16 +413,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- RECEIVER CALIBRATION FADERS & CRT TRACKING SYSTEM ---
   const osdTrackingStatus = document.querySelector('.osd-tracking-status');
-  const bracketWeak = document.querySelector('.sig-bracket.sig-weak');
-  const bracketNominal = document.querySelector('.sig-bracket.sig-nominal');
-  const bracketHot = document.querySelector('.sig-bracket.sig-hot');
 
   function triggerDegauss() {
     audio.playDegaussThud();
     crtScreen.classList.remove('degauss-active');
     void crtScreen.offsetWidth; // Force CSS reflow
     crtScreen.classList.add('degauss-active');
-    showToast("CRT DEGAUSS COIL", "Magnetic Field Discharged (75Ω Pulse)");
+    showToast("DEGAUSS", "Screen demagnetised");
     setTimeout(() => {
       crtScreen.classList.remove('degauss-active');
     }, 700);
@@ -507,42 +470,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // 3. Real-Time OSD Status Update with live meter brackets
+      // 3. On-screen warning, shown only while tracking is off centre
       if (osdTrackingStatus) {
-        if (absDev < 0.15) {
-          const syncPercent = (99.0 + (1 - absDev) * 0.9).toFixed(1);
-          osdTrackingStatus.innerHTML = `<span class="osd-wave">∿</span> TRK: LOCKED ${syncPercent}% <span class="osd-meter">[||||||||]</span>`;
-        } else if (deviation < -0.15) {
-          const syncPercent = Math.max(52.0, 99.4 - (absDev * 45)).toFixed(1);
-          const meterBars = '|'.repeat(Math.max(2, Math.round(8 - absDev * 6))) + '.'.repeat(Math.min(6, Math.round(absDev * 6)));
-          osdTrackingStatus.innerHTML = `<span class="osd-wave" style="color:var(--warning-amber);">∿</span> TRK: UNSTABLE ${syncPercent}% <span class="osd-meter">[${meterBars}]</span>`;
-        } else {
-          const syncPercent = (99.0 + (absDev * 0.9)).toFixed(1);
-          osdTrackingStatus.innerHTML = `<span class="osd-wave" style="color:var(--crt-phosphor-bright);">∿</span> TRK: OVERDRIVE ${syncPercent}% <span class="osd-meter">[||||||||]</span>`;
-        }
+        osdTrackingStatus.textContent = absDev < 0.15 ? '' : (deviation < 0 ? 'TRACKING LOW' : 'TRACKING HIGH');
       }
 
-      // 4. Footer Signal Monitor Bracket Update (WEAK / NOMINAL / HOT)
-      if (bracketWeak && bracketNominal && bracketHot) {
-        bracketWeak.classList.remove('active');
-        bracketNominal.classList.remove('active');
-        bracketHot.classList.remove('active');
-
-        if (clamped < 35) {
-          bracketWeak.classList.add('active');
-        } else if (clamped > 68) {
-          bracketHot.classList.add('active');
-        } else {
-          bracketNominal.classList.add('active');
-        }
-      }
-
-      // 5. Extreme position trigger: momentary degauss/RF pulse
+      // 4. Extreme position trigger: momentary degauss/RF pulse
       if (clamped >= 99 || clamped <= 1) {
         if (!fader.lastTriggered || Date.now() - fader.lastTriggered > 1600) {
           fader.lastTriggered = Date.now();
           triggerDegauss();
-          showToast('RF TRACKING ' + (clamped >= 99 ? 'OVERLOAD' : 'DESYNC'), 'CALIBRATION DRIFT EXTREME');
         }
       }
     } else if (type === 'vol') {
@@ -659,16 +596,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('crt-booted');
 
     if (powerLed) powerLed.classList.add('active');
-    if (slotPlateStatus) slotPlateStatus.textContent = `${sectionMeta[activeSection].chStr} LOCKED`;
-    if (headerTelemetryRow) {
-      headerTelemetryRow.innerHTML = `
-        <span class="conn-state"><span class="conn-dot"></span> RF SYNC: LOCKED</span>
-        <span class="telemetry-sep">|</span>
-        <span class="carrier-tag">142.85 MHz NOMINAL</span>
-        <span class="telemetry-sep">|</span>
-        <span class="band-tag">BAND: VHF/UHF 75Ω</span>
-      `;
-    }
     if (bootLayer) bootLayer.style.display = 'none';
     if (bootSkipHint) bootSkipHint.style.display = 'none';
     sessionStorage.setItem('signal_crt_booted', '1');
@@ -689,17 +616,6 @@ document.addEventListener('DOMContentLoaded', () => {
     isBootSequenceRunning = true;
     document.body.classList.add('crt-cold-boot');
     if (powerLed) powerLed.classList.remove('active');
-
-    // Telemetry during boot
-    if (headerTelemetryRow) {
-      headerTelemetryRow.innerHTML = `
-        <span class="conn-state" style="color:#FFA834;"><span class="conn-dot" style="background:#FFA834;box-shadow:0 0 6px #FFA834;"></span> RF SYNC: ACQUIRING</span>
-        <span class="telemetry-sep">|</span>
-        <span class="carrier-tag" style="color:#FFA834;">142.85 MHz HUNTING</span>
-        <span class="telemetry-sep">|</span>
-        <span class="band-tag" style="color:#FFA834;">BAND: SEARCH</span>
-      `;
-    }
 
     // Step 1: (120ms) Power Pilot LED Ignites
     bootTimers.push(setTimeout(() => {
@@ -731,7 +647,7 @@ document.addEventListener('DOMContentLoaded', () => {
     bootTimers.push(setTimeout(() => {
       if (!isBootSequenceRunning) return;
       document.body.classList.add('crt-boot-step-content');
-      if (crtOsdTitle) crtOsdTitle.textContent = `CH 01 : ABOUT ME`;
+      if (crtOsdTitle) crtOsdTitle.textContent = 'CH 1  ABOUT ME';
     }, 960));
 
     // Step 6: (1280ms) Keycaps & Utilities Illumination

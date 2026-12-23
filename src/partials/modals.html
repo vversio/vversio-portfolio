@@ -2,24 +2,21 @@
 <div class="crt-modal-overlay" id="help-modal" hidden>
   <div class="crt-terminal-box">
     <div class="terminal-header">
-      <span>/// SIGNAL SYSTEM 2000 MANUAL & HELP</span>
-      <button class="terminal-close-btn" id="btn-close-help" aria-label="Close Manual">×</button>
+      <span>HELP</span>
+      <button class="terminal-close-btn" id="btn-close-help" aria-label="Close help">×</button>
     </div>
     <div class="terminal-body spec-body">
-      <p class="spec-title">TACTILE CRT DEVELOPER PORTFOLIO WORKSTATION</p>
       <ul class="spec-list">
-        <li><strong>ROVING TABLIST:</strong> Use <code>[Arrow Keys]</code> to navigate section tabs;
-          press <code>[Enter]</code> or <code>[Space]</code> to switch channels.</li>
-        <li><strong>TRANSPORT CONTROLS:</strong> Use <code>[⏮ / ⏭]</code> buttons or
-          <code>[Home / End]</code> to cycle projects and biography chapters.
-        </li>
-        <li><strong>PERFORMANCE TIERS:</strong> Toggle Tier 1 (Full Effects), Tier 2 (Reduced), or Tier
-          3 (Minimal) using the FX key.</li>
-        <li><strong>AUDIO SYNTHESIZER:</strong> Click the speaker grille or press <code>[M]</code> to
-          toggle the procedural 4-voice arpeggiator.</li>
+        <li><strong>Channels:</strong> press <code>1</code> to <code>4</code>, or use the arrow keys on the
+          channel buttons and press <code>Enter</code>.</li>
+        <li><strong>Back and next:</strong> press <code>B</code> and <code>N</code>, or
+          <code>Page Up</code> and <code>Page Down</code>.</li>
+        <li><strong>Screen effects:</strong> the Screen Effects button switches between full, reduced and off.</li>
+        <li><strong>Music:</strong> click the speaker or press <code>M</code>.</li>
+        <li><strong>Power:</strong> press <code>P</code>.</li>
       </ul>
       <div class="terminal-footer">
-        <button class="term-btn" id="btn-dismiss-help">&gt; DISMISS MANUAL [ESC / H]</button>
+        <button class="term-btn" id="btn-dismiss-help">CLOSE (ESC)</button>
       </div>
     </div>
   </div>
@@ -29,8 +26,8 @@
 <div class="crt-modal-overlay crt-lightbox-overlay" id="img-lightbox-modal" hidden>
   <div class="crt-lightbox-box">
     <div class="terminal-header lightbox-header">
-      <span id="lightbox-caption">/// FULL RESOLUTION TELEMETRY CAPTURE</span>
-      <button class="terminal-close-btn" id="btn-close-lightbox" aria-label="Close Lightbox">×</button>
+      <span id="lightbox-caption">Screenshot</span>
+      <button class="terminal-close-btn" id="btn-close-lightbox" aria-label="Close screenshot">×</button>
     </div>
     <div class="lightbox-body">
       <div class="lightbox-img-wrapper">
@@ -39,16 +36,15 @@
       </div>
     </div>
     <div class="lightbox-footer">
-      <button class="term-btn lightbox-dismiss-btn" id="btn-dismiss-lightbox">&gt; CLOSE EXPANDED VIEW
-        [ESC]</button>
+      <button class="term-btn lightbox-dismiss-btn" id="btn-dismiss-lightbox">CLOSE (ESC)</button>
     </div>
   </div>
 </div>
 
 <!-- Vintage CRT HUD Toast Notification -->
 <div class="vintage-toast" id="vintage-toast" hidden aria-live="polite">
-  <span class="toast-title" id="toast-title">SYSTEM NOTICE</span>
-  <span class="toast-msg" id="toast-msg">OPERATION COMPLETE</span>
+  <span class="toast-title" id="toast-title"></span>
+  <span class="toast-msg" id="toast-msg"></span>
 </div>
 
 <!-- CRT Power Shutdown Overlay -->

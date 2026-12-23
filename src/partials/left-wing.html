@@ -1,16 +1,10 @@
 <!-- ================= LEFT REGION: CHANNEL NAVIGATION BAY ================= -->
 <aside class="control-wing left-wing" role="tablist" aria-label="Portfolio sections">
 
-  <!-- Vertical System Label Etched on Outer Edge -->
-  <div class="vertical-system-label" aria-hidden="true">
-    <span>/// CH-BUS PRIMARY RECEIVER SG-80</span>
-  </div>
-
   <div class="wing-content-stack">
 
     <div class="control-group-header">
-      <span class="group-label">CHANNEL SELECTOR</span>
-      <span class="group-spec" aria-hidden="true">BUS A-01</span>
+      <span class="group-label">CHANNELS</span>
     </div>
 
     <!-- Physical Channel Selector Bank -->
@@ -18,12 +12,12 @@
 
       <!-- Tab 1: ABOUT ME (CH 01 - Default Active First Button) -->
       <button role="tab" id="tab-about" aria-selected="true" aria-controls="panel-about" tabindex="0"
-        class="channel-btn active" data-section="about" aria-label="Channel 01: About Me">
+        class="channel-btn active" data-section="about" aria-label="Channel 1: About Me">
         <div class="channel-btn-face">
-          <span class="ch-num-badge">01</span>
+          <span class="ch-num-badge">1</span>
           <div class="ch-text-stack">
             <span class="ch-title">ABOUT ME</span>
-            <span class="ch-freq">142.85 MHz</span>
+            <span class="ch-sub">My story, my builds</span>
           </div>
           <div class="ch-led-socket" aria-hidden="true">
             <span class="channel-pip"></span>
@@ -33,12 +27,12 @@
 
       <!-- Tab 2: PROJECTS (CH 02) -->
       <button role="tab" id="tab-projects" aria-selected="false" aria-controls="panel-projects" tabindex="-1"
-        class="channel-btn" data-section="projects" aria-label="Channel 02: Projects">
+        class="channel-btn" data-section="projects" aria-label="Channel 2: Projects">
         <div class="channel-btn-face">
-          <span class="ch-num-badge">02</span>
+          <span class="ch-num-badge">2</span>
           <div class="ch-text-stack">
             <span class="ch-title">PROJECTS</span>
-            <span class="ch-freq">148.20 MHz</span>
+            <span class="ch-sub">CineGrid, CS2, StatMind</span>
           </div>
           <div class="ch-led-socket" aria-hidden="true">
             <span class="channel-pip"></span>
@@ -48,12 +42,12 @@
 
       <!-- Tab 3: SKILLS (CH 03) -->
       <button role="tab" id="tab-skills" aria-selected="false" aria-controls="panel-skills" tabindex="-1"
-        class="channel-btn" data-section="skills" aria-label="Channel 03: Skills">
+        class="channel-btn" data-section="skills" aria-label="Channel 3: Skills">
         <div class="channel-btn-face">
-          <span class="ch-num-badge">03</span>
+          <span class="ch-num-badge">3</span>
           <div class="ch-text-stack">
             <span class="ch-title">SKILLS</span>
-            <span class="ch-freq">152.40 MHz</span>
+            <span class="ch-sub">Tools I work with</span>
           </div>
           <div class="ch-led-socket" aria-hidden="true">
             <span class="channel-pip"></span>
@@ -63,12 +57,12 @@
 
       <!-- Tab 4: CONTACT (CH 04) -->
       <button role="tab" id="tab-contact" aria-selected="false" aria-controls="panel-contact" tabindex="-1"
-        class="channel-btn" data-section="contact" aria-label="Channel 04: Contact">
+        class="channel-btn" data-section="contact" aria-label="Channel 4: Contact">
         <div class="channel-btn-face">
-          <span class="ch-num-badge">04</span>
+          <span class="ch-num-badge">4</span>
           <div class="ch-text-stack">
             <span class="ch-title">CONTACT</span>
-            <span class="ch-freq">158.90 MHz</span>
+            <span class="ch-sub">Email, GitHub, LinkedIn</span>
           </div>
           <div class="ch-led-socket" aria-hidden="true">
             <span class="channel-pip"></span>
@@ -81,39 +75,21 @@
     <!-- Recessed Program Cartridge / Tape Readout Bay -->
     <div class="cassette-bay-housing">
       <div class="cassette-bay-header" aria-hidden="true">
-        <span class="bay-tag">PROGRAM TAPE DECK</span>
-        <span class="bay-sub">AUTO-LOAD</span>
+        <span class="bay-tag">NOW SHOWING</span>
       </div>
       <div class="oled-slot-plate" aria-live="polite" aria-atomic="true">
         <div class="oled-screen">
-          <div class="oled-line"><span class="oled-dim">TAPE:</span> <span id="slot-plate-section">ABOUT ME</span>
-          </div>
-          <div class="oled-line"><span class="oled-dim">SIG:</span> <span id="slot-plate-status">CH 01
-              LOCKED</span> <span class="oled-meter">[||||||||]</span></div>
+          <div class="oled-line" id="slot-plate-section">ABOUT ME</div>
+          <div class="oled-line oled-dim" id="slot-plate-status">My story</div>
         </div>
       </div>
     </div>
 
-    <!-- Hardware Calibration Ticks & Test Points -->
-    <div class="wing-specs-row" aria-hidden="true">
-      <span class="wing-tp">TP-01 [GND]</span>
-      <span class="wing-cal-ticks">| · | · |</span>
-      <span class="wing-tp">75Ω IMP</span>
-    </div>
-
-    <!-- Studio Equipment Rating Plate -->
-    <div class="studio-rating-plate" aria-hidden="true">
-      <div class="rating-row-top">
-        <span class="rating-brand">SIGNAL BROADCAST INSTRUMENTS</span>
-        <span class="rating-model">SG-80</span>
-      </div>
-      <div class="rating-row-mid">
-        <span class="rating-spec">STUDIO MONITOR DIVISION</span>
-        <span class="rating-ser">SER: 2026-DLSU</span>
-      </div>
-      <div class="rating-row-bot">
-        <span>75Ω BNC · 100-240V ~ 50/60Hz · 65W</span>
-      </div>
+    <!-- Maker's Plate -->
+    <div class="studio-rating-plate">
+      <span class="rating-brand">Francis Vincent Panganiban</span>
+      <span>Tagaytay, Philippines</span>
+      <span>Remote, hybrid or onsite</span>
     </div>
 
   </div>
