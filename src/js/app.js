@@ -58,7 +58,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnFxToggle = document.getElementById('btn-fx-toggle');
   const fxTierLabel = document.getElementById('fx-tier-label');
   const speakerAssembly = document.getElementById('speaker-assembly');
-  const soundwavesIndicator = document.getElementById('soundwaves-indicator');
   const speakerStatusLabel = document.getElementById('speaker-status-label');
   const btnDegaussTrigger = document.getElementById('btn-degauss-trigger');
 
@@ -176,11 +175,9 @@ document.addEventListener('DOMContentLoaded', () => {
       tab.setAttribute('aria-selected', isTarget ? 'true' : 'false');
       tab.tabIndex = isTarget ? 0 : -1;
       if (isTarget) {
-        tab.classList.add('active', 'key-green');
-        tab.classList.remove('key-bone');
+        tab.classList.add('active');
       } else {
-        tab.classList.remove('active', 'key-green');
-        tab.classList.add('key-bone');
+        tab.classList.remove('active');
       }
     });
 
@@ -361,11 +358,9 @@ document.addEventListener('DOMContentLoaded', () => {
     audio.ensureContext();
     const isPlaying = audio.toggleMusic();
     if (isPlaying) {
-      soundwavesIndicator.classList.add('playing');
       speakerStatusLabel.textContent = "Playing (press M)";
       speakerVuLeds.forEach(led => led.classList.add('active'));
     } else {
-      soundwavesIndicator.classList.remove('playing');
       speakerStatusLabel.textContent = "Off (press M)";
       speakerVuLeds.forEach(led => led.classList.remove('active'));
     }

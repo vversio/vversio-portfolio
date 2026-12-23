@@ -11,24 +11,13 @@
   <!-- Back / Next Transport -->
   <div class="footer-transport-window" id="transport-container" role="group"
     aria-label="Back and next">
-    <div class="transport-drum-frame">
-      <button class="transport-btn step-prev" id="btn-transport-prev" aria-label="Previous item">
-        <span class="btn-symbol">⏮</span> <span class="btn-text">BACK</span>
-      </button>
-
-      <div class="transport-display-pocket">
-        <span class="sig-osd__counter" id="transport-counter" aria-live="polite">PART 1 OF 2</span>
-      </div>
-
-      <button class="transport-btn step-next" id="btn-transport-next" aria-label="Next item">
-        <span class="btn-text">NEXT</span> <span class="btn-symbol">⏭</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Speaker Slats -->
-  <div class="crt-slats" aria-hidden="true">
-    <span class="slat"></span><span class="slat"></span><span class="slat"></span><span class="slat"></span>
+    <button class="transport-btn key" id="btn-transport-prev" aria-label="Previous item">
+      <span class="key-body"><span class="key-top">BACK</span></span>
+    </button>
+    <span class="sig-osd__counter glass" id="transport-counter" aria-live="polite">PART 1 OF 2</span>
+    <button class="transport-btn key" id="btn-transport-next" aria-label="Next item">
+      <span class="key-body"><span class="key-top">NEXT</span></span>
+    </button>
   </div>
 
 </footer>

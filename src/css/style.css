@@ -104,939 +104,684 @@ html, body {
 }
 
 /* ==========================================================================
-   MAIN HARDWARE WEBPAGE (Tactile Receiver Chassis with Depth & Seams)
+   CASE
+   One moulded shell, lit from above. Four things live on it and nothing else:
+   keys (.key), dark glass windows (.glass), cut-outs (speaker, vents, fader
+   slots) and printed lettering. Edges come from light and shadow, never from
+   outlines, so please do not add borders here.
    ========================================================================== */
 .grand-chassis {
+  --ink: #4A4232;
+  --ink-soft: #675E4B;
+  --lip: rgba(255, 252, 242, 0.75);      /* light caught on a lower edge */
+  --well: rgba(44, 35, 18, 0.6);         /* shade under an upper edge */
   position: relative;
   z-index: 1;
+  flex: 1;
   width: 100%;
   height: 100%;
-  flex: 1;
-  max-width: 100%;
-  max-height: 100%;
-  margin: 0;
-  padding: clamp(8px, 1.2vh, 14px) clamp(16px, 1.8vw, 28px);
-  background-color: #E2DAC8;
-  background-image: 
-    /* Layer 1: Subtle injection-molded plastic micro-stippling noise */
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"),
-    /* Layer 2: Ultra-fine directional extrusion milling grain */
-    repeating-linear-gradient(
-      0deg,
-      rgba(70, 60, 45, 0.016) 0px,
-      rgba(70, 60, 45, 0.016) 1px,
-      transparent 1px,
-      transparent 3px
-    ),
-    /* Layer 3: Directional lighting & warm ivory tonal gradation */
-    radial-gradient(ellipse 90% 70% at 50% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 75%),
-    linear-gradient(
-      135deg,
-      #F6F1E6 0%,
-      #DFD7C5 26%,
-      #ECE5D6 54%,
-      #CDC3AE 80%,
-      #E0D8C8 100%
-    );
-  border-radius: 0;
-  box-shadow: 
-    inset 0 2px 0 rgba(255, 255, 255, 0.9),
-    inset 1px 0 0 rgba(255, 255, 255, 0.6),
-    inset -1px 0 0 rgba(0, 0, 0, 0.15),
-    inset 0 -3px 8px rgba(56, 52, 44, 0.25);
+  padding: clamp(10px, 1.6vh, 18px) clamp(20px, 2.2vw, 40px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  box-sizing: border-box;
+  gap: clamp(8px, 1.3vh, 16px);
   overflow: hidden;
+  color: var(--ink);
+  background-color: #D8CFBB;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.2 0 0 0 0 0.16 0 0 0 0 0.08 0 0 0 0.11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 75% 60% at 50% 0%, rgba(255, 250, 236, 0.6), transparent 100%),
+    linear-gradient(180deg, #E3DBC9 0%, #D8CFBB 55%, #C3B9A3 100%);
+  box-shadow:
+    inset 0 3px 3px rgba(255, 253, 245, 0.8),
+    inset 0 -10px 18px rgba(74, 60, 34, 0.28),
+    inset 10px 0 18px rgba(74, 60, 34, 0.1),
+    inset -10px 0 18px rgba(74, 60, 34, 0.1);
 }
 
-/* Background Instrument Panel Alignment Grid & Structural Hairline Seams */
-.chassis-panel-seams {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.panel-seam-h {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  height: 1px;
-  background: rgba(110, 100, 84, 0.22);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
-}
-
-.panel-seam-h.seam-top {
-  top: clamp(46px, 5.6vh, 58px);
-}
-
-.panel-seam-h.seam-bottom {
-  bottom: clamp(44px, 5.3vh, 54px);
-}
-
-/* Corner Fasteners with Silkscreen Calibration Specs (Fine-grain Texture) */
+/* Screws sit down inside their holes */
 .chassis-fastener-group {
   position: absolute;
-  z-index: 5;
   pointer-events: none;
+}
+
+.corner-top-left { top: 8px; left: 8px; }
+.corner-top-right { top: 8px; right: 8px; }
+.corner-bottom-left { bottom: 8px; left: 8px; }
+.corner-bottom-right { bottom: 8px; right: 8px; }
+
+.chassis-screw {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background:
+    linear-gradient(38deg, transparent 44%, #2F2919 45% 55%, transparent 56%),
+    radial-gradient(circle at 50% 30%, #A39A86, #6E6552 80%);
+  box-shadow: inset 0 2px 3px rgba(20, 15, 5, 0.75), 0 1px 0 var(--lip);
+}
+
+/* ---- Lettering, printed on the shell ---- */
+.print,
+.brand-title,
+.nameplate-series,
+.system-title,
+.system-subtitle,
+.sys-clock-label,
+.power-label,
+.footer-shortcuts,
+.case-engraving,
+.speaker-label,
+.fader-label,
+.fader-val-readout,
+.footer-tp-label {
+  color: var(--ink);
+  text-shadow: 0 1px 0 var(--lip);
+}
+
+.print,
+.sys-clock-label,
+.power-label,
+.fader-label,
+.footer-tp-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+/* ---- Keys: socket (.key) > moulded body > dished top ---- */
+.key {
+  display: block;
+  padding: 3px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #6F6651, #A89E88);
+  box-shadow: inset 0 3px 4px var(--well), 0 1px 1px var(--lip);
+  font-family: var(--font-mono);
+  color: #332D20;
+  cursor: pointer;
+  user-select: none;
+}
+
+.key-body {
+  display: block;
+  height: 100%;
+  padding: 0 0 6px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #E6DECD 0%, #CABFA9 calc(100% - 9px), #A3987F calc(100% - 5px), #857A62 100%);
+  box-shadow:
+    0 2px 2px rgba(36, 28, 12, 0.5),
+    0 7px 9px rgba(50, 39, 18, 0.34),
+    0 14px 20px rgba(50, 39, 18, 0.16);
+  transform: translateY(-3px);
+  transition: transform 0.09s ease-out, box-shadow 0.09s ease-out;
+}
+
+.key-top {
   display: flex;
   align-items: center;
-  gap: 5px;
+  height: 100%;
+  border-radius: 11px;
+  /* Rolled edges with a shallow dish in the middle; no line where they meet */
+  background: radial-gradient(ellipse 80% 95% at 50% 78%, #F3EDDF 0%, #EAE3D3 55%, #E2DAC8 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 254, 248, 0.95),
+    inset 0 9px 10px -6px rgba(104, 88, 54, 0.2),
+    inset 0 -4px 5px -1px rgba(130, 114, 80, 0.3),
+    inset 5px 0 6px -4px rgba(130, 114, 80, 0.3),
+    inset -5px 0 6px -4px rgba(130, 114, 80, 0.3);
 }
 
-.chassis-fastener-group.corner-top-left { top: 7px; left: 10px; }
-.chassis-fastener-group.corner-top-right { top: 7px; right: 10px; flex-direction: row-reverse; }
-.chassis-fastener-group.corner-bottom-left { bottom: 7px; left: 10px; }
-.chassis-fastener-group.corner-bottom-right { bottom: 7px; right: 10px; flex-direction: row-reverse; }
-
-/* Molded Corner Torx Fasteners */
-.chassis-screw {
-  position: relative;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #EBE6DA 0%, #A39B88 60%, #635C4D 100%);
-  border: 1px solid #756D5C;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), 0 1px 1px rgba(255, 255, 255, 0.7);
-  pointer-events: none;
+.key:hover .key-top {
+  filter: brightness(1.025);
 }
 
-.chassis-screw::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 6.5px;
-  height: 1.5px;
-  background: #3B362C;
-  transform: translate(-50%, -50%) rotate(45deg);
-  box-shadow: 0 0 1px rgba(255, 255, 255, 0.3);
+.key:active .key-body,
+.key.active .key-body {
+  transform: translateY(1px);
+  box-shadow: 0 1px 1px rgba(36, 28, 12, 0.5);
 }
 
-/* ==========================================================================
-   TOP MOLDED HEADER & 3-ZONE TELEMETRY BAR
-   ========================================================================== */
+.key:focus-visible,
+.speaker-assembly:focus-visible,
+.aux-sensor:focus-visible {
+  outline: 2px solid #1E7C64;
+  outline-offset: 3px;
+}
+
+/* Held down and lit from inside; light spills into the socket */
+.key.active {
+  background: linear-gradient(180deg, #1C5A48, #4FA88B);
+  color: #06281E;
+}
+
+.key.active .key-body {
+  background: linear-gradient(180deg, #7FC9AE 0%, #58AC8E calc(100% - 9px), #2F755D 100%);
+}
+
+.key.active .key-top {
+  background: radial-gradient(ellipse 75% 110% at 50% 60%, #C9FBE6 0%, #97E3C6 45%, #6CC3A3 100%);
+  box-shadow:
+    inset 0 4px 7px -1px rgba(12, 70, 52, 0.38),
+    inset 0 -4px 6px -2px rgba(18, 88, 66, 0.3);
+}
+
+.key:disabled {
+  cursor: default;
+}
+
+.key:disabled .key-top {
+  color: #9C927D;
+}
+
+/* ---- Glass: every readout is the same dark window as the main tube ---- */
+.glass {
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(190, 255, 232, 0.09) 0%, rgba(190, 255, 232, 0.02) 42%, transparent 43%),
+    radial-gradient(ellipse at 50% 55%, #0D2C26, #051210 85%);
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 1px #050B09,
+    0 -2px 2px rgba(62, 50, 26, 0.4),
+    0 2px 1px var(--lip);
+  font-family: var(--font-crt);
+  color: var(--crt-phosphor-bright);
+  text-shadow: 0 0 6px var(--crt-phosphor-glow);
+}
+
+/* ---- Top ---- */
 .chassis-header {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: clamp(12px, 1.8vw, 24px);
-  border-bottom: 2px solid #847C6A;
-  padding: 0 clamp(4px, 0.8vw, 12px) 6px clamp(4px, 0.8vw, 12px);
-  margin-bottom: 3px;
   flex-shrink: 0;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
-  position: relative;
-  z-index: 2;
 }
 
-.header-zone {
-  display: flex;
-  align-items: center;
-}
-
-/* Zone 1: Identity & Broadcast Hardware Nameplate */
 .zone-brand {
   display: flex;
-  align-items: center;
-}
-
-.hardware-nameplate {
-  position: relative;
-  background: linear-gradient(175deg, #24221E 0%, #161513 100%);
-  border: 1px solid #4D473D;
-  border-radius: 3px;
-  padding: 4px 14px;
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.2), 
-    0 2px 5px rgba(35, 30, 20, 0.35), 
-    0 1px 0 rgba(255, 255, 255, 0.85);
-  display: flex;
-  align-items: center;
-}
-
-.plate-rivet {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #D4CFBE, #6B6456);
-  border: 0.5px solid #2B2822;
-  box-shadow: inset 0 0.5px 0.5px rgba(0, 0, 0, 0.8);
-}
-.plate-rivet.r-tl { top: 2.5px; left: 2.5px; }
-.plate-rivet.r-tr { top: 2.5px; right: 2.5px; }
-.plate-rivet.r-bl { bottom: 2.5px; left: 2.5px; }
-.plate-rivet.r-br { bottom: 2.5px; right: 2.5px; }
-
-.nameplate-brand {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
+  align-items: baseline;
+  gap: 10px;
 }
 
 .brand-title {
   font-family: var(--font-display);
-  font-size: clamp(17px, 1.7vw, 21px);
-  font-weight: 900;
-  letter-spacing: 0.24em;
-  color: #F0EAD8;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  font-size: clamp(17px, 1.6vw, 23px);
+  font-weight: 700;
+  letter-spacing: 0.2em;
   line-height: 1;
 }
 
 .nameplate-series {
-  font-family: var(--font-mono);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: #A39B88;
-  margin-top: 2px;
-  line-height: 1;
+  font-size: 10px;
+  color: var(--ink-soft);
 }
 
-/* Zone 2: System Title & Station Legend Plate */
 .zone-center {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.station-legend-plate {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.5px;
   text-align: center;
-  background: linear-gradient(180deg, rgba(214, 207, 191, 0.45) 0%, rgba(223, 216, 200, 0.15) 100%);
-  border: 1px solid #A8A08E;
-  border-radius: 3px;
-  padding: 3px 16px;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .system-title {
   font-family: var(--font-display);
-  font-size: clamp(12px, 1.0vw, 14.5px);
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: #24211B;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
-  line-height: 1.2;
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
 }
 
-@keyframes connPulse {
-  0% { opacity: 0.7; box-shadow: 0 0 3px #4EF28A; }
-  100% { opacity: 1; box-shadow: 0 0 8px #4EF28A; }
-}
-
-/* Zone 3: Live System Clock & Physical Power Assembly */
 .system-subtitle {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  color: #5B5445;
-  line-height: 1.2;
+  font-size: 11px;
+  color: var(--ink-soft);
+  line-height: 1.3;
 }
 
 .zone-power {
-  gap: 12px;
-  justify-content: flex-end;
-}
-
-.sys-clock-block {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 1px;
-  background: #141311;
-  border: 1px solid #3E3A33;
-  border-radius: 3px;
-  padding: 3px 9px;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-
-.sys-clock-label {
-  font-family: var(--font-mono);
-  font-size: 8px;
-  font-weight: 800;
-  color: #A39B88;
-  letter-spacing: 0.08em;
-  line-height: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 .sys-clock-val {
-  font-family: var(--font-crt);
-  font-size: 14px;
-  color: var(--crt-phosphor-bright);
-  text-shadow: 0 0 4px var(--crt-phosphor-glow);
+  padding: 6px 12px 5px;
+  font-size: 17px;
   line-height: 1;
-  letter-spacing: 0.05em;
 }
 
 .power-assembly {
   display: flex;
   align-items: center;
-  gap: 7px;
-  background: linear-gradient(145deg, #CCC6B6, #FAF8F2);
-  padding: 4px 9px;
-  border-radius: 20px;
-  border: 1px solid #9C9688;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 4px rgba(45, 40, 30, 0.2), 0 1px 0 rgba(255, 255, 255, 0.85);
+  gap: 8px;
+  margin-left: 10px;
+}
+
+.power-button,
+.power-button .key-body,
+.power-button .key-top {
+  border-radius: 50%;
 }
 
 .power-button {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #D4D0C5 60%, #9C9688 100%);
-  border: 1px solid #757168;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.9);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.08s ease;
+  width: 40px;
+  height: 40px;
 }
 
-.power-button:active {
-  transform: scale(0.92);
+.power-button .key-body {
+  padding: 0 0 4px;
+}
+
+.power-button .key-top {
+  justify-content: center;
 }
 
 .power-symbol {
-  font-size: 11px;
-  color: #302E29;
-  font-weight: 900;
+  font-size: 13px;
+  line-height: 1;
 }
 
-.power-led-group {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.power-led {
-  width: 7px;
-  height: 7px;
+/* Small lamps behind the shell */
+.power-led,
+.vu-led {
+  flex: none;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #2B2824;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  background: radial-gradient(circle at 50% 70%, #5C6B5A, #252B22);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8), 0 1px 0 var(--lip);
 }
 
-.power-led.active {
-  background: var(--power-green);
-  box-shadow: 0 0 7px var(--power-green), inset 0 1px 1px #FFF;
+.power-led.active,
+.vu-led.active {
+  background: radial-gradient(circle at 50% 60%, #E6FFEF, #62EE97 45%, #1F9C57);
+  box-shadow: inset 0 1px 1px rgba(0, 60, 30, 0.5), 0 0 8px rgba(70, 225, 130, 0.6), 0 1px 0 var(--lip);
 }
 
-.power-label {
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  font-weight: 800;
-  color: #4A463F;
-  letter-spacing: 0.08em;
-}
-
-/* ==========================================================================
-   WORKSTATION BODY (3-COLUMN OCCLUSION STACK)
-   ========================================================================== */
+/* ---- Middle ---- */
 .workstation-body {
   display: grid;
-  grid-template-columns: clamp(190px, 17.5vw, 245px) 1fr clamp(190px, 17.5vw, 245px);
-  gap: clamp(12px, 1.5vw, 22px);
-  align-items: stretch;
+  grid-template-columns: clamp(190px, 17.5vw, 270px) 1fr clamp(190px, 17.5vw, 270px);
+  gap: clamp(16px, 2vw, 34px);
   flex: 1;
   min-height: 0;
-  margin: 3px 0;
-  overflow: hidden;
-  position: relative;
-  z-index: 2;
 }
 
-/* Control Wings (Left and Right Recessed Modules) */
 .control-wing {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
   min-height: 0;
-  padding: 6px 8px;
-  background: linear-gradient(175deg, #D6CFBF 0%, #DFD8C8 35%, #D3CBBA 100%);
-  border-radius: var(--radius-sm);
-  border: 1px solid #948C7A;
-  box-shadow: 
-    inset 1px 2px 4px rgba(45, 40, 30, 0.18), 
-    inset -1px -1px 2px rgba(255, 255, 255, 0.75), 
-    0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.control-wing.left-wing {
-  flex-direction: row;
-  gap: 6px;
-  padding: 6px 8px;
+  padding: 6px 0 2px;
 }
 
 .wing-content-stack {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  flex: 1;
+  height: 100%;
   min-width: 0;
-  gap: 12px;
+  gap: clamp(14px, 2.6vh, 30px);
 }
 
-.control-group-header {
-  border-bottom: 1px dashed #7A7468;
-  padding-bottom: 3px;
-  margin-bottom: 2px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.group-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 800;
-  color: #433E33;
-  letter-spacing: 0.12em;
-}
-
-/* ==========================================================================
-   PHYSICAL CHANNEL RECEIVER BUTTON CONTROLS (LEFT WING)
-   ========================================================================== */
-.channel-selector-bank {
-  background: #181715;
-  border: 1px solid #36322A;
-  border-radius: 3px;
-  padding: 4px;
+.channel-selector-bank,
+.utility-selector-bank {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  box-shadow: 
-    inset 0 2px 4px rgba(0, 0, 0, 0.75), 
-    0 2px 5px rgba(45, 40, 30, 0.22), 
-    0 1px 0 rgba(255, 255, 255, 0.75);
+  gap: clamp(7px, 1.2vh, 13px);
 }
 
 .channel-btn {
-  position: relative;
   width: 100%;
-  height: clamp(48px, 7.2vh, 66px);
-  border: 1px solid #8C8575;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #FAF7F0 0%, #E8E2D5 48%, #CFC8B7 100%);
-  box-shadow: 
-    0 2px 0 #787162, 
-    0 3px 5px rgba(40, 35, 25, 0.3), 
-    inset 0 1px 0 rgba(255, 255, 255, 0.95), 
-    inset 0 -1px 0 rgba(0, 0, 0, 0.12);
-  cursor: pointer;
-  padding: 0 8px;
-  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
-  outline: none;
-  user-select: none;
-  display: flex;
-  align-items: center;
-  box-sizing: border-box;
+  height: clamp(52px, 8.2vh, 82px);
+  text-align: left;
 }
 
-.channel-btn-face {
-  display: grid;
-  grid-template-columns: 25px 1fr 8px;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
+.channel-btn .key-top {
+  gap: 12px;
+  padding: 0 14px;
 }
 
-/* Small Engraved Channel Number */
 .ch-num-badge {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  color: #A39D8D;
-  background: #25231E;
-  border: 1px solid #484338;
-  border-radius: 2px;
-  padding: 2.5px 0;
-  text-align: center;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85), 0 0.5px 0 rgba(255, 255, 255, 0.4);
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 500;
   line-height: 1;
+  opacity: 0.55;
+}
+
+.channel-btn.active .ch-num-badge {
+  opacity: 0.85;
 }
 
 .ch-text-stack {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 5px;
+  gap: 4px;
   min-width: 0;
 }
 
-.ch-title {
-  font-family: var(--font-mono);
-  font-size: clamp(12px, 0.95vw, 14px);
-  font-weight: 800;
-  color: #2D2A24;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ch-sub {
-  font-family: var(--font-mono);
-  font-size: clamp(9px, 0.7vw, 10px);
+.ch-title,
+.key-title {
+  font-size: clamp(12px, 0.95vw, 14.5px);
   font-weight: 700;
-  color: #6E685B;
-  letter-spacing: 0;
-  line-height: 1;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+}
+
+.ch-sub,
+.key-subtext {
+  font-size: clamp(9px, 0.7vw, 10.5px);
+  line-height: 1.1;
+  opacity: 0.8;
   white-space: nowrap;
-}
-
-/* Tiny Indicator Phosphor Pip */
-.ch-led-socket {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.channel-pip {
-  width: 6.5px;
-  height: 6.5px;
-  border-radius: 50%;
-  background: #26241F;
-  border: 1px solid #4A4538;
-  box-shadow: inset 0 1px 1.5px rgba(0, 0, 0, 0.9), 0 0.5px 0 rgba(255, 255, 255, 0.4);
-  transition: background 0.15s ease, box-shadow 0.15s ease;
-}
-
-/* Tactile Hover State (Slight Lift & Highlight) */
-.channel-btn:hover:not(.active) {
-  transform: translateY(-0.8px);
-  box-shadow: 
-    0 3.3px 0 #787162, 
-    0 5px 7px rgba(40, 35, 25, 0.28), 
-    inset 0 1px 0 rgba(255, 255, 255, 1);
-}
-
-/* Tactile Press State */
-.channel-btn:active {
-  transform: translateY(2px) !important;
-  box-shadow: 0 0.5px 0 #787162, inset 0 1.5px 3px rgba(0, 0, 0, 0.5) !important;
-}
-
-/* Selected Active Channel (Locked Down Mechanical Feel) */
-.channel-btn.active {
-  transform: translateY(1.5px);
-  background: linear-gradient(180deg, #A8E8D8 0%, #76CCA8 55%, #52A686 100%);
-  border: 1px solid #36886A;
-  box-shadow: 
-    0 1px 0 #2A6D54, 
-    inset 0 1px 2px rgba(0, 0, 0, 0.35), 
-    inset 0 0 6px rgba(94, 254, 202, 0.25);
-}
-
-.channel-btn.active .ch-title {
-  color: #06261D;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-
-.channel-btn.active .ch-sub {
-  color: #0D4737;
-  font-weight: 800;
-}
-
-.channel-btn.active .ch-num-badge {
-  background: #092B22;
-  color: #5EFECA;
-  border-color: #175242;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(94, 254, 202, 0.35);
-}
-
-.channel-btn.active .channel-pip {
-  background: #5EFECA;
-  border-color: #82FFDA;
-  box-shadow: 0 0 5px #5EFECA, 0 0 9px rgba(94, 254, 202, 0.85);
-}
-
-/* ==========================================================================
-   UTILITY KEYCAPS (RIGHT WING: HELP & EFFECTS TIER)
-   ========================================================================== */
-.utility-selector-bank {
-  background: #181715;
-  border: 1px solid #36322A;
-  border-radius: 3px;
-  padding: 4px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  box-shadow: 
-    inset 0 2px 4px rgba(0, 0, 0, 0.75), 
-    0 2px 5px rgba(45, 40, 30, 0.22), 
-    0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
 .keycap {
-  font-family: var(--font-mono);
-  border: 1px solid #787367;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  display: flex;
+  height: clamp(46px, 6.8vh, 66px);
+}
+
+.keycap .key-top {
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  text-align: center;
-  position: relative;
-  height: clamp(42px, 6vh, 56px);
-  padding: 0 8px;
-  transition: transform 0.06s ease, box-shadow 0.06s ease;
-  user-select: none;
+  gap: 4px;
 }
 
-.keycap:active, .keycap:focus-visible {
-  outline: none;
-}
-
-.keycap:hover:not(.active) {
-  transform: translateY(-1px);
-  box-shadow: 0 3.5px 0 #8C8678, 0 5px 7px rgba(40, 35, 25, 0.25);
-}
-
-.keycap:active {
-  transform: translateY(2px) !important;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.5) !important;
-}
-
-/* Keycap Colors */
-.key-bone {
-  background: linear-gradient(180deg, var(--key-bone-top) 0%, var(--key-bone-mid) 70%, var(--key-bone-bot) 100%);
-  color: #2D2A26;
-  box-shadow: 0 2.5px 0 #8C8678, 0 4px 6px rgba(40, 35, 25, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.key-cyan {
-  background: linear-gradient(180deg, var(--key-cyan-top) 0%, var(--key-cyan-mid) 70%, var(--key-cyan-bot) 100%);
-  color: #0E3535;
-  box-shadow: 0 2.5px 0 #2F6C6D, 0 4px 6px rgba(40, 35, 25, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-}
-
-.key-title {
-  font-size: clamp(12px, 0.95vw, 14px);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1.1;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-
-.key-subtext {
-  font-size: 10px;
-  font-weight: 700;
-  opacity: 0.85;
-  letter-spacing: 0;
-  margin-top: 3px;
-}
-
-/* Recessed Program Cartridge / Tape Readout Bay */
-.cassette-bay-housing {
-  background: #12110E;
-  border: 1px solid #3B372F;
-  border-radius: 3px;
-  padding: 3px;
-  box-shadow: 
-    inset 0 2px 6px rgba(0, 0, 0, 0.95), 
-    0 2px 4px rgba(45, 40, 30, 0.2), 
-    0 1px 0 rgba(255, 255, 255, 0.7);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 1px;
-}
-
-.cassette-bay-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1px 3px 2px 3px;
-  border-bottom: 1px dashed #2E2B24;
-}
-
-.bay-tag {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 800;
-  color: #A39B88;
-  letter-spacing: 0.1em;
+.now-showing .print {
+  margin: 0 0 8px 4px;
 }
 
 .oled-slot-plate {
-  background: #081716;
-  border-radius: 2px;
-  border: 1px solid #1A4D43;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.95);
-  padding: 5px 8px;
+  padding: 10px 14px;
 }
 
-.oled-screen {
-  font-family: var(--font-crt);
-  font-size: 17px;
-  color: var(--crt-phosphor-bright);
-  text-shadow: 0 0 6px var(--crt-phosphor-glow);
-  line-height: 1.25;
+.oled-line {
+  font-size: 18px;
+  line-height: 1.2;
 }
 
 .oled-dim {
+  font-size: 16px;
   color: var(--crt-phosphor-mint);
-  font-size: 15px;
 }
 
-/* Studio Equipment Rating Plate */
-.studio-rating-plate {
-  background: linear-gradient(175deg, #1C1B18 0%, #12110F 100%);
-  border: 1px solid #484338;
-  border-radius: 2px;
-  padding: 8px 10px;
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.15), 
-    0 2px 4px rgba(45, 40, 30, 0.22), 
-    0 1px 0 rgba(255, 255, 255, 0.75);
+/* Cooling vents, cut through the shell */
+.case-vents {
   display: flex;
+  flex: 0 1 auto;
   flex-direction: column;
-  gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: #A39B88;
-  margin-top: auto;
+  gap: 9px;
+  min-height: 0;
+  margin: 2px 4px 0;
+  overflow: hidden;
 }
 
-/* Right Wing Inspection & Diagnostic Plate */
-/* Audio Monitor Chamber with Acoustic Bevel & Phones Jack */
-.audio-monitor-chamber {
-  background: #141310;
-  border: 1px solid #38342C;
+.case-vents span {
+  flex: none;
+  height: 6px;
+  margin-bottom: 1px;
   border-radius: 3px;
-  padding: 4px 6px;
-  box-shadow: 
-    inset 0 2px 5px rgba(0, 0, 0, 0.9), 
-    0 2px 4px rgba(45, 40, 30, 0.2), 
-    0 1px 0 rgba(255, 255, 255, 0.7);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  margin-top: 1px;
+  background: linear-gradient(180deg, #2A2416, #6B614B);
+  box-shadow: inset 0 2px 2px rgba(14, 10, 2, 0.7), 0 1px 0 var(--lip);
 }
 
-.monitor-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px dashed #2C2820;
-  padding-bottom: 2px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+.case-engraving {
+  margin: auto 0 4px 4px;
+  font-size: 11px;
+  line-height: 1.55;
 }
 
-.m-title {
-  color: #A39B88;
-}
-
-/* Right Wing Speaker & Audio */
+/* Speaker: holes drilled straight through the shell */
 .speaker-assembly {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 12px;
+  border-radius: 12px;
   cursor: pointer;
-  padding: 2px 0;
-}
-
-.speaker-rim {
-  border-radius: 50%;
-  padding: 2px;
-  background: radial-gradient(circle at 40% 40%, #E8E2D2 0%, #9E9684 70%, #5E584A 100%);
-  box-shadow: 0 3px 6px rgba(45, 40, 30, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.85);
 }
 
 .speaker-grille {
-  width: clamp(56px, 6.4vw, 92px);
-  height: clamp(56px, 6.4vw, 92px);
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8));
+  width: clamp(104px, 20vh, 184px);
+  max-width: 100%;
+  aspect-ratio: 1;
+  background: url("../../imgs/speaker-grille.svg") center / contain no-repeat;
 }
 
-.grille-hole {
-  fill: #1A1916;
-}
-
-.speaker-telemetry-row {
+.speaker-readout {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 1px;
+  gap: 8px;
 }
-
-.speaker-soundwaves {
-  display: flex;
-  gap: 2px;
-  height: 6px;
-  align-items: flex-end;
-  opacity: 0.3;
-  transition: opacity 0.2s ease;
-}
-
-.speaker-soundwaves.playing {
-  opacity: 1;
-}
-
-.speaker-soundwaves span {
-  width: 2px;
-  background: var(--crt-phosphor-bright);
-  animation: waveBounce 0.4s ease infinite alternate paused;
-}
-
-.speaker-soundwaves.playing span {
-  animation-play-state: running;
-}
-
-.speaker-soundwaves span:nth-child(1) { height: 2px; animation-delay: 0.1s; }
-.speaker-soundwaves span:nth-child(2) { height: 6px; animation-delay: 0.2s; }
-.speaker-soundwaves span:nth-child(3) { height: 3px; animation-delay: 0.15s; }
-.speaker-soundwaves span:nth-child(4) { height: 5px; animation-delay: 0.25s; }
-
-.speaker-vu-meter {
-  display: flex;
-  gap: 2px;
-}
-
-.vu-led {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #222;
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8);
-}
-
-.vu-led.led-green.active { background: #5EFECA; box-shadow: 0 0 4px #5EFECA; }
-.vu-led.led-amber.active { background: #FFA834; box-shadow: 0 0 4px #FFA834; }
-.vu-led.led-red.active { background: #E84838; box-shadow: 0 0 4px #E84838; }
 
 .speaker-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 800;
-  color: #A39B88;
-  letter-spacing: 0.06em;
+  font-size: 10.5px;
+  color: var(--ink-soft);
 }
 
-/* Auxiliary RF Terminal Plate */
-/* ==========================================================================
-   CENTER CRT PHYSICAL CAVITY & OCCLUSION STACK (SEAMLESS BEZEL ARCHITECTURE)
-   Depth order:
-   Outer Cabinet Housing (.crt-shell-inset - seamless, no shadow)
-   → Sloped Bezel Plane (.crt-inner-bezel)
-   → Recessed Inner Cavity (.crt-cavity)
-   → Compressed Black Rubber Gasket (.crt-rubber-gasket)
-   → Recessed Curved CRT Glass Screen (.crt-screen)
-   ========================================================================== */
+/* Faders ride in slots cut into the shell */
+.crt-faders-rack {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: auto;
+}
 
-/* Layer 1: Seamless Cabinet Well Inset */
-.crt-shell-inset {
-  position: relative;
-  background: transparent;
-  padding: 0;
-  box-shadow: none;
-  border: none;
+.fader-channel {
   display: flex;
-  align-items: stretch;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.fader-slot-well {
+  position: relative;
+  width: 100%;
+  height: clamp(74px, 13vh, 130px);
+  display: flex;
+  justify-content: center;
+  cursor: ns-resize;
+  outline: none;
+  /* printed scale either side of the slot */
+  --ticks: repeating-linear-gradient(180deg, rgba(74, 66, 50, 0.55) 0 1px, transparent 1px calc((100% - 1px) / 10));
+  background:
+    var(--ticks) calc(50% - 20px) 0 / 9px 100% no-repeat,
+    var(--ticks) calc(50% + 20px) 0 / 9px 100% no-repeat;
+}
+
+.fader-track-groove {
+  position: relative;
+  width: 7px;
   height: 100%;
-  min-height: 0;
-  box-sizing: border-box;
+  border-radius: 4px;
+  background: #17130A;
+  box-shadow:
+    inset 0 3px 4px #000,
+    0 1px 0 var(--lip),
+    1px 0 0 rgba(255, 252, 242, 0.35);
 }
 
-/* Layer 2: Sloped Bezel Plane (Molded Cabinet Bevel) */
+.fader-cap {
+  position: absolute;
+  left: 50%;
+  width: 34px;
+  height: 20px;
+  border-radius: 5px;
+  transform: translate(-50%, 50%);
+  background: linear-gradient(180deg, #F7F1E4 0%, #DDD4C1 28%, #BDB29B 46%, #EDE6D7 54%, #D3C9B4 78%, #978C74 100%);
+  box-shadow:
+    0 2px 2px rgba(30, 22, 8, 0.55),
+    0 6px 8px rgba(50, 39, 18, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  cursor: grab;
+}
+
+.fader-cap:active {
+  cursor: grabbing;
+}
+
+.fader-center-line {
+  position: absolute;
+  top: 9px;
+  left: 4px;
+  right: 4px;
+  height: 2px;
+  border-radius: 1px;
+  background: #1E7C64;
+}
+
+.fader-slot-well:focus-visible .fader-cap {
+  outline: 2px solid #1E7C64;
+  outline-offset: 2px;
+}
+
+.fader-val-readout {
+  font-size: 10.5px;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+
+.tp-sensor-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.aux-sensor {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 25%, #E58A78, #B23A2B 50%, #7C2015 100%);
+  box-shadow:
+    0 0 0 3px #857B65,
+    0 1px 0 3px #EFE8D9,
+    inset 0 1px 1px rgba(255, 220, 210, 0.7),
+    inset 0 -2px 3px rgba(60, 8, 0, 0.5);
+  cursor: pointer;
+}
+
+.aux-sensor:active {
+  filter: brightness(0.85);
+}
+
+/* ---- Bottom ---- */
+.chassis-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.footer-shortcuts {
+  display: flex;
+  gap: 18px;
+  margin-left: 4px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.footer-shortcuts kbd {
+  font: inherit;
+  font-weight: 700;
+  color: #332D20;
+}
+
+.footer-transport-window {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.transport-btn {
+  width: 92px;
+  height: 40px;
+}
+
+.transport-btn .key-top {
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.sig-osd__counter {
+  width: 170px;
+  padding: 9px 0 8px;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1;
+}
+
+@media (max-height: 760px) {
+  .grand-chassis {
+    padding-block: 7px;
+    gap: 6px;
+  }
+
+  .power-button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .transport-btn {
+    height: 34px;
+  }
+
+  .sig-osd__counter {
+    padding: 7px 0 6px;
+  }
+
+  .crt-inner-bezel {
+    padding: 9px 12px 11px;
+  }
+
+  .case-vents {
+    display: none;
+  }
+}
+
+@media (max-width: 1150px) {
+  .footer-shortcuts span:last-child {
+    display: none;
+  }
+}
+
+/* ---- Tube surround: the shell itself slopes down to the glass ---- */
+.crt-shell-inset {
+  display: flex;
+  min-height: 0;
+}
+
 .crt-inner-bezel {
-  position: relative;
-  background: linear-gradient(
-    135deg,
-    #7e786b 0%,
-    #5f594e 35%,
-    #3f3a30 72%,
-    #2a261e 100%
-  );
-  border-radius: var(--radius-well);
-  /* Weighted padding for physical depth & bezel thickness */
-  padding: clamp(6px, 0.75vh, 10px) clamp(8px, 0.85vw, 14px) clamp(10px, 1.2vh, 16px) clamp(8px, 0.85vw, 14px);
-  box-shadow:
-    /* Seamless contact shadow where the sloped bezel meets the chassis */
-    0 4px 12px rgba(32, 26, 18, 0.35),
-    0 1px 0 rgba(255, 255, 255, 0.6),
-    /* Upper-left ridge highlight */
-    inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45),
-    /* Lower-right undercut shadow */
-    inset -3px -3px 8px rgba(0, 0, 0, 0.88),
-    inset 0 3px 6px rgba(0, 0, 0, 0.65);
   flex: 1;
   display: flex;
-  align-items: stretch;
   min-height: 0;
-  box-sizing: border-box;
+  padding: clamp(11px, 1.6vh, 18px) clamp(12px, 1.2vw, 20px) clamp(13px, 1.9vh, 22px);
+  border-radius: clamp(26px, 3vw, 44px);
+  /* upper slope faces away from the light, lower slope catches it */
+  background: linear-gradient(180deg, #857B65 0%, #A99F89 22%, #BFB59F 60%, #E9E1D0 100%);
+  box-shadow:
+    inset 0 5px 8px rgba(44, 35, 16, 0.5),
+    inset 6px 0 9px rgba(44, 35, 16, 0.2),
+    inset -6px 0 9px rgba(44, 35, 16, 0.2),
+    0 2px 2px var(--lip),
+    0 -1px 2px rgba(80, 66, 38, 0.35);
 }
 
-/* Layer 4: Recessed Inner Cavity (Deep Interior Shadow) */
 .crt-cavity {
-  position: relative;
-  background: linear-gradient(
-    135deg,
-    #222724 0%,
-    var(--cavity-dark) 45%,
-    #0f1311 100%
-  );
-  border-radius: calc(var(--radius-screen) + 2px);
-  padding: clamp(3px, 0.35vh, 5px) clamp(4px, 0.4vw, 6px) clamp(4.5px, 0.5vh, 7px) clamp(4px, 0.4vw, 6px);
-  box-shadow:
-    /* Deep interior cavity occlusion */
-    inset 0 5px 12px rgba(0, 0, 0, 0.95),
-    inset 0 -2px 6px rgba(0, 0, 0, 0.85),
-    inset 3px 0 8px rgba(0, 0, 0, 0.9),
-    inset -3px 0 8px rgba(0, 0, 0, 0.9);
   flex: 1;
   display: flex;
-  align-items: stretch;
   min-height: 0;
-  box-sizing: border-box;
+  padding: 6px;
+  border-radius: clamp(20px, 2.4vw, 34px);
+  background: linear-gradient(180deg, #0B0D0B, #23261F);
+  box-shadow: 0 -2px 4px rgba(26, 20, 8, 0.65), 0 2px 2px rgba(255, 250, 235, 0.55);
 }
 
-/* Layer 5: Compressed Matte Black Rubber Gasket Seam */
 .crt-rubber-gasket {
-  position: relative;
-  background: var(--gasket-black);
-  border-radius: var(--radius-screen);
-  padding: clamp(2.5px, 0.3vh, 4px) clamp(3px, 0.3vw, 5px);
-  box-shadow:
-    /* Contact shadow where gasket meets cavity */
-    0 1px 2px rgba(0, 0, 0, 0.9),
-    /* Compressed rubber bead depth */
-    inset 0 2.5px 5px rgba(0, 0, 0, 1.0),
-    inset 0 -1px 3px rgba(0, 0, 0, 0.9),
-    inset 1px 1px 0 rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(0, 0, 0, 0.95);
-  border-top-color: rgba(255, 255, 255, 0.09);
-  border-left-color: rgba(255, 255, 255, 0.07);
   flex: 1;
   display: flex;
-  align-items: stretch;
   min-height: 0;
-  box-sizing: border-box;
+  border-radius: clamp(16px, 2vw, 28px);
 }
 
 /* Layer 6: Recessed Curved CRT Glass Screen & Living Phosphor */
 .crt-screen {
   background: var(--screen-field);
-  border-radius: calc(var(--radius-screen) - 2px);
+  border-radius: inherit;
   position: relative;
   overflow: hidden;
   flex: 1;
@@ -2148,389 +1893,6 @@ html, body {
   color: #C6FFF2;
 }
 
-/* ==========================================================================
-   BOTTOM REGION: BELIEVABLE ANALOG TRANSPORT & RECEIVER STRIP
-   ========================================================================== */
-.chassis-footer {
-  display: grid;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  height: clamp(42px, 5.0vh, 50px);
-  min-height: clamp(42px, 5.0vh, 50px);
-  max-height: clamp(42px, 5.0vh, 50px);
-  box-sizing: border-box;
-  padding: 3px 14px;
-  background: linear-gradient(180deg, #D2CCBD 0%, #DFDAD0 40%, #CCC5B4 100%);
-  border-top: 2px solid #7E7664;
-  margin-top: 3px;
-  flex-shrink: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 -2px 6px rgba(45, 40, 30, 0.12);
-  border-radius: 0;
-  position: relative;
-  z-index: 2;
-  grid-template-columns: 1fr minmax(300px, 380px) 1fr;
-}
-
-/* Module 1: Signal Bay (Slats, Signal Meter, Standby Pilot) */
-.footer-shortcuts {
-  display: flex;
-  gap: 16px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: #4F4839;
-  white-space: nowrap;
-}
-
-.footer-shortcuts kbd {
-  font: inherit;
-  font-weight: 700;
-  color: #2D2A24;
-  background: #F3EEE2;
-  border: 1px solid #948C7A;
-  border-radius: 2px;
-  padding: 0 4px;
-}
-
-.crt-slats {
-  display: flex;
-  gap: 3.5px;
-  justify-self: end;
-}
-
-.slat {
-  width: 3.5px;
-  height: 18px;
-  background: #2B2822;
-  border-radius: 1px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-
-/* Module 2: Dark Recessed Transport Window & Mint Chapter Indicator */
-.footer-transport-window {
-  flex: 1;
-  max-width: 380px;
-  height: 36px;
-  box-sizing: border-box;
-}
-
-.transport-drum-frame {
-  background: #0E0D0B;
-  border: 1px solid #36322A;
-  border-radius: 3px;
-  padding: 3px 8px;
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  height: 100%;
-  box-sizing: border-box;
-}
-
-.transport-btn {
-  background: linear-gradient(180deg, #444036 0%, #2E2A23 60%, #201D17 100%);
-  border: 1px solid #5A5345;
-  border-radius: 2px;
-  color: #E2DDD2;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 800;
-  padding: 4px 10px;
-  box-shadow: 0 1.5px 0 #181612, inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  cursor: pointer;
-  letter-spacing: 0.06em;
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  transition: transform 0.06s ease, box-shadow 0.06s ease;
-  user-select: none;
-}
-
-.transport-btn:hover:not(:disabled) {
-  transform: translateY(-0.5px);
-  box-shadow: 0 2px 0 #181612, inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-
-.transport-btn:active:not(:disabled) {
-  transform: translateY(1px) !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6) !important;
-}
-
-.transport-btn:disabled, .transport-btn.disabled {
-  opacity: 0.25;
-  cursor: default;
-  pointer-events: none;
-  background: #181714;
-  border-color: #2E2A22;
-  color: #524B3E;
-  box-shadow: none;
-}
-
-.transport-display-pocket {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  flex: 1;
-}
-
-.sig-osd__counter {
-  font-family: var(--font-crt);
-  font-size: 15px;
-  color: var(--crt-phosphor-bright);
-  text-shadow: 0 0 6px var(--crt-phosphor-glow);
-  letter-spacing: 0.06em;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-/* Module 3 (Right Wing): Receiver Calibration Fader Rack */
-.right-wing-tuning-bay {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: auto;
-}
-
-.right-wing-tuning-bay .tuning-deck-housing {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  background: linear-gradient(180deg, #D4CEBF 0%, #C4BDB0 100%);
-  border: 1px solid #948C7C;
-  border-radius: 3px;
-  padding: 4px 6px 5px 6px;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15), 0 0.5px 0 rgba(255, 255, 255, 0.7);
-}
-
-.tuning-deck-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px dashed #9C9482;
-  padding-bottom: 2.5px;
-}
-
-.tuning-deck-id {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 900;
-  color: #433D30;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-}
-
-.tp-sensor-inline {
-  display: flex;
-  align-items: center;
-  gap: 3.5px;
-}
-
-/* 3-Channel CRT Fader Rack */
-.crt-faders-rack {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 6px;
-  padding-top: 2px;
-}
-
-.fader-channel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.5px;
-}
-
-.fader-label {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 800;
-  color: #433E33;
-  letter-spacing: 0.02em;
-  line-height: 1;
-}
-
-.fader-slot-well {
-  position: relative;
-  width: 100%;
-  height: clamp(75px, 9.2vh, 96px);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 1px;
-  cursor: ns-resize;
-  outline: none;
-  box-sizing: border-box;
-}
-
-.fader-slot-well:focus-visible .fader-cap {
-  outline: 1px solid var(--crt-phosphor-bright);
-  box-shadow: 0 0 6px var(--crt-phosphor-glow);
-}
-
-.fader-scale-ticks {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 86%;
-  font-family: var(--font-mono);
-  font-size: 7px;
-  font-weight: 800;
-  color: #7A7260;
-  user-select: none;
-  line-height: 1;
-}
-
-.fader-track-groove {
-  position: relative;
-  width: 6px;
-  height: 100%;
-  background: #141310;
-  border: 1px solid #36322A;
-  border-radius: 3px;
-  box-shadow: 
-    inset 0 2px 4px rgba(0, 0, 0, 0.95), 
-    0 0.5px 0 rgba(255, 255, 255, 0.6);
-  display: flex;
-  justify-content: center;
-}
-
-.fader-cap {
-  position: absolute;
-  left: 50%;
-  transform: translate(-50%, 50%);
-  width: clamp(24px, 2.2vw, 29px);
-  height: 13px;
-  border-radius: 2px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  cursor: grab;
-  user-select: none;
-  box-sizing: border-box;
-  transition: transform 0.04s ease, box-shadow 0.08s ease;
-  z-index: 2;
-}
-
-.fader-cap:active {
-  cursor: grabbing;
-  transform: translate(-50%, 50%) scale(0.98);
-}
-
-.fader-charcoal {
-  background: linear-gradient(180deg, #48443C 0%, #2A2722 50%, #171613 100%);
-  border: 1px solid #141310;
-  box-shadow: 
-    0 2px 4px rgba(0, 0, 0, 0.55), 
-    inset 0 1px 0 rgba(255, 255, 255, 0.4), 
-    inset 0 -1px 0 rgba(0, 0, 0, 0.6);
-}
-
-.fader-silver {
-  background: linear-gradient(180deg, #FFFFFF 0%, #D8D2C2 50%, #9C9584 100%);
-  border: 1px solid #756D5E;
-  box-shadow: 
-    0 2px 4px rgba(0, 0, 0, 0.45), 
-    inset 0 1px 0 rgba(255, 255, 255, 0.95), 
-    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
-}
-
-/* Molded Horizontal Grip Ridges */
-.fader-grip-ridges {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5px;
-  width: 60%;
-  align-items: center;
-}
-
-.fader-grip-ridges span {
-  display: block;
-  width: 100%;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
-}
-
-.fader-silver .fader-grip-ridges span {
-  background: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
-}
-
-/* Central Luminous Calibration Hairline */
-.fader-center-line {
-  position: absolute;
-  top: 50%;
-  left: 2px;
-  right: 2px;
-  height: 1.5px;
-  transform: translateY(-50%);
-  background: #5EFECA;
-  box-shadow: 0 0 4px #5EFECA;
-  border-radius: 1px;
-}
-
-.fader-charcoal .fader-center-line {
-  background: #5EFECA;
-}
-
-.fader-silver .fader-center-line {
-  background: #0D3E33;
-  box-shadow: 0 0 2px rgba(94, 254, 202, 0.6);
-}
-
-.fader-val-readout {
-  font-family: var(--font-crt);
-  font-size: 8.5px;
-  font-weight: 700;
-  color: var(--crt-phosphor-bright);
-  background: #0E1A17;
-  border: 1px solid #1E463D;
-  border-radius: 2px;
-  padding: 1.5px 4px;
-  min-width: 22px;
-  text-align: center;
-  line-height: 1;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
-  text-shadow: 0 0 3px var(--crt-phosphor-glow);
-}
-
-.footer-tp-label {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 800;
-  color: #615949;
-  letter-spacing: 0.08em;
-}
-
-.aux-sensor {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #591919 0%, #290808 80%);
-  border: 1px solid #752020;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.6);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.aux-sensor:hover {
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(255, 60, 60, 0.6);
-}
-
-.sensor-eye {
-  width: 4.5px;
-  height: 4.5px;
-  border-radius: 50%;
-  background: #B32020;
-  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.8), 0 0 2px rgba(255, 80, 80, 0.6);
-}
-
-/* Module 3 (Footer): Auxiliary Terminal Bay */
 /* Toast Notifications */
 .vintage-toast {
   position: fixed;
