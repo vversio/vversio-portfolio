@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     skills: { ch: '3', title: 'SKILLS' },
     contact: { ch: '4', title: 'CONTACT' }
   };
-  const aboutNames = ['My story', 'What I build', 'Work and school'];
+  const aboutNames = ['Synopsis', 'What I build', 'Work and school'];
   const projectNames = ['CineGrid', 'CS2 Dashboard', 'StatMind'];
 
   // Second line of the "Now showing" display
