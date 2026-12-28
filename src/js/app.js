@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Application State
   let isPoweredOn = true;
   let activeSection = 'about'; // Default load section: About Me (CH 02)
-  let currentAboutChapter = 0; // 0: My Story, 1: What I Do, 2: Connect
+  let currentAboutChapter = 0; // index into aboutNames
   let currentProjectSlide = 0; // 0: CineGrid, 1: QuantEdge
   let performanceTier = 1; // 1: Full, 2: Reduced, 3: Minimal
   let activeSlider = null;
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     skills: { ch: '3', title: 'SKILLS' },
     contact: { ch: '4', title: 'CONTACT' }
   };
-  const aboutNames = ['My story', 'What I build'];
+  const aboutNames = ['My story', 'What I build', 'Work and school'];
   const projectNames = ['CineGrid', 'CS2 Dashboard', 'StatMind'];
 
   // Second line of the "Now showing" display
@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeSection === 'about') {
       transportCounter.textContent = `PART ${currentAboutChapter + 1} OF ${aboutSlides.length}`;
       btnTransportPrev.disabled = (currentAboutChapter === 0);
-      btnTransportNext.disabled = (currentAboutChapter === 1);
+      btnTransportNext.disabled = (currentAboutChapter === aboutSlides.length - 1);
     } else if (activeSection === 'projects') {
       transportCounter.textContent = `PROJECT ${currentProjectSlide + 1} OF ${projectSlides.length}`;
       btnTransportPrev.disabled = (currentProjectSlide === 0);

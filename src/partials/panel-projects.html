@@ -87,19 +87,18 @@
         <div class="project-telemetry-box">
           <h3 class="run-title">HOW A RUN GOES</h3>
           <ol class="run-steps">
-            <li>Builds its own features from the dataset</li>
-            <li>Trains several models and compares them</li>
-            <li>Scores them on precision, recall and ROC-AUC</li>
-            <li>A local LLM reads the scores and decides what to try next</li>
+            <li>Reads the CSV you upload and finds the column to predict</li>
+            <li>Cleans the data using fixed rules</li>
+            <li>Trains several models and keeps the best one</li>
+            <li>A local AI model explains each choice and answers questions</li>
           </ol>
-          <p class="run-note">It runs headless, so there is no screen to show.</p>
         </div>
 
         <div class="project-info-row">
-          <p class="project-desc">An autonomous ML agent built to run its own feature engineering and model comparison, pushing a local LLM as an active decision-maker rather than a static chatbot.</p>
+          <p class="project-desc">Upload a dataset and get a full statistics report. Plain code makes each choice, and a local AI model explains why.</p>
           <div class="project-side">
             <a href="https://github.com/vversio/StatMind" target="_blank" rel="noopener noreferrer" class="project-link-btn">VIEW CODE ON GITHUB</a>
-            <p class="project-tech">Python, Ollama, scikit-learn, pandas, NumPy</p>
+            <p class="project-tech">Python, Streamlit, scikit-learn, XGBoost, Ollama</p>
           </div>
         </div>
       </div>
